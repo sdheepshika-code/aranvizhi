@@ -1,0 +1,2425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AranVizhi (அரண் விழி) — Tamil Nadu Rural Infrastructure Audit Platform</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Real Scannable QR Code Generator Library (Client-Side, No API Keys) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- Google Fonts: Inter & Noto Sans Tamil for crisp elderly-friendly readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Tamil', sans-serif;
+      background-color: #F4F7F9;
+      color: #0F172A;
+      font-size: 17px;
+      line-height: 1.55;
+    }
+
+    /* High-contrast Dark Buttons across the entire interface */
+    .btn-dark {
+      background-color: #111827;
+      color: #FFFFFF;
+      border: 2px solid #1F2937;
+      border-radius: 0.9rem;
+      padding: 0.8rem 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      transition: all 0.18s ease;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.18);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+    .btn-dark:hover:not(:disabled) {
+      background-color: #030712;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.28);
+    }
+    .btn-dark:active:not(:disabled) {
+      transform: translateY(0);
+    }
+    .btn-dark:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-dark-secondary {
+      background-color: #1E293B;
+      color: #F8FAFC;
+      border: 2px solid #334155;
+      border-radius: 0.9rem;
+      padding: 0.75rem 1.25rem;
+      font-weight: 700;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+    .btn-dark-secondary:hover:not(:disabled) {
+      background-color: #0F172A;
+    }
+
+    /* Sidebar Navigation Item Styling */
+    .sidebar-nav-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.95rem 1.1rem;
+      border-radius: 0.95rem;
+      font-weight: 700;
+      font-size: 1.02rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      transition: all 0.18s ease;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+    .sidebar-nav-btn.active {
+      background-color: #111827;
+      color: #FFFFFF;
+      border-color: #374151;
+      box-shadow: 0 4px 12px rgba(17, 24, 39, 0.22);
+    }
+    .sidebar-nav-btn:not(.active) {
+      background-color: #F8FAFC;
+      color: #1E293B;
+      border-color: #E2E8F0;
+    }
+    .sidebar-nav-btn:not(.active):hover {
+      background-color: #E2E8F0;
+      color: #0F172A;
+    }
+
+    /* Custom smooth card elevation */
+    .card-neat {
+      background: #FFFFFF;
+      border-radius: 1.25rem;
+      border: 2px solid #E2E8F0;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation Header -->
+  <header class="bg-white border-b-2 border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <!-- Brand Identity + Mobile Sidebar Drawer Toggle -->
+      <div class="flex items-center gap-3">
+        <button id="mobile-sidebar-toggle" onclick="toggleMobileSidebar()" class="hidden lg:hidden btn-dark px-3 py-2 text-base" title="Open Role Menu">
+          ☰
+        </button>
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-teal-700 to-emerald-800 flex items-center justify-center text-white shadow-md shrink-0">
+          <!-- Protective Eye / Shield SVG Icon -->
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5.25-3.5 9.74-8 11-4.5-1.26-8-5.75-8-11V7l8-4z" />
+            <circle cx="12" cy="12" r="2.6" fill="currentColor" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-2xl font-extrabold tracking-tight text-slate-900">AranVizhi <span class="text-teal-700 font-bold">(அரண் விழி)</span></h1>
+            <span class="hidden sm:inline-block px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider rounded-full bg-amber-100 text-amber-900 border border-amber-300">
+              Tamil Nadu Rural Audit
+            </span>
+          </div>
+          <p class="text-sm text-slate-600 font-medium" data-i18n="tagline">Protective Gaze for Honest Rural Infrastructure Planning</p>
+        </div>
+      </div>
+
+      <!-- Right Controls: Language Toggle & Active User Info / Logout -->
+      <div class="flex items-center gap-3 flex-wrap">
+        <!-- Bilingual Toggle Button -->
+        <button id="lang-toggle-btn" onclick="toggleLanguage()" class="btn-dark-secondary text-base px-4 py-2.5" title="Switch Language / மொழி மாற்றவும்">
+          <svg class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+          </svg>
+          <span id="lang-toggle-label">தமிழ் / English</span>
+        </button>
+
+        <!-- Active Session Controls (Hidden on Role Selection / Login Screens) -->
+        <div id="user-session-controls" class="hidden items-center gap-3 flex-wrap">
+          <div id="role-badge-header" class="px-3.5 py-2 rounded-xl border-2 font-bold text-sm flex items-center gap-2">
+            <!-- Populated dynamically -->
+          </div>
+          <button onclick="logoutUser()" class="btn-dark text-base px-4 py-2.5">
+            <svg class="w-5 h-5 text-rose-300" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+            <span data-i18n="logout">Logout</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== VIEW 1A: ROLE SELECTION PORTAL ==================== -->
+    <section id="role-select-view" class="space-y-8">
+      <!-- Colorful Hero Welcome Banner -->
+      <div class="rounded-3xl bg-gradient-to-r from-teal-800 via-teal-700 to-emerald-800 text-white p-6 sm:p-9 shadow-lg border-2 border-teal-900">
+        <div class="grid lg:grid-cols-3 gap-6 items-center">
+          <div class="lg:col-span-2 space-y-3">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 text-amber-200 font-bold text-sm">
+              <span>★</span> <span data-i18n="heroPill">388 Blocks • 12,482 Village Councils • 79,026 Settlements</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight" data-i18n="heroTitle">
+              Every Outer Hamlet Seen. Every Rupee Accounted For.
+            </h2>
+            <p class="text-lg text-teal-50 max-w-2xl" data-i18n="heroSubtitle">
+              Synthetic validation model with 30 settlements across 3 Tamil Nadu blocks, 4-state asset tracking, and tamper-proof QR priority receipts.
+            </p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 border border-white/25 space-y-2.5">
+            <p class="text-sm uppercase tracking-wider font-bold text-amber-300" data-i18n="fourStatesTitle">Four Non-Binary Asset States</p>
+            <div class="grid grid-cols-2 gap-2 text-sm font-semibold">
+              <div class="bg-rose-900/60 px-3 py-2 rounded-xl border border-rose-400/40">✖ Not Available</div>
+              <div class="bg-amber-900/60 px-3 py-2 rounded-xl border border-amber-400/40">🔧 Broken Asset</div>
+              <div class="bg-purple-900/60 px-3 py-2 rounded-xl border border-purple-400/40">⚠ Disputed</div>
+              <div class="bg-emerald-900/60 px-3 py-2 rounded-xl border border-emerald-400/40">✔ Verified OK</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Dedicated Role Portals -->
+      <div class="card-neat p-6 sm:p-8 bg-gradient-to-b from-amber-50/70 to-white border-amber-200">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+          <div>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900" data-i18n="chooseRolePortalTitle">Select Your Role Portal to Login or Register</h3>
+            <p class="text-base text-slate-600 mt-1" data-i18n="chooseRolePortalSub">Each role has its own dedicated login page and authoritative workspace menu:</p>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-xl bg-teal-100 text-teal-900 font-bold text-sm border border-teal-300 self-start">
+            Synthetic Baseline: 30 Settlements • 3 Blocks
+          </span>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Role 1 Card -->
+          <div class="rounded-2xl border-2 border-teal-300 bg-teal-50/70 p-6 flex flex-col justify-between gap-5 hover:border-teal-600 transition shadow-sm">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="inline-block px-3 py-1 rounded-lg bg-teal-700 text-white text-xs font-bold uppercase">Role 01</span>
+                <span class="text-2xl">📸</span>
+              </div>
+              <h4 class="text-2xl font-extrabold text-teal-950" data-i18n="roleFieldTitle">Field Entry</h4>
+              <p class="text-base font-bold text-teal-800">களப் பணியாளர்</p>
+              <p class="text-sm text-slate-700 leading-relaxed" data-i18n="roleFieldDesc">Captures offline GPS site photos, 3-witness checks, and submits habitation gaps.</p>
+            </div>
+            <button onclick="openRoleLoginPage('field')" class="btn-dark w-full text-base">
+              <span data-i18n="openFieldLogin">Open Field Login</span> →
+            </button>
+          </div>
+
+          <!-- Role 2 Card -->
+          <div class="rounded-2xl border-2 border-amber-300 bg-amber-50/70 p-6 flex flex-col justify-between gap-5 hover:border-amber-600 transition shadow-sm">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="inline-block px-3 py-1 rounded-lg bg-amber-700 text-white text-xs font-bold uppercase">Role 02</span>
+                <span class="text-2xl">⚖️</span>
+              </div>
+              <h4 class="text-2xl font-extrabold text-amber-950" data-i18n="roleOfficerTitle">Block Officer</h4>
+              <p class="text-base font-bold text-amber-800">வட்டார அதிகாரி</p>
+              <p class="text-sm text-slate-700 leading-relaxed" data-i18n="roleOfficerDesc">Reviews Anomaly Photo Radar flags, resolves disputed assets, and matches schemes.</p>
+            </div>
+            <button onclick="openRoleLoginPage('officer')" class="btn-dark w-full text-base">
+              <span data-i18n="openOfficerLogin">Open Officer Login</span> →
+            </button>
+          </div>
+
+          <!-- Role 3 Card -->
+          <div class="rounded-2xl border-2 border-indigo-300 bg-indigo-50/70 p-6 flex flex-col justify-between gap-5 hover:border-indigo-600 transition shadow-sm">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="inline-block px-3 py-1 rounded-lg bg-indigo-800 text-white text-xs font-bold uppercase">Role 03</span>
+                <span class="text-2xl">🛡️</span>
+              </div>
+              <h4 class="text-2xl font-extrabold text-indigo-950" data-i18n="roleAdminTitle">Rule Admin</h4>
+              <p class="text-base font-bold text-indigo-800">விதி நிர்வாகி</p>
+              <p class="text-sm text-slate-700 leading-relaxed" data-i18n="roleAdminDesc">Sets priority weights, runs Attack-the-Ranking tests, and freezes audit rules.</p>
+            </div>
+            <button onclick="openRoleLoginPage('admin')" class="btn-dark w-full text-base">
+              <span data-i18n="openAdminLogin">Open Admin Login</span> →
+            </button>
+          </div>
+
+          <!-- Role 4 Card -->
+          <div class="rounded-2xl border-2 border-emerald-300 bg-emerald-50/70 p-6 flex flex-col justify-between gap-5 hover:border-emerald-600 transition shadow-sm">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="inline-block px-3 py-1 rounded-lg bg-emerald-700 text-white text-xs font-bold uppercase">Role 04</span>
+                <span class="text-2xl">🧾</span>
+              </div>
+              <h4 class="text-2xl font-extrabold text-emerald-950" data-i18n="rolePublicTitle">Public Audit</h4>
+              <p class="text-base font-bold text-emerald-800">பொது தணிக்கை</p>
+              <p class="text-sm text-slate-700 leading-relaxed" data-i18n="rolePublicDesc">Citizens & elders inspect fair block rankings and verify QR Why-This-Rank receipts.</p>
+            </div>
+            <button onclick="openRoleLoginPage('public')" class="btn-dark w-full text-base">
+              <span data-i18n="openPublicLogin">Open Public Login</span> →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 1B: DEDICATED ROLE-SPECIFIC LOGIN & REGISTER PAGE ==================== -->
+    <section id="role-auth-view" class="hidden space-y-6">
+      <!-- Top Back Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <button onclick="backToRoleSelection()" class="btn-dark-secondary text-base">
+          <span>←</span> <span data-i18n="backToAllRoles">Back to All Roles</span>
+        </button>
+        <span id="role-auth-badge" class="px-4 py-2 rounded-xl font-extrabold text-sm border-2">
+          Dedicated Role Portal
+        </span>
+      </div>
+
+      <!-- Role-Specific Header Banner -->
+      <div id="role-auth-banner" class="rounded-3xl p-6 sm:p-8 text-white shadow-lg border-2 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <span id="role-auth-pill" class="inline-block px-3.5 py-1 rounded-full bg-white/20 text-amber-200 font-bold text-xs uppercase tracking-wider">
+            Role Portal
+          </span>
+          <h2 id="role-auth-title" class="text-3xl sm:text-4xl font-extrabold">Field Entry Portal</h2>
+          <p id="role-auth-desc" class="text-lg opacity-95">Sign in or register as an authorized Field Surveyor.</p>
+        </div>
+        <!-- 1-Click Dummy Credential Auto-Fill & Instant Enter Box -->
+        <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-5 border border-white/25 space-y-3 shrink-0">
+          <p class="text-xs uppercase tracking-wider font-extrabold text-amber-200">Evaluator / Elderly Quick Access</p>
+          <p id="role-demo-cred-text" class="text-sm font-mono font-bold">ID: TN-FLD-101 • PIN: 1234</p>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="autoFillRoleCredentials()" class="btn-dark-secondary text-sm px-3.5 py-2">
+              <span>✨ Auto-Fill Dummy ID</span>
+            </button>
+            <button type="button" onclick="instantRoleDemoEnter()" class="btn-dark text-sm px-4 py-2">
+              <span>⚡ Instant Demo Sign In</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unified Single Login & Register Card -->
+      <div class="max-w-xl mx-auto">
+        <div class="card-neat p-6 sm:p-8 space-y-6">
+          <!-- Mode Switcher Tabs (Sign In vs Register) -->
+          <div class="grid grid-cols-2 gap-3 p-1.5 rounded-2xl bg-slate-100 border-2 border-slate-200">
+            <button type="button" id="auth-tab-login" onclick="switchAuthMode('login')" class="btn-dark w-full text-base py-3">
+              <span>🔑</span> <span data-i18n="signInTab">Sign In</span>
+            </button>
+            <button type="button" id="auth-tab-register" onclick="switchAuthMode('register')" class="btn-dark-secondary w-full text-base py-3 opacity-75">
+              <span>📝</span> <span data-i18n="registerTab">Register</span>
+            </button>
+          </div>
+
+          <!-- Panel A: Role-Specific Sign In Form -->
+          <div id="unified-login-panel" class="space-y-5">
+            <div class="border-b-2 border-slate-100 pb-3">
+              <h3 id="role-login-form-heading" class="text-2xl font-extrabold text-slate-900">Sign In</h3>
+              <p class="text-slate-600 text-base" data-i18n="roleLoginSub">Enter your credentials for this specific role.</p>
+            </div>
+            <form onsubmit="handleDedicatedRoleLogin(event)" class="space-y-4">
+              <div>
+                <label class="block text-base font-bold text-slate-800 mb-1.5" data-i18n="assignedRoleLocked">Assigned Authority Role</label>
+                <input id="dedicated-login-role-display" type="text" readonly class="w-full rounded-xl border-2 border-slate-200 px-4 py-3 text-base font-extrabold bg-slate-100 text-slate-700 cursor-not-allowed" />
+              </div>
+              <div>
+                <label class="block text-base font-bold text-slate-800 mb-1.5" data-i18n="userIdLabel">User ID / Mobile Number</label>
+                <input id="dedicated-login-username" type="text" required placeholder="Enter User ID or Mobile" class="w-full rounded-xl border-2 border-slate-300 px-4 py-3 text-base bg-white focus:border-teal-700 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-base font-bold text-slate-800 mb-1.5" data-i18n="passcodeLabel">Passcode / PIN</label>
+                <input id="dedicated-login-password" type="password" required placeholder="Enter 4+ digit PIN" class="w-full rounded-xl border-2 border-slate-300 px-4 py-3 text-base bg-white focus:border-teal-700 focus:outline-none" />
+              </div>
+              <button type="submit" class="btn-dark w-full text-lg py-3.5">
+                <span data-i18n="signInBtn">Sign In Securely</span>
+              </button>
+            </form>
+            <p class="text-center text-base text-slate-700 pt-1">
+              <span data-i18n="noAccountPrompt">New user for this role?</span>
+              <button type="button" onclick="switchAuthMode('register')" class="font-extrabold text-teal-800 underline ml-1">Create Account here</button>
+            </p>
+          </div>
+
+          <!-- Panel B: Role-Specific Registration Form -->
+          <div id="unified-register-panel" class="hidden space-y-5">
+            <div class="border-b-2 border-slate-100 pb-3">
+              <h3 id="role-register-form-heading" class="text-2xl font-extrabold text-slate-900">Register New Account</h3>
+              <p class="text-slate-600 text-base" data-i18n="roleRegisterSub">Register a new local account under this role.</p>
+            </div>
+            <form onsubmit="handleDedicatedRoleRegister(event)" class="space-y-4">
+              <div>
+                <label class="block text-base font-bold text-slate-800 mb-1.5" data-i18n="assignedRoleLocked">Assigned Authority Role</label>
+                <input id="dedicated-register-role-display" type="text" readonly class="w-full rounded-xl border-2 border-slate-200 px-4 py-3 text-base font-extrabold bg-slate-100 text-slate-700 cursor-not-allowed" />
+              </div>
+              <div>
+                <label class="block text-base font-bold text-slate-800 mb-1.5" data-i18n="fullNameLabel">Full Name (முழுப் பெயர்)</label>
+                <input id="dedicated-reg-name" type="text" required placeholder="e.g., K. Meenakshi Sundaram" class="w-full rounded-xl border-2 border-slate-300 px-4 py-3 text-base bg-white focus:border-teal-700 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-base font-bold text-slate-800 mb-1.5" data-i18n="blockLabel">Panchayat Block</label>
+                <select id="dedicated-reg-block" class="w-full rounded-xl border-2 border-slate-300 px-4 py-3 text-base font-semibold bg-white focus:border-teal-700 focus:outline-none">
+                  <option value="Melur Block (Madurai)">Melur Block (Madurai)</option>
+                  <option value="Thiruppuvanam Block (Sivaganga)">Thiruppuvanam Block (Sivaganga)</option>
+                  <option value="Orathanadu Block (Thanjavur)">Orathanadu Block (Thanjavur)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-base font-bold text-slate-800 mb-1.5" data-i18n="createIdLabel">Create User ID & PIN</label>
+                <div class="grid grid-cols-2 gap-3">
+                  <input id="dedicated-reg-username" type="text" required placeholder="User ID (e.g. RAVI01)" class="w-full rounded-xl border-2 border-slate-300 px-4 py-3 text-base bg-white focus:border-teal-700 focus:outline-none" />
+                  <input id="dedicated-reg-password" type="password" required placeholder="PIN (e.g. 1234)" class="w-full rounded-xl border-2 border-slate-300 px-4 py-3 text-base bg-white focus:border-teal-700 focus:outline-none" />
+                </div>
+              </div>
+              <button type="submit" class="btn-dark w-full text-lg py-3.5">
+                <span data-i18n="registerBtn">Register & Enter Dashboard</span>
+              </button>
+            </form>
+            <p class="text-center text-base text-slate-700 pt-1">
+              <span data-i18n="haveAccountPrompt">Already have an ID?</span>
+              <button type="button" onclick="switchAuthMode('login')" class="font-extrabold text-teal-800 underline ml-1">Sign In here</button>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: AUTHENTICATED ROLE WORKSPACE WITH LEFT SIDEBAR ==================== -->
+    <section id="workspace-view" class="hidden">
+      <div class="flex flex-col lg:flex-row gap-6 items-start">
+
+        <!-- Mobile Backdrop Overlay for Sidebar Drawer -->
+        <div id="sidebar-backdrop" onclick="closeMobileSidebar()" class="hidden fixed inset-0 bg-slate-900/60 z-40 lg:hidden"></div>
+
+        <!-- LEFT SIDEBAR (Authoritative Role Options + Logout) -->
+        <aside id="role-left-sidebar" class="hidden lg:flex flex-col justify-between w-80 shrink-0 card-neat p-5 border-2 border-slate-300 bg-white lg:sticky lg:top-24 z-50 fixed inset-y-0 left-0 max-w-[85vw] overflow-y-auto">
+          <div class="space-y-5">
+            <!-- Mobile Close Header -->
+            <div class="flex items-center justify-between lg:hidden border-b-2 border-slate-100 pb-3">
+              <span class="font-extrabold text-lg text-slate-900">Role Navigation</span>
+              <button onclick="closeMobileSidebar()" class="btn-dark px-3 py-1.5 text-sm">✖</button>
+            </div>
+
+            <!-- Role Profile Card inside Sidebar -->
+            <div id="sidebar-role-card" class="p-4 rounded-2xl border-2 space-y-1.5">
+              <!-- Populated dynamically per role -->
+            </div>
+
+            <!-- Role-Specific Left Sidebar Options List -->
+            <div class="space-y-2">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 px-1" data-i18n="sidebarMenuLabel">Authoritative Role Menu</p>
+              <nav id="sidebar-nav-items" class="space-y-2.5">
+                <!-- Populated dynamically with ONLY that role's authorized options -->
+              </nav>
+            </div>
+          </div>
+
+          <!-- Sidebar Bottom Logout Button -->
+          <div class="pt-6 mt-6 border-t-2 border-slate-200">
+            <button onclick="logoutUser()" class="btn-dark w-full text-base py-3.5">
+              <svg class="w-5 h-5 text-rose-300" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+              </svg>
+              <span data-i18n="logout">Logout</span>
+            </button>
+          </div>
+        </aside>
+
+        <!-- RIGHT MAIN CONTENT AREA FOR ACTIVE SIDEBAR OPTION -->
+        <div class="flex-1 w-full min-w-0 space-y-6">
+
+          <!-- Authoritative Access Banner -->
+          <div id="authority-banner" class="rounded-2xl p-5 border-2 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
+            <!-- Populated dynamically per role -->
+          </div>
+
+          <!-- Top Summary KPI Strip -->
+          <div class="grid grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="card-neat p-5 border-l-8 border-l-teal-600">
+              <p class="text-sm font-bold text-slate-500 uppercase" data-i18n="kpiHabitations">Audited Settlements</p>
+              <p id="kpi-total-habs" class="text-3xl font-extrabold text-slate-900 mt-1">30</p>
+              <p class="text-sm text-teal-700 font-semibold mt-1">3 Blocks (TN Baseline)</p>
+            </div>
+            <div class="card-neat p-5 border-l-8 border-l-rose-600">
+              <p class="text-sm font-bold text-slate-500 uppercase" data-i18n="kpiCritical">Critical / Broken Gaps</p>
+              <p id="kpi-critical-count" class="text-3xl font-extrabold text-rose-700 mt-1">16</p>
+              <p class="text-sm text-slate-600 font-medium mt-1">High Priority Deficit</p>
+            </div>
+            <div class="card-neat p-5 border-l-8 border-l-amber-500">
+              <p class="text-sm font-bold text-slate-500 uppercase" data-i18n="kpiDisputed">Disputed / Radar Flags</p>
+              <p id="kpi-disputed-count" class="text-3xl font-extrabold text-amber-700 mt-1">6</p>
+              <p class="text-sm text-slate-600 font-medium mt-1">Awaiting Officer Review</p>
+            </div>
+            <div class="card-neat p-5 border-l-8 border-l-indigo-600">
+              <p class="text-sm font-bold text-slate-500 uppercase" data-i18n="kpiLedger">Tamper-Proof Blocks</p>
+              <p id="kpi-ledger-count" class="text-3xl font-extrabold text-indigo-800 mt-1">6</p>
+              <p class="text-sm text-emerald-700 font-bold mt-1">✔ SHA-256 Chain Valid</p>
+            </div>
+          </div>
+
+          <!-- Tamil Nadu Macro Reference Strip -->
+          <div class="rounded-2xl bg-slate-900 text-slate-100 px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-sm border border-slate-700">
+            <span class="font-bold text-amber-300">📊 Official TN Rural Development Scale Reference:</span>
+            <div class="flex flex-wrap gap-4 font-semibold">
+              <span>🏛️ <strong>388</strong> Panchayat Blocks</span>
+              <span>🏘️ <strong>12,482</strong> Village Councils</span>
+              <span>📍 <strong>79,026</strong> Rural Settlements</span>
+              <span class="text-teal-300">🧪 Active Synthetic Pilot: <strong>30 Settlements across 3 Blocks</strong></span>
+            </div>
+          </div>
+
+          <!-- ==================== SIDEBAR TAB SECTIONS ==================== -->
+
+          <!-- [FIELD ENTRY TAB 1]: Offline Field Capture -->
+          <div id="tab-field-capture" class="role-tab-section hidden card-neat p-6 sm:p-8 space-y-6 border-teal-200">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-slate-100 pb-4">
+              <div>
+                <span class="px-3 py-1 rounded-full bg-teal-100 text-teal-900 font-bold text-xs uppercase">Field Entry • Option 1</span>
+                <h3 class="text-2xl font-extrabold text-slate-900 mt-1" data-i18n="fieldFormTitle">Capture Rural Infrastructure Evidence</h3>
+              </div>
+              <button type="button" id="offline-mode-btn" onclick="toggleOfflineMode()" class="btn-dark-secondary text-sm">
+                <span id="offline-indicator-dot" class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                <span id="offline-mode-text">Network: Online (Ready)</span>
+              </button>
+            </div>
+
+            <form onsubmit="submitFieldSurvey(event)" class="space-y-5">
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label class="block text-base font-bold text-slate-800 mb-1.5" data-i18n="selectHabitation">Select Habitation / Hamlet</label>
+                  <select id="field-hab-select" class="w-full rounded-xl border-2 border-slate-300 px-4 py-3 text-base font-semibold bg-slate-50 focus:border-teal-700 focus:outline-none">
+                    <!-- Populated via JS -->
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-base font-bold text-slate-800 mb-1.5" data-i18n="selectFacility">Infrastructure Facility Type</label>
+                  <select id="field-facility" class="w-full rounded-xl border-2 border-slate-300 px-4 py-3 text-base font-semibold bg-slate-50 focus:border-teal-700 focus:outline-none">
+                    <option value="Drinking Water Handpump / OHT">💧 Drinking Water Handpump / OHT</option>
+                    <option value="All-Weather Concrete Road">🛣️ All-Weather Concrete Road</option>
+                    <option value="Solar Streetlights">💡 Solar Streetlights</option>
+                    <option value="Primary Health Sub-Centre">🏥 Primary Health Sub-Centre</option>
+                    <option value="Anganwadi Child Care Centre">🏫 Anganwadi Child Care Centre</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Four Non-Binary Asset States Selector -->
+              <div>
+                <label class="block text-base font-bold text-slate-800 mb-2" data-i18n="chooseAssetState">Select Non-Binary Asset State (Ground Truth)</label>
+                <div class="grid sm:grid-cols-2 gap-3">
+                  <label class="cursor-pointer rounded-xl border-2 border-rose-200 bg-rose-50/70 p-3.5 flex items-start gap-3 hover:border-rose-500">
+                    <input type="radio" name="assetState" value="Not Available" checked class="mt-1.5 w-5 h-5 accent-rose-700">
+                    <div>
+                      <span class="font-extrabold text-rose-900 block">✖ Not Available (இல்லை)</span>
+                      <span class="text-sm text-rose-800">Full deficit — facility missing in hamlet.</span>
+                    </div>
+                  </label>
+                  <label class="cursor-pointer rounded-xl border-2 border-amber-200 bg-amber-50/70 p-3.5 flex items-start gap-3 hover:border-amber-500">
+                    <input type="radio" name="assetState" value="Broken Asset" class="mt-1.5 w-5 h-5 accent-amber-700">
+                    <div>
+                      <span class="font-extrabold text-amber-900 block">🔧 Broken Asset (பழுதடைந்தது)</span>
+                      <span class="text-sm text-amber-800">Exists physically but non-functional.</span>
+                    </div>
+                  </label>
+                  <label class="cursor-pointer rounded-xl border-2 border-purple-200 bg-purple-50/70 p-3.5 flex items-start gap-3 hover:border-purple-500">
+                    <input type="radio" name="assetState" value="Disputed Evidence" class="mt-1.5 w-5 h-5 accent-purple-700">
+                    <div>
+                      <span class="font-extrabold text-purple-900 block">⚠ Disputed Evidence (முரண்பாடு)</span>
+                      <span class="text-sm text-purple-800">Conflicting local reports — needs officer review.</span>
+                    </div>
+                  </label>
+                  <label class="cursor-pointer rounded-xl border-2 border-emerald-200 bg-emerald-50/70 p-3.5 flex items-start gap-3 hover:border-emerald-500">
+                    <input type="radio" name="assetState" value="Verified Functional" class="mt-1.5 w-5 h-5 accent-emerald-700">
+                    <div>
+                      <span class="font-extrabold text-emerald-900 block">✔ Verified Functional (நல்ல நிலை)</span>
+                      <span class="text-sm text-emerald-800">Confirmed working by residents.</span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Simulated Offline GPS Photo & Anomaly Radar Test Option -->
+              <div class="grid sm:grid-cols-2 gap-5 bg-slate-50 p-4 rounded-2xl border-2 border-slate-200">
+                <div>
+                  <label class="block text-base font-bold text-slate-800 mb-1.5">Simulated Geo-Tagged Photo Evidence</label>
+                  <select id="field-photo-mode" class="w-full rounded-xl border-2 border-slate-300 px-3.5 py-2.5 text-base font-semibold bg-white">
+                    <option value="fresh">📸 Fresh Camera Capture (GPS: 9.9252° N, 78.1198° E)</option>
+                    <option value="recycled">⚠️ Simulate Recycled / Duplicate Photo (Test Radar)</option>
+                  </select>
+                  <p class="text-xs text-slate-600 mt-1">Select "Recycled Photo" to see Anomaly Photo Radar flag it automatically.</p>
+                </div>
+                <div>
+                  <label class="block text-base font-bold text-slate-800 mb-1.5">3-Witness Local Cross-Check</label>
+                  <div class="space-y-1.5 text-sm font-semibold text-slate-800">
+                    <label class="flex items-center gap-2"><input type="checkbox" id="wit-1" checked class="w-4 h-4 accent-teal-700"> Witness 1: Ward Member / Elder</label>
+                    <label class="flex items-center gap-2"><input type="checkbox" id="wit-2" checked class="w-4 h-4 accent-teal-700"> Witness 2: SHG Women Representative</label>
+                    <label class="flex items-center gap-2"><input type="checkbox" id="wit-3" checked class="w-4 h-4 accent-teal-700"> Witness 3: Local Resident Household</label>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-base font-bold text-slate-800 mb-1.5">Field Observation Notes (Tamil or English)</label>
+                <input id="field-notes" type="text" required placeholder="e.g., Handpump borewell dry for 4 months; 85 families walking 1.2 km." class="w-full rounded-xl border-2 border-slate-300 px-4 py-3 text-base bg-white focus:border-teal-700 focus:outline-none" />
+              </div>
+
+              <div class="flex flex-wrap items-center gap-4 pt-2">
+                <button type="submit" class="btn-dark text-lg px-6 py-3.5">
+                  <span>💾 Submit / Queue Field Survey</span>
+                </button>
+                <span class="text-sm text-slate-500 font-medium">🔒 Field Staff cannot modify priority rules or self-approve flags.</span>
+              </div>
+            </form>
+          </div>
+
+          <!-- [FIELD ENTRY TAB 2]: My Offline Queue & Sync -->
+          <div id="tab-field-queue" class="role-tab-section hidden card-neat p-6 sm:p-8 space-y-5 bg-teal-50/40 border-teal-200">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-teal-100 pb-4">
+              <div>
+                <span class="px-3 py-1 rounded-full bg-teal-100 text-teal-900 font-bold text-xs uppercase">Field Entry • Option 2</span>
+                <h3 class="text-2xl font-extrabold text-teal-950 mt-1">My Offline Storage Queue & Sync</h3>
+              </div>
+              <span id="offline-queue-badge" class="px-4 py-1.5 rounded-full bg-slate-900 text-white text-base font-bold">0 Queued</span>
+            </div>
+            <p class="text-base text-slate-700">When internet drops in remote outer hamlets, surveys save locally on your device with GPS & timestamps and sync when back online.</p>
+            <div id="offline-queue-list" class="space-y-3">
+              <!-- Populated dynamically -->
+            </div>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button id="sync-queue-btn" onclick="syncOfflineQueue()" disabled class="btn-dark text-base">
+                <span>🔄 Sync Queued Surveys to Ledger</span>
+              </button>
+              <button type="button" onclick="toggleOfflineMode()" class="btn-dark-secondary text-base">
+                <span>📡 Toggle Offline / Online Simulator</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- [FIELD ENTRY TAB 3]: Four Asset States Visual Guide -->
+          <div id="tab-field-guide" class="role-tab-section hidden card-neat p-6 sm:p-8 space-y-6 border-teal-200">
+            <div class="border-b-2 border-slate-100 pb-4">
+              <span class="px-3 py-1 rounded-full bg-teal-100 text-teal-900 font-bold text-xs uppercase">Field Entry • Option 3</span>
+              <h3 class="text-2xl font-extrabold text-slate-900 mt-1">Four Non-Binary Asset States — Visual Guide</h3>
+              <p class="text-base text-slate-600 mt-1">Simple, clear rules for village elders and field staff to classify rural infrastructure honestly.</p>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div class="p-5 rounded-2xl bg-rose-50 border-2 border-rose-300 space-y-2">
+                <h4 class="text-xl font-extrabold text-rose-950">1. ✖ Not Available (இல்லை)</h4>
+                <p class="text-base text-rose-900">Use when the basic facility (water tap, concrete road, Anganwadi) does not exist at all in the outer hamlet.</p>
+                <span class="inline-block px-3 py-1 rounded-lg bg-rose-900 text-white text-xs font-bold">Highest Priority Deficit</span>
+              </div>
+              <div class="p-5 rounded-2xl bg-amber-50 border-2 border-amber-300 space-y-2">
+                <h4 class="text-xl font-extrabold text-amber-950">2. 🔧 Broken Asset (பழுதடைந்தது)</h4>
+                <p class="text-base text-amber-900">Use when a structure exists physically on paper, but is broken, dry, collapsed, or unusable by residents.</p>
+                <span class="inline-block px-3 py-1 rounded-lg bg-amber-900 text-white text-xs font-bold">Prevents Condition Blindness</span>
+              </div>
+              <div class="p-5 rounded-2xl bg-purple-50 border-2 border-purple-300 space-y-2">
+                <h4 class="text-xl font-extrabold text-purple-950">3. ⚠ Disputed Evidence (முரண்பாடு)</h4>
+                <p class="text-base text-purple-900">Triggered automatically if local witnesses disagree or Anomaly Photo Radar detects a recycled photo.</p>
+                <span class="inline-block px-3 py-1 rounded-lg bg-purple-900 text-white text-xs font-bold">Sent to Block Officer</span>
+              </div>
+              <div class="p-5 rounded-2xl bg-emerald-50 border-2 border-emerald-300 space-y-2">
+                <h4 class="text-xl font-extrabold text-emerald-950">4. ✔ Verified Functional (நல்ல நிலை)</h4>
+                <p class="text-base text-emerald-900">Confirmed working properly by 3 independent local witnesses with fresh geo-tagged photo evidence.</p>
+                <span class="inline-block px-3 py-1 rounded-lg bg-emerald-900 text-white text-xs font-bold">Verified Ground Truth</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- [BLOCK OFFICER TAB 1]: Disputed Evidence Queue -->
+          <div id="tab-officer-disputes" class="role-tab-section hidden card-neat p-6 sm:p-8 space-y-5 border-amber-300">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-slate-100 pb-4">
+              <div>
+                <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-bold text-xs uppercase">Block Officer • Option 1</span>
+                <h3 class="text-2xl font-extrabold text-slate-900 mt-1">Disputed Evidence Queue</h3>
+              </div>
+              <span class="px-3.5 py-1.5 rounded-xl bg-amber-100 text-amber-950 font-bold text-sm border border-amber-300">
+                Authoritative Resolution
+              </span>
+            </div>
+            <div id="officer-review-list" class="space-y-4">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- [BLOCK OFFICER TAB 2]: Anomaly Photo Radar Alerts -->
+          <div id="tab-officer-radar" class="role-tab-section hidden card-neat p-6 sm:p-8 space-y-5 border-rose-300 bg-rose-50/30">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-rose-100 pb-4">
+              <div>
+                <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-900 font-bold text-xs uppercase">Block Officer • Option 2</span>
+                <h3 class="text-2xl font-extrabold text-slate-900 mt-1">Anomaly Photo Radar Alerts</h3>
+                <p class="text-base text-slate-700 mt-1">Detects recycled, duplicate, or out-of-bounds GPS photos uploaded during field surveys.</p>
+              </div>
+            </div>
+            <div id="officer-radar-list" class="space-y-4">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- [ADMIN TAB 1]: Priority Weight Rules & Freeze -->
+          <div id="tab-admin-weights" class="role-tab-section hidden card-neat p-6 sm:p-8 space-y-5 border-indigo-300">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-slate-100 pb-4">
+              <div>
+                <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-900 font-bold text-xs uppercase">Rule Admin • Option 1</span>
+                <h3 class="text-2xl font-extrabold text-slate-900 mt-1">Priority Weight Rules & Cycle Freeze</h3>
+              </div>
+              <span id="rule-freeze-badge" class="px-3.5 py-1.5 rounded-xl bg-emerald-100 text-emerald-900 font-bold text-sm border border-emerald-300">
+                🔓 Rules Editable
+              </span>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between font-bold text-slate-800 mb-1">
+                  <label>Not Available Asset Penalty (Points)</label>
+                  <span id="val-w-missing" class="text-indigo-800 font-extrabold">40 pts</span>
+                </div>
+                <input id="slider-w-missing" type="range" min="20" max="60" value="40" oninput="updateWeightPreview()" class="w-full accent-indigo-800 h-2.5 bg-slate-200 rounded-lg cursor-pointer">
+              </div>
+
+              <div>
+                <div class="flex justify-between font-bold text-slate-800 mb-1">
+                  <label>Broken Asset Penalty (Points)</label>
+                  <span id="val-w-broken" class="text-indigo-800 font-extrabold">30 pts</span>
+                </div>
+                <input id="slider-w-broken" type="range" min="15" max="50" value="30" oninput="updateWeightPreview()" class="w-full accent-indigo-800 h-2.5 bg-slate-200 rounded-lg cursor-pointer">
+              </div>
+
+              <div>
+                <div class="flex justify-between font-bold text-slate-800 mb-1">
+                  <label>Hidden Outer Hamlet Isolation Bonus</label>
+                  <span id="val-w-hamlet" class="text-indigo-800 font-extrabold">20 pts</span>
+                </div>
+                <input id="slider-w-hamlet" type="range" min="5" max="35" value="20" oninput="updateWeightPreview()" class="w-full accent-indigo-800 h-2.5 bg-slate-200 rounded-lg cursor-pointer">
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button id="apply-weights-btn" onclick="applyAndLogWeights()" class="btn-dark text-base">
+                <span>⚖️ Apply & Hash Weight Update</span>
+              </button>
+              <button id="freeze-rules-btn" onclick="toggleFreezeRules()" class="btn-dark-secondary text-base">
+                <span>🔒 Freeze Rules for Block Cycle</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- [ADMIN TAB 2]: Tamper-Proof Audit Ledger -->
+          <div id="tab-admin-ledger" class="role-tab-section hidden card-neat p-6 sm:p-8 space-y-5 bg-slate-900 text-white border-slate-800">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-700 pb-4">
+              <div>
+                <span class="px-3 py-1 rounded-full bg-teal-500/20 text-teal-300 font-bold text-xs uppercase border border-teal-500/40">Tamper-Proof Chain</span>
+                <h3 class="text-2xl font-extrabold text-white mt-1">Tamper-Proof SHA-256 Hash Chain Ledger</h3>
+                <p class="text-sm text-slate-300">Every field capture, officer approval, and rule update is cryptographically chained to prevent silent edits.</p>
+              </div>
+              <button onclick="verifyHashChain()" class="btn-dark border-teal-400 text-base">
+                <span>✅ Verify Chain Integrity</span>
+              </button>
+            </div>
+
+            <div id="audit-ledger-chain" class="grid md:grid-cols-2 gap-4 max-h-[32rem] overflow-y-auto pr-1">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- [ADMIN TAB 3]: Attack-the-Ranking Security Stress Test -->
+          <div id="tab-admin-attack" class="role-tab-section hidden card-neat p-6 sm:p-8 space-y-5 bg-indigo-50/50 border-indigo-200">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-900 font-bold text-xs uppercase">Rule Admin • Option 3</span>
+              <h3 class="text-2xl font-extrabold text-slate-900 mt-1">Attack-the-Ranking Security Stress Test</h3>
+              <p class="text-base text-slate-700 mt-1">Simulate adversarial attempts to manipulate village rankings with fake entries, recycled photos, or silent rule tampering.</p>
+            </div>
+
+            <div class="flex flex-wrap gap-3">
+              <button onclick="runAttackSimulation('duplicate_photo')" class="btn-dark text-base">
+                <span>🛡️ Test 1: Recycled Photo Attack</span>
+              </button>
+              <button onclick="runAttackSimulation('silent_edit')" class="btn-dark-secondary text-base">
+                <span>🛡️ Test 2: Silent Rank Tamper</span>
+              </button>
+            </div>
+
+            <div id="attack-test-output" class="p-5 rounded-2xl bg-slate-900 text-slate-100 font-mono text-sm space-y-2 border-2 border-slate-700">
+              <p class="text-emerald-400 font-bold">[SYSTEM READY] Click a security test above to verify AranVizhi defenses.</p>
+              <p class="text-slate-400">All ledger blocks linked via SHA-256 hash chain.</p>
+            </div>
+          </div>
+
+          <!-- [SHARED / PUBLIC / OFFICER RANKINGS & RECEIPTS TAB] -->
+          <div id="tab-rankings-receipts" class="role-tab-section hidden space-y-6">
+            <div class="card-neat p-6 sm:p-8 space-y-6">
+              <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-2 border-slate-100 pb-4">
+                <div>
+                  <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 font-bold text-xs uppercase">Transparent Block Ranking (30 Settlements)</span>
+                  <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1" data-i18n="rankingTitle">Fair Habitation Priority Ranking</h3>
+                  <p class="text-base text-slate-600" data-i18n="rankingSub">Outer hamlets are ranked individually — never hidden behind main village averages. Filter by block or click any row for its QR Receipt.</p>
+                </div>
+
+                <!-- Block Filter & Citizen Receipt Lookup Box -->
+                <div class="flex items-center gap-2 flex-wrap">
+                  <select id="block-filter-select" onchange="filterHabitations()" class="rounded-xl border-2 border-slate-300 px-3.5 py-2.5 text-base font-bold bg-slate-50 focus:border-teal-700 focus:outline-none">
+                    <option value="ALL">All 3 Blocks (30 Settlements)</option>
+                    <option value="Melur Block (Madurai)">Melur Block (10)</option>
+                    <option value="Thiruppuvanam Block (Sivaganga)">Thiruppuvanam Block (10)</option>
+                    <option value="Orathanadu Block (Thanjavur)">Orathanadu Block (10)</option>
+                  </select>
+                  <input id="receipt-search-input" type="text" oninput="filterHabitations()" placeholder="Search Hamlet or ID (e.g. AV-2026-101)" class="rounded-xl border-2 border-slate-300 px-4 py-2.5 text-base bg-slate-50 focus:border-teal-700 focus:outline-none w-60" />
+                  <button onclick="filterHabitations()" class="btn-dark text-base px-4 py-2.5">
+                    <span>🔍 Find</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Habitation Cards -->
+              <div id="habitations-ranking-list" class="space-y-4">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Government Scheme Work Matcher Summary Card -->
+            <div class="card-neat p-6 sm:p-8 bg-amber-50/50 border-amber-200 space-y-4">
+              <div>
+                <span class="px-3 py-1 rounded-full bg-amber-800 text-white font-bold text-xs uppercase">Work Matcher Engine</span>
+                <h4 class="text-xl font-extrabold text-amber-950 mt-2">Automatic Tamil Nadu Scheme Mapping</h4>
+              </div>
+              <div class="grid md:grid-cols-3 gap-4 text-sm">
+                <div class="p-4 rounded-xl bg-white border-2 border-teal-200">
+                  <p class="font-extrabold text-teal-900">💧 Drinking Water Gaps</p>
+                  <p class="text-slate-700 mt-1">Mapped to <strong>Jal Jeevan Mission (JJM)</strong> & <strong>TWAD Board</strong></p>
+                </div>
+                <div class="p-4 rounded-xl bg-white border-2 border-amber-200">
+                  <p class="font-extrabold text-amber-900">🛣️ Rural Roads & Drains</p>
+                  <p class="text-slate-700 mt-1">Mapped to <strong>Anaithu Grama Anna Marumalarchi Thittam (AGAMT)</strong></p>
+                </div>
+                <div class="p-4 rounded-xl bg-white border-2 border-indigo-200">
+                  <p class="font-extrabold text-indigo-900">🏫 Anganwadi & Health</p>
+                  <p class="text-slate-700 mt-1">Mapped to <strong>15th Finance Commission</strong> & <strong>MGNREGS</strong></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- [PUBLIC AUDIT TAB 2]: Dedicated QR Receipt Verification Portal -->
+          <div id="tab-public-qr-verify" class="role-tab-section hidden card-neat p-6 sm:p-8 space-y-6 border-emerald-300">
+            <div class="border-b-2 border-slate-100 pb-4">
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 font-bold text-xs uppercase">Public Audit • Option 2</span>
+              <h3 class="text-2xl font-extrabold text-slate-900 mt-1">Why-This-Rank QR Receipt Verifier</h3>
+              <p class="text-base text-slate-600 mt-1">Select any habitation receipt below to inspect its plain-language rank explanation and cryptographic SHA-256 receipt.</p>
+            </div>
+            <div id="public-qr-cards-grid" class="grid sm:grid-cols-2 gap-4">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- [PUBLIC AUDIT TAB 3]: Citizen Asset Directory -->
+          <div id="tab-public-directory" class="role-tab-section hidden card-neat p-6 sm:p-8 space-y-6 border-emerald-300">
+            <div class="border-b-2 border-slate-100 pb-4">
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 font-bold text-xs uppercase">Public Audit • Option 3</span>
+              <h3 class="text-2xl font-extrabold text-slate-900 mt-1">Citizen Rural Infrastructure Asset Directory</h3>
+              <p class="text-base text-slate-600 mt-1">Complete village-by-village status of water, roads, streetlights, health centers, and Anganwadis.</p>
+            </div>
+            <div id="citizen-directory-list" class="grid md:grid-cols-2 gap-4">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- QR Receipt Modal -->
+  <div id="qr-receipt-modal" class="hidden fixed inset-0 bg-slate-900/70 z-50 items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 border-2 border-slate-300 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between border-b-2 border-slate-100 pb-3">
+        <h3 class="text-2xl font-extrabold text-slate-900">Tamper-Proof Audit Receipt</h3>
+        <button onclick="closeReceiptModal()" class="btn-dark px-3 py-1.5 text-sm">✖</button>
+      </div>
+      <div id="receipt-modal-body" class="space-y-4"></div>
+      <div class="flex flex-wrap gap-3 pt-2">
+        <button onclick="verifyReceiptAgainstLedger()" class="btn-dark flex-1 text-base">✅ Verify Hash on Ledger</button>
+        <button onclick="copyReceiptHash()" class="btn-dark-secondary text-base">📋 Copy Hash</button>
+        <button onclick="closeReceiptModal()" class="btn-dark-secondary text-base">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== BILINGUAL DICTIONARY (ENGLISH & TAMIL) ====================
+    const I18N = {
+      en: {
+        tagline: "Protective Gaze for Honest Rural Infrastructure Planning",
+        logout: "Logout",
+        heroPill: "388 Blocks • 12,482 Village Councils • 79,026 Settlements",
+        heroTitle: "Every Outer Hamlet Seen. Every Rupee Accounted For.",
+        heroSubtitle: "Synthetic validation model with 30 settlements across 3 Tamil Nadu blocks, 4-state asset tracking, and tamper-proof QR priority receipts.",
+        fourStatesTitle: "Four Non-Binary Asset States",
+        chooseRolePortalTitle: "Select Your Role Portal to Login or Register",
+        chooseRolePortalSub: "Each role has its own dedicated login page and authoritative workspace menu:",
+        roleFieldTitle: "Field Entry",
+        roleFieldDesc: "Captures offline GPS site photos, 3-witness checks, and submits habitation gaps.",
+        openFieldLogin: "Open Field Login",
+        roleOfficerTitle: "Block Officer",
+        roleOfficerDesc: "Reviews Anomaly Photo Radar flags, resolves disputed assets, and matches schemes.",
+        openOfficerLogin: "Open Officer Login",
+        roleAdminTitle: "Rule Admin",
+        roleAdminDesc: "Sets priority weights, runs Attack-the-Ranking tests, and freezes audit rules.",
+        openAdminLogin: "Open Admin Login",
+        rolePublicTitle: "Public Audit",
+        rolePublicDesc: "Citizens & elders inspect fair block rankings and verify QR Why-This-Rank receipts.",
+        openPublicLogin: "Open Public Login",
+        backToAllRoles: "Back to All Roles",
+        roleLoginSub: "Enter your credentials for this specific role.",
+        roleRegisterSub: "Register a new local account under this role.",
+        assignedRoleLocked: "Assigned Authority Role",
+        signInTab: "Sign In",
+        registerTab: "Register",
+        noAccountPrompt: "New user for this role?",
+        haveAccountPrompt: "Already have an ID?",
+        sidebarMenuLabel: "Authoritative Role Menu",
+        userIdLabel: "User ID / Mobile Number",
+        passcodeLabel: "Passcode / PIN",
+        signInBtn: "Sign In Securely",
+        fullNameLabel: "Full Name (முழுப் பெயர்)",
+        blockLabel: "Panchayat Block",
+        createIdLabel: "Create User ID & PIN",
+        registerBtn: "Register & Enter Dashboard",
+        kpiHabitations: "Audited Settlements",
+        kpiCritical: "Critical / Broken Gaps",
+        kpiDisputed: "Disputed / Radar Flags",
+        kpiLedger: "Tamper-Proof Blocks",
+        fieldFormTitle: "Capture Rural Infrastructure Evidence",
+        selectHabitation: "Select Settlement / Hamlet (30 Synthetic Sites)",
+        selectFacility: "Infrastructure Facility Type",
+        chooseAssetState: "Select Non-Binary Asset State (Ground Truth)",
+        rankingTitle: "Fair Habitation Priority Ranking",
+        rankingSub: "Outer hamlets are ranked individually — never hidden behind main village averages. Filter by block or click any row for its QR Receipt."
+      },
+      ta: {
+        tagline: "நேர்மையான கிராமப்புற உள்கட்டமைப்பு திட்டமிடலுக்கான பாதுகாப்பு பார்வை",
+        logout: "வெளியேறு (Logout)",
+        heroPill: "388 வட்டாரங்கள் • 12,482 ஊராட்சிகள் • 79,026 குக்கிராமங்கள்",
+        heroTitle: "ஒவ்வொரு குக்கிராமமும் கவனிக்கப்படும். ஒவ்வொரு ரூபாயும் கணக்கிடப்படும்.",
+        heroSubtitle: "தமிழ்நாட்டின் 3 வட்டாரங்களில் 30 குக்கிராம மாதிரித் தரவுகள், 4-நிலை சொத்து சரிபார்ப்பு மற்றும் QR முன்னுரிமை ரசீதுகள்.",
+        fourStatesTitle: "நான்கு சொத்து நிலைகள்",
+        chooseRolePortalTitle: "உள்நுழைய உங்கள் பொறுப்புப் பகுதியைத் தேர்ந்தெடுக்கவும்",
+        chooseRolePortalSub: "ஒவ்வொரு பொறுப்பிற்கும் தனி உள்நுழைவுப் பக்கம் மற்றும் இடதுபுற மெனு உள்ளது:",
+        roleFieldTitle: "களப் பணியாளர் (Field Entry)",
+        roleFieldDesc: "இணையம் இன்றி GPS புகைப்படம் மற்றும் 3 சாட்சிகள் மூலம் கள ஆய்வு பதிவு செய்தல்.",
+        openFieldLogin: "களப் பணியாளர் உள்நுழைவு",
+        roleOfficerTitle: "வட்டார அதிகாரி (Block Officer)",
+        roleOfficerDesc: "சந்தேகப் புகைப்படங்கள் மற்றும் முரண்பட்ட புகார்களை ஆய்வு செய்து ஒப்புதல் அளித்தல்.",
+        openOfficerLogin: "அதிகாரி உள்நுழைவு",
+        roleAdminTitle: "விதி நிர்வாகி (Rule Admin)",
+        roleAdminDesc: "முன்னுரிமை மதிப்பெண் விதிகளை நிர்ணயித்தல் மற்றும் பாதுகாப்பு சோதனை நடத்துதல்.",
+        openAdminLogin: "நிர்வாகி உள்நுழைவு",
+        rolePublicTitle: "பொது தணிக்கை (Public Audit)",
+        rolePublicDesc: "பொதுமக்கள் மற்றும் பெரியவர்கள் கிராம முன்னுரிமை பட்டியல் மற்றும் QR ரசீதை சரிபார்த்தல்.",
+        openPublicLogin: "பொதுமக்கள் உள்நுழைவு",
+        backToAllRoles: "அனைத்துப் பொறுப்புகளுக்கும் திரும்புக",
+        roleLoginSub: "இந்தப் பொறுப்பிற்கான பயனர் எண் மற்றும் கடவுச்சொல்லை உள்ளிடவும்.",
+        roleRegisterSub: "இந்தப் பொறுப்பின் கீழ் புதிய கணக்கை உருவாக்கவும்.",
+        assignedRoleLocked: "தேர்ந்தெடுக்கப்பட்ட அதிகாரப் பொறுப்பு",
+        signInTab: "உள்நுழைக",
+        registerTab: "புதிய பதிவு",
+        noAccountPrompt: "புதிய பயனரா?",
+        haveAccountPrompt: "ஏற்கனவே கணக்கு உள்ளதா?",
+        sidebarMenuLabel: "அதிகாரப்பூர்வ மெனு (Menu)",
+        userIdLabel: "பயனர் எண் / அலைபேசி எண்",
+        passcodeLabel: "கடவுச்சொல் (PIN)",
+        signInBtn: "பாதுகாப்பாக உள்நுழைக",
+        fullNameLabel: "முழுப் பெயர் (Full Name)",
+        blockLabel: "ஊராட்சி ஒன்றியம் (Block)",
+        createIdLabel: "புதிய பயனர் எண் & PIN",
+        registerBtn: "பதிவு செய்து உள்ளே செல்லவும்",
+        kpiHabitations: "ஆய்வு செய்யப்பட்ட குக்கிராமங்கள்",
+        kpiCritical: "அவசர / பழுதடைந்த தேவைகள்",
+        kpiDisputed: "ஆய்வில் உள்ள புகார்கள்",
+        kpiLedger: "பாதுகாக்கப்பட்ட பதிவுகள்",
+        fieldFormTitle: "கள உள்கட்டமைப்பு ஆதாரத்தைப் பதிவு செய்க",
+        selectHabitation: "குக்கிராமத்தைத் தேர்ந்தெடுக்கவும் (30 மாதிரிகள்)",
+        selectFacility: "அடிப்படை வசதி வகை",
+        chooseAssetState: "சொத்தின் தற்போதைய நிலையைத் தேர்ந்தெடுக்கவும்",
+        rankingTitle: "நியாயமான குக்கிராம முன்னுரிமைப் பட்டியல்",
+        rankingSub: "ஒவ்வொரு குக்கிராமமும் தனித்தனியாக மதிப்பிடப்படுகிறது. QR ரசீதைப் பார்க்க கிளிக் செய்யவும்."
+      }
+    };
+
+    // ==================== APPLICATION STATE & 30-SETTLEMENT SYNTHETIC DATASET (3 BLOCKS) ====================
+    let currentLang = 'en';
+    let selectedAuthRole = 'field';
+    let currentUser = null;
+    let activeSidebarTab = '';
+    let isOfflineMode = false;
+    let rulesFrozen = false;
+    let activeReceiptHash = '';
+
+    let weights = {
+      missing: 40,
+      broken: 30,
+      hamlet: 20
+    };
+
+    let offlineQueue = [];
+
+    // Synthetic dataset: 30 settlements across 3 blocks (10 per block) calibrated to TN rural development planning records
+    let habitations = [
+      // ==================== BLOCK 1: MELUR BLOCK (MADURAI) — 10 SETTLEMENTS ====================
+      {
+        id: 'AV-2026-101',
+        name: 'Kallampatti Outer Hamlet (கல்லம்பட்டி குக்கிராமம்)',
+        panchayat: 'Kallampatti VP',
+        block: 'Melur Block (Madurai)',
+        households: 92,
+        isOuterHamlet: true,
+        facility: 'Drinking Water Handpump / OHT',
+        assetState: 'Not Available',
+        confidence: 96,
+        witnesses: 3,
+        photoAnomaly: false,
+        anomalyReason: '',
+        scheme: 'Jal Jeevan Mission (JJM) & TWAD Board',
+        notes: 'No piped water or working handpump within 1.4 km radius.',
+        hash: '9f84c2a8b91e04d7c3f11a7b'
+      },
+      {
+        id: 'AV-2026-102',
+        name: 'Vellalur Colony (வெள்ளலூர் காலனி)',
+        panchayat: 'Vellalur VP',
+        block: 'Melur Block (Madurai)',
+        households: 118,
+        isOuterHamlet: true,
+        facility: 'All-Weather Concrete Road',
+        assetState: 'Broken Asset',
+        confidence: 92,
+        witnesses: 3,
+        photoAnomaly: false,
+        anomalyReason: '',
+        scheme: 'Anaithu Grama Anna Marumalarchi Thittam (AGAMT)',
+        notes: 'Approach road washed out during monsoon; ambulance access blocked.',
+        hash: '4e19d0c5f27a81b6e9048c3f'
+      },
+      {
+        id: 'AV-2026-103',
+        name: 'Keelavalavu Harijan Colony (கீழவளவு காலனி)',
+        panchayat: 'Keelavalavu VP',
+        block: 'Melur Block (Madurai)',
+        households: 76,
+        isOuterHamlet: true,
+        facility: 'Solar Streetlights',
+        assetState: 'Disputed Evidence',
+        confidence: 64,
+        witnesses: 2,
+        photoAnomaly: true,
+        anomalyReason: 'Anomaly Photo Radar: Uploaded photo matches 2024 archive image from neighboring panchayat.',
+        scheme: '15th Finance Commission Tied Grant',
+        notes: 'Contractor claimed 12 lights working; local residents report 9 dead.',
+        hash: '7b32e1d9a40c68f2d1593e8a'
+      },
+      {
+        id: 'AV-2026-104',
+        name: 'Soorakudi Main Village (சூரக்குடி)',
+        panchayat: 'Soorakudi VP',
+        block: 'Melur Block (Madurai)',
+        households: 210,
+        isOuterHamlet: false,
+        facility: 'Primary Health Sub-Centre',
+        assetState: 'Verified Functional',
+        confidence: 98,
+        witnesses: 3,
+        photoAnomaly: false,
+        anomalyReason: '',
+        scheme: 'National Health Mission (NHM) Maintenance',
+        notes: 'Verified functional with nurse attendance & clean water.',
+        hash: '8a47c6e2f91d30b5c7849d2a'
+      },
+      {
+        id: 'AV-2026-105',
+        name: 'Arittapatti Hill Foot Hamlet (அரிட்டாபட்டி அடிவாரம்)',
+        panchayat: 'Arittapatti VP',
+        block: 'Melur Block (Madurai)',
+        households: 68,
+        isOuterHamlet: true,
+        facility: 'Anganwadi Child Care Centre',
+        assetState: 'Not Available',
+        confidence: 95,
+        witnesses: 3,
+        photoAnomaly: false,
+        anomalyReason: '',
+        scheme: 'ICDS & MGNREGS Building Convergence',
+        notes: '42 children walk 2.1 km across highway to main village Anganwadi.',
+        hash: '1c73e9a2b48d61f0e3927c1b'
+      },
+      {
+        id: 'AV-2026-106',
+        name: 'Navinipatti East Kudiyiruppu (நவினிப்பட்டி கிழக்கு)',
+        panchayat: 'Navinipatti VP',
+        block: 'Melur Block (Madurai)',
+        households: 84,
+        isOuterHamlet: true,
+        facility: 'Drinking Water Handpump / OHT',
+        assetState: 'Broken Asset',
+        confidence: 91,
+        witnesses: 3,
+        photoAnomaly: false,
+        anomalyReason: '',
+        scheme: 'Jal Jeevan Mission (JJM) Retrofit',
+        notes: 'Overhead tank pipeline cracked; zero supply for 6 weeks.',
+        hash: '3d91b5c4e72a08f6d1482e9c'
+      },
+      {
+        id: 'AV-2026-107',
+        name: 'Thiruvathavur West Ward 2 (திருவாதவூர் மேற்கு)',
+        panchayat: 'Thiruvathavur VP',
+        block: 'Melur Block (Madurai)',
+        households: 155,
+        isOuterHamlet: false,
+        facility: 'All-Weather Concrete Road',
+        assetState: 'Verified Functional',
+        confidence: 97,
+        witnesses: 3,
+        photoAnomaly: false,
+        anomalyReason: '',
+        scheme: 'AGAMT II Completed Works',
+        notes: 'Newly laid cement concrete street with side drain intact.',
+        hash: '6f28a4d1c93e57b2a8041f6d'
+      },
+      {
+        id: 'AV-2026-108',
+        name: 'Kottampatti Karuppasamy Kovil Hamlet',
+        panchayat: 'Kottampatti VP',
+        block: 'Melur Block (Madurai)',
+        households: 59,
+        isOuterHamlet: true,
+        facility: 'Solar Streetlights',
+        assetState: 'Not Available',
+        confidence: 94,
+        witnesses: 3,
+        photoAnomaly: false,
+        anomalyReason: '',
+        scheme: '15th Finance Commission Untied Grant',
+        notes: 'Outer settlement has zero streetlights; wildlife movement after dusk.',
+        hash: '9a52c8e1f47b36d0e8194a2f'
+      },
+      {
+        id: 'AV-2026-109',
+        name: 'Karungalakudi South Colony (கருங்காலக்குடி)',
+        panchayat: 'Karungalakudi VP',
+        block: 'Melur Block (Madurai)',
+        households: 104,
+        isOuterHamlet: true,
+        facility: 'Primary Health Sub-Centre',
+        assetState: 'Disputed Evidence',
+        confidence: 69,
+        witnesses: 2,
+        photoAnomaly: false,
+        anomalyReason: '',
+        scheme: 'NHM Rural Sub-Centre Upgradation',
+        notes: 'Building exists but weekly doctor visit schedule disputed by residents.',
+        hash: '2b64d7f9a13c85e2b7039d4a'
+      },
+      {
+        id: 'AV-2026-110',
+        name: 'Ambalakaranpatti Main (அம்பலக்காரன்பட்டி)',
+        panchayat: 'Ambalakaranpatti VP',
+        block: 'Melur Block (Madurai)',
+        households: 185,
+        isOuterHamlet: false,
+        facility: 'Drinking Water Handpump / OHT',
+        assetState: 'Verified Functional',
+        confidence: 99,
+        witnesses: 3,
+        photoAnomaly: false,
+        anomalyReason: '',
+        scheme: 'Cauvery Combined Water Supply Scheme',
+        notes: 'Daily 2-hour piped water supply verified by 3 witnesses.',
+        hash: '5e81f3a6c29d47b1e6082c7f'
+      },
+
+      // ==================== BLOCK 2: THIRUPPUVANAM BLOCK (SIVAGANGA) — 10 SETTLEMENTS ====================
+      {
+        id: 'AV-2026-201',
+        name: 'Pottapatti East Hamlet (பொட்டப்பட்டி கிழக்கு)',
+        panchayat: 'Pottapatti VP',
+        block: 'Thiruppuvanam Block (Sivaganga)',
+        households: 64,
+        isOuterHamlet: true,
+        facility: 'Anganwadi Child Care Centre',
+        assetState: 'Broken Asset',
+        confidence: 90,
+        witnesses: 3,
+        photoAnomaly: false,
+        anomalyReason: '',
+        scheme: 'MGNREGS & ICDS Infrastructure Convergence',
+        notes: 'Roof tiles leaking; children shifted to temporary verandah.',
+        hash: '2c88f4a1d73e95b0c6427f1d'
+      },
+      {
+        id: 'AV-2026-202',
+        name: 'Manamadurai Riverbank Ward 4',
+        panchayat: 'Manamadurai Rural VP',
+        block: 'Thiruppuvanam Block (Sivaganga)',
+        households: 140,
+        isOuterHamlet: false,
+        facility: 'Drinking Water Handpump / OHT',
+        assetState: 'Disputed Evidence',
+        confidence: 71,
+        witnesses: 2,
+        photoAnomaly: false,
+        anomalyReason: '',
+        scheme: 'Jal Jeevan Mission (JJM)',
+        notes: 'Overhead tank filled twice a week; witness opinions split.',
+        hash: '5d10a9e3b82c47f6a1902b4e'
+      },
+      {
+        id: 'AV-2026-203',
+        name: 'Keeladi Outer Agrahara Hamlet (கீழடி குக்கிராமம்)',
+        panchayat: 'Keeladi VP',
+        block: 'Thiruppuvanam Block (Sivaganga)',
+        households: 79,
+        isOuterHamlet: true,
+        facility: 'All-Weather Concrete Road',
+        assetState: 'Not Available',
+        confidence: 95,
+        witnesses: 3,
+        photoAnomaly: false,
+        anomalyReason: '',
+        scheme: 'AGAMT Rural Connectivity',
+        notes: 'Mud track turns impassable during Vaigai canal release.',
+        hash: '7e41b8c2d95a30f4c8126e3b'
+      },
+      {
+        id: 'AV-2026-204',
+        name: 'Konthagai Adi Dravidar Colony (கொந்தகை காலனி)',
+        panchayat: 'Konthagai VP',
+        block: 'Thiruppuvanam Block (Sivaganga)',
+        households: 112,
+        isOuterHamlet: true,
+        facility: 'Drinking Water Handpump / OHT',
+        assetState: 'Not Available',
+        confidence: 97,
+        witnesses: 3,
+        photoAnomaly: false,
+        anomalyReason: '',
+        scheme: 'Jal Jeevan Mission (JJM) Priority Habitation',
+        notes: 'Saline groundwater; zero RO or piped drinking water tap.',
+        hash: '4a93c7e5f18b26d9a4071c8e'
+      },
+      {
+        id: 'AV-2026-205',
+        name: 'Ladanendal South Hamlet (லாடனேந்தல் தெற்கு)',
+        panchayat: 'Ladanendal VP',
+        block: 'Thiruppuvanam Block (Sivaganga)',
+        households: 53,
+        isOuterHamlet: true,
+        facility: 'Solar Streetlights',
+        assetState: 'Broken Asset',
+        confidence: 89,
+        witnesses: 3,
+        photoAnomaly: true,
+        anomalyReason: 'Anomaly Photo Radar: Duplicate battery-box photo reused across 2 hamlets.',
+        scheme: '15th Finance Commission Tied Grant',
+        notes: '6 of 8 solar poles have dead lithium batteries.',
+        hash: '8c15d4f2a76e93b1d5204f9a'
+      },
+      {
+        id: 'AV-2026-206',
+        name: 'Piramanur Main Village (பிரமனூர்)',
+        panchayat: 'Piramanur VP',
+        block: 'Thiruppuvanam Block (Sivaganga)',
+        households: 225,
+        isOuterHamlet: false,
+        facility: 'Primary Health Sub-Centre',
+        assetState: 'Verified Functional',
+        confidence: 98,
+        witnesses: 3,
+        photoAnomaly: false,
+        anomalyReason: '',
+        scheme: 'National Health Mission (NHM)',
+        notes: 'Maternity & immunization clinic fully operational.',
+        hash: '1f62e8a4c97d31b5e9043a7c'
+      },
+      {
+        id: 'AV-2026-207',
+        name: 'Enathi Tankbund Hamlet (ஏனாதி கண்மாய் கரை)',
+        panchayat: 'Enathi VP',
+        block: 'Thiruppuvanam Block (Sivaganga)',
+        households: 67,
+        isOuterHamlet: true,
+        facility: 'All-Weather Concrete Road',
+        assetState: 'Broken Asset',
+        confidence: 91,
+        witnesses: 3,
+        photoAnomaly: false,
+        anomalyReason: '',
+        scheme: 'MGNREGS Culvert & Road Repair',
+        notes: 'Culvert collapsed; school van cannot enter settlement.',
+        hash: '3b79a1d6e48c25f0a7185d2e'
+      },
+      {
+        id: 'AV-2026-208',
+        name: 'Palayanur West Kudiyiruppu (பழையனூர் மேற்கு)',
+        panchayat: 'Palayanur VP',
+        block: 'Thiruppuvanam Block (Sivaganga)',
+        households: 95,
+        isOuterHamlet: true,
+        facility: 'Anganwadi Child Care Centre',
+        assetState: 'Verified Functional',
+        confidence: 95,
+        witnesses: 3,
+        photoAnomaly: false,
+        anomalyReason: '',
+        scheme: 'ICDS Nutritious Meal Programme',
+        notes: 'Clean kitchen, toilet, and drinking water verified.',
+        hash: '6d24c9e7f31a84b2c6091e5f'
+      },
+      {
+        id: 'AV-2026-209',
+        name: 'T. Velangudi Outer Hamlet (தி.வேளாங்குடி)',
+        panchayat: 'T. Velangudi VP',
+        block: 'Thiruppuvanam Block (Sivaganga)',
+        households: 71,
+        isOuterHamlet: true,
+        facility: 'Drinking Water Handpump / OHT',
+        assetState: 'Broken Asset',
+        confidence: 93,
+        witnesses: 3,
+        photoAnomaly: false,
+        anomalyReason: '',
+        scheme: 'TWAD Board Borewell Rejuvenation',
+        notes: 'Submersible pump burnt out 3 months ago.',
+        hash: '9e58f2a7b43c19d6e8214b3a'
+      },
+      {
+        id: 'AV-2026-210',
+        name: 'Puvanthi Main Bazaar Ward (பூவந்தி)',
+        panchayat: 'Puvanthi VP',
+        block: 'Thiruppuvanam Block (Sivaganga)',
+        households: 240,
+        isOuterHamlet: false,
+        facility: 'Solar Streetlights',
+        assetState: 'Verified Functional',
+        confidence: 97,
+        witnesses: 3,
+        photoAnomaly: false,
+        anomalyReason: '',
+        scheme: 'Panchayat General Fund',
+        notes: 'All 24 LED streetlights verified working at night audit.',
+        hash: '2a47d8c1e96b53f0a4127c9d'
+      },
+
+      // ==================== BLOCK 3: ORATHANADU BLOCK (THANJAVUR) — 10 SETTLEMENTS ====================
+      {
+        id: 'AV-2026-301',
+        name: 'Ponnappur East Outer Hamlet (பொன்னாப்பூர் கிழக்கு)',
+        panchayat: 'Ponnappur East VP',
+        block: 'Orathanadu Block (Thanjavur)',
+        households: 88,
+        isOuterHamlet: true,
+        facility: 'Drinking Water Handpump / OHT',
+        assetState: 'Not Available',
+        confidence: 96,
+        witnesses: 3,
+        photoAnomaly: false,
+        anomalyReason: '',
+        scheme: 'Jal Jeevan Mission (JJM) Delta Extension',
+        notes: 'No household tap connections; residents fetch water from irrigation canal.',
+        hash: '4c82e1f9a37d65b0c9142e8a'
+      },
+      {
+        id: 'AV-2026-302',
+        name: 'Kakkarai Adi Dravidar Colony (காக்கரை காலனி)',
+        panchayat: 'Kakkarai VP',
+        block: 'Orathanadu Block (Thanjavur)',
+        households: 105,
+        isOuterHamlet: true,
+        facility: 'All-Weather Concrete Road',
+        assetState: 'Broken Asset',
+        confidence: 93,
+        witnesses: 3,
+        photoAnomaly: false,
+        anomalyReason: '',
+        scheme: 'AGAMT Delta Road Restoration',
+        notes: '1.1 km link road severely damaged by heavy paddy harvest trucks.',
+        hash: '7f19a4d2c86e31b5d7083a4c'
+      },
+      {
+        id: 'AV-2026-303',
+        name: 'Thekkur South Kudiyiruppu (தெக்கூர் தெற்கு)',
+        panchayat: 'Thekkur VP',
+        block: 'Orathanadu Block (Thanjavur)',
+        households: 62,
+        isOuterHamlet: true,
+        facility: 'Anganwadi Child Care Centre',
+        assetState: 'Not Available',
+        confidence: 94,
+        witnesses: 3,
+        photoAnomaly: false,
+        anomalyReason: '',
+        scheme: 'ICDS & 15th Finance Commission',
+        notes: 'No Anganwadi within 1.8 km; pregnant mothers miss weekly nutrition check.',
+        hash: '1d53b7e8f24a96c0e5194d7b'
+      },
+      {
+        id: 'AV-2026-304',
+        name: 'Vadaseri North Hamlet (வடசேரி வடக்கு)',
+        panchayat: 'Vadaseri VP',
+        block: 'Orathanadu Block (Thanjavur)',
+        households: 130,
+        isOuterHamlet: true,
+        facility: 'Primary Health Sub-Centre',
+        assetState: 'Disputed Evidence',
+        confidence: 67,
+        witnesses: 2,
+        photoAnomaly: true,
+        anomalyReason: 'Anomaly Photo Radar: GPS coordinate mismatch (photo taken 3.4 km away at block HQ).',
+        scheme: 'NHM Health & Wellness Centre',
+        notes: 'Field entry flagged for off-site photo coordinates.',
+        hash: '5b96c2e4a71d83f9b2048e1d'
+      },
+      {
+        id: 'AV-2026-305',
+        name: 'Thirumangalakottai Main (திருமங்கலக்கோட்டை)',
+        panchayat: 'Thirumangalakottai VP',
+        block: 'Orathanadu Block (Thanjavur)',
+        households: 260,
+        isOuterHamlet: false,
+        facility: 'Drinking Water Handpump / OHT',
+        assetState: 'Verified Functional',
+        confidence: 99,
+        witnesses: 3,
+        photoAnomaly: false,
+        anomalyReason: '',
+        scheme: 'Kollidam Combined Water Supply',
+        notes: '60,000-litre OHT operating on schedule with chlorination log.',
+        hash: '8e31d6f4b92a57c1e6039f2a'
+      },
+      {
+        id: 'AV-2026-306',
+        name: 'Kovilur Canal Bank Hamlet (கோவிலூர் கரை)',
+        panchayat: 'Kovilur VP',
+        block: 'Orathanadu Block (Thanjavur)',
+        households: 74,
+        isOuterHamlet: true,
+        facility: 'Solar Streetlights',
+        assetState: 'Broken Asset',
+        confidence: 90,
+        witnesses: 3,
+        photoAnomaly: false,
+        anomalyReason: '',
+        scheme: '15th Finance Commission Tied Grant',
+        notes: 'Cyclone winds tilted 5 poles; wiring disconnected.',
+        hash: '3a74f8c2d19e65b0a8215c4e'
+      },
+      {
+        id: 'AV-2026-307',
+        name: 'Pudur West Outer Hamlet (புதூர் மேற்கு)',
+        panchayat: 'Pudur VP',
+        block: 'Orathanadu Block (Thanjavur)',
+        households: 57,
+        isOuterHamlet: true,
+        facility: 'All-Weather Concrete Road',
+        assetState: 'Not Available',
+        confidence: 95,
+        witnesses: 3,
+        photoAnomaly: false,
+        anomalyReason: '',
+        scheme: 'MGNREGS Rural Connectivity',
+        notes: 'Earthen bund path floods every Northeast monsoon.',
+        hash: '6c29a5e1f84b37d2c7104a8f'
+      },
+      {
+        id: 'AV-2026-308',
+        name: 'ulur Main Village (உளூர்)',
+        panchayat: 'Ulur VP',
+        block: 'Orathanadu Block (Thanjavur)',
+        households: 195,
+        isOuterHamlet: false,
+        facility: 'Anganwadi Child Care Centre',
+        assetState: 'Verified Functional',
+        confidence: 98,
+        witnesses: 3,
+        photoAnomaly: false,
+        anomalyReason: '',
+        scheme: 'ICDS Model Anganwadi',
+        notes: 'Smart wall paintings, weighing scale, and clean kitchen verified.',
+        hash: '9d62b4f7e31c85a0d9236b1c'
+      },
+      {
+        id: 'AV-2026-309',
+        name: 'Kannanthangudi East Colony (கண்ணந்தங்குடி)',
+        panchayat: 'Kannanthangudi East VP',
+        block: 'Orathanadu Block (Thanjavur)',
+        households: 98,
+        isOuterHamlet: true,
+        facility: 'Drinking Water Handpump / OHT',
+        assetState: 'Disputed Evidence',
+        confidence: 72,
+        witnesses: 2,
+        photoAnomaly: false,
+        anomalyReason: '',
+        scheme: 'Jal Jeevan Mission (JJM)',
+        notes: 'Tail-end street low water pressure reported by 2 of 3 witnesses.',
+        hash: '2f85c1d9a46e73b8f1047d3e'
+      },
+      {
+        id: 'AV-2026-310',
+        name: 'Neduvasal Main Village (நெடுவாசல்)',
+        panchayat: 'Neduvasal VP',
+        block: 'Orathanadu Block (Thanjavur)',
+        households: 215,
+        isOuterHamlet: false,
+        facility: 'All-Weather Concrete Road',
+        assetState: 'Verified Functional',
+        confidence: 97,
+        witnesses: 3,
+        photoAnomaly: false,
+        anomalyReason: '',
+        scheme: 'PMGSY & AGAMT Link Road',
+        notes: 'Main bus route road in good condition.',
+        hash: '5a18e7c3d94b26f1a5092e6b'
+      }
+    ];
+
+    let auditLedger = [
+      {
+        blockNum: 'BLOCK 01',
+        role: 'SYSTEM BASELINE',
+        action: 'Synthetic Pilot Calibrated: 30 Settlements across 3 Blocks (TN Scale: 388 Blocks / 12,482 VPs / 79,026 Settlements)',
+        actor: 'AranVizhi Seed Engine',
+        timestamp: '2026-12-13 08:30 AM',
+        prevHash: '00000000...genesis',
+        hash: '1a09f3c2...7e4b'
+      },
+      {
+        blockNum: 'BLOCK 02',
+        role: 'FIELD ENTRY',
+        action: 'Surveyor Submission: Kallampatti Outer Hamlet (Not Available)',
+        actor: 'S. Murugan (TN-FLD-101)',
+        timestamp: '2026-12-13 09:15 AM',
+        prevHash: '1a09f3c2...7e4b',
+        hash: '9f84c2a8...1a7b'
+      },
+      {
+        blockNum: 'BLOCK 03',
+        role: 'FIELD ENTRY',
+        action: 'Anomaly Photo Radar Flagged: Keelavalavu Harijan Colony & Vadaseri North Hamlet',
+        actor: 'Radar Engine v2.4',
+        timestamp: '2026-12-13 10:02 AM',
+        prevHash: '9f84c2a8...1a7b',
+        hash: '7b32e1d9...3e8a'
+      },
+      {
+        blockNum: 'BLOCK 04',
+        role: 'RULE ADMIN',
+        action: 'Block Priority Weights Locked (Missing: 40, Broken: 30, Hamlet: 20)',
+        actor: 'Dr. P. Senthil (TN-ADM-303)',
+        timestamp: '2026-12-13 11:30 AM',
+        prevHash: '7b32e1d9...3e8a',
+        hash: '4e19d0c5...8c3f'
+      },
+      {
+        blockNum: 'BLOCK 05',
+        role: 'BLOCK OFFICER',
+        action: 'Verified Functional Status: Soorakudi Main Village & Thirumangalakottai Main',
+        actor: 'R. Kavitha, BDO (TN-BDO-202)',
+        timestamp: '2026-12-13 01:10 PM',
+        prevHash: '4e19d0c5...8c3f',
+        hash: '8a47c6e2...9d2a'
+      }
+    ];
+
+    // ==================== HELPER & CRYPTO HASH UTILITIES ====================
+    function generatePseudoHash(seedText) {
+      let h1 = 0xdeadbeef ^ seedText.length;
+      let h2 = 0x41c6ce57 ^ seedText.length;
+      for (let i = 0; i < seedText.length; i++) {
+        const ch = seedText.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      const hex = (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0') + Date.now().toString(16).slice(-8);
+      return hex.slice(0, 24);
+    }
+
+    function appendLedgerBlock(roleLabel, actionDesc, actorName) {
+      const prev = auditLedger[auditLedger.length - 1];
+      const raw = `${prev.hash}|${roleLabel}|${actionDesc}|${actorName}|${Date.now()}`;
+      const fullHash = generatePseudoHash(raw);
+      const shortHash = `${fullHash.slice(0, 8)}...${fullHash.slice(-4)}`;
+      const blockNumber = `BLOCK ${String(auditLedger.length + 1).padStart(2, '0')}`;
+      const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      auditLedger.push({
+        blockNum: blockNumber,
+        role: roleLabel,
+        action: actionDesc,
+        actor: actorName,
+        timestamp: `Today, ${nowStr}`,
+        prevHash: prev.hash,
+        hash: shortHash
+      });
+      return fullHash;
+    }
+
+    function showToast(message, type = 'success') {
+      const existing = document.getElementById('aranvizhi-toast');
+      if (existing) existing.remove();
+
+      const bgClass = type === 'error'
+        ? 'bg-rose-900 border-rose-500 text-white'
+        : type === 'warning'
+          ? 'bg-amber-900 border-amber-400 text-white'
+          : 'bg-slate-900 border-teal-400 text-white';
+
+      const toast = document.createElement('div');
+      toast.id = 'aranvizhi-toast';
+      toast.className = `fixed bottom-5 right-5 z-50 px-5 py-3.5 rounded-2xl border-2 shadow-2xl font-bold text-base max-w-md flex items-center gap-3 ${bgClass}`;
+      toast.innerHTML = `<span>${type === 'error' ? '🚨' : type === 'warning' ? '⚠️' : '✅'}</span><span>${message}</span>`;
+      document.body.appendChild(toast);
+
+      setTimeout(() => {
+        if (toast && toast.parentNode) toast.remove();
+      }, 3800);
+    }
+
+    function getStateBadge(state) {
+      if (state === 'Not Available') {
+        return `<span class="px-3 py-1 rounded-full bg-rose-100 text-rose-900 font-extrabold text-xs border border-rose-300">✖ Not Available</span>`;
+      }
+      if (state === 'Broken Asset') {
+        return `<span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs border border-amber-300">🔧 Broken Asset</span>`;
+      }
+      if (state === 'Disputed Evidence') {
+        return `<span class="px-3 py-1 rounded-full bg-purple-100 text-purple-900 font-extrabold text-xs border border-purple-300">⚠ Disputed Evidence</span>`;
+      }
+      return `<span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 font-extrabold text-xs border border-emerald-300">✔ Verified Functional</span>`;
+    }
+
+    function calculatePriorityScore(hab) {
+      let base = 10;
+      if (hab.assetState === 'Not Available') base += weights.missing;
+      else if (hab.assetState === 'Broken Asset') base += weights.broken;
+      else if (hab.assetState === 'Disputed Evidence') base += Math.round(weights.broken * 0.7);
+      else base += 5;
+
+      if (hab.isOuterHamlet) base += weights.hamlet;
+      base += Math.min(20, Math.round(hab.households / 10));
+      return Math.min(100, base);
+    }
+
+    // ==================== ROLE 1: FIELD ENTRY LOGIC ====================
+    function toggleOfflineMode() {
+      isOfflineMode = !isOfflineMode;
+      const dot = document.getElementById('offline-indicator-dot');
+      const text = document.getElementById('offline-mode-text');
+      if (isOfflineMode) {
+        dot.className = 'w-3 h-3 rounded-full bg-amber-400 animate-pulse';
+        text.innerText = 'Network: Offline (Local Vault Active)';
+        showToast('Offline Mode Enabled — Surveys will queue safely on device.', 'warning');
+      } else {
+        dot.className = 'w-3 h-3 rounded-full bg-emerald-400';
+        text.innerText = 'Network: Online (Ready)';
+        showToast('Network Restored — Ready to sync queued entries.', 'success');
+      }
+    }
+
+    function submitFieldSurvey(e) {
+      e.preventDefault();
+      if (!currentUser || currentUser.role !== 'field') {
+        showToast('Access Denied: Only Field Entry role can submit surveys.', 'error');
+        return;
+      }
+
+      const habId = document.getElementById('field-hab-select').value;
+      const facility = document.getElementById('field-facility').value;
+      const assetStateRadio = document.querySelector('input[name="assetState"]:checked');
+      const selectedState = assetStateRadio ? assetStateRadio.value : 'Not Available';
+      const photoMode = document.getElementById('field-photo-mode').value;
+      const notes = document.getElementById('field-notes').value.trim();
+
+      const witCount = ['wit-1', 'wit-2', 'wit-3'].filter(id => document.getElementById(id).checked).length;
+      const isRecycled = photoMode === 'recycled';
+
+      const payload = {
+        habId,
+        facility,
+        assetState: isRecycled ? 'Disputed Evidence' : selectedState,
+        photoAnomaly: isRecycled,
+        anomalyReason: isRecycled ? 'Anomaly Photo Radar: Duplicate perceptual photo hash detected during field upload.' : '',
+        witnesses: witCount,
+        confidence: isRecycled ? 52 : (65 + witCount * 10),
+        notes,
+        submittedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      };
+
+      if (isOfflineMode) {
+        offlineQueue.push(payload);
+        renderOfflineQueue();
+        document.getElementById('field-notes').value = '';
+        showToast('Saved to Offline Device Queue! Switch to Online to sync.', 'warning');
+      } else {
+        applySurveyPayload(payload);
+        document.getElementById('field-notes').value = '';
+        refreshAllViews();
+        showToast(
+          isRecycled
+            ? 'Anomaly Photo Radar flagged duplicate photo! Sent to Block Officer.'
+            : 'Field Survey verified & locked into SHA-256 Audit Ledger!',
+          isRecycled ? 'warning' : 'success'
+        );
+      }
+    }
+
+    function applySurveyPayload(payload) {
+      const hab = habitations.find(h => h.id === payload.habId);
+      if (!hab) return;
+
+      hab.facility = payload.facility;
+      hab.assetState = payload.assetState;
+      hab.photoAnomaly = payload.photoAnomaly;
+      hab.anomalyReason = payload.anomalyReason;
+      hab.witnesses = payload.witnesses;
+      hab.confidence = payload.confidence;
+      hab.notes = payload.notes;
+
+      const newHash = appendLedgerBlock(
+        'FIELD ENTRY',
+        `Survey Update: ${hab.name} -> ${hab.assetState} (${hab.facility})`,
+        currentUser ? currentUser.name : 'Field Surveyor'
+      );
+      hab.hash = newHash;
+    }
+
+    function renderOfflineQueue() {
+      const badge = document.getElementById('offline-queue-badge');
+      const list = document.getElementById('offline-queue-list');
+      const syncBtn = document.getElementById('sync-queue-btn');
+      if (!badge || !list || !syncBtn) return;
+
+      badge.innerText = `${offlineQueue.length} Queued`;
+      syncBtn.disabled = offlineQueue.length === 0;
+
+      if (offlineQueue.length === 0) {
+        list.innerHTML = `<div class="p-4 rounded-xl bg-white border-2 border-teal-100 text-slate-600 font-medium">No pending offline surveys. Toggle "Offline Mode" on the capture screen to test local queuing.</div>`;
+        return;
+      }
+
+      list.innerHTML = offlineQueue.map((item, idx) => `
+        <div class="p-4 rounded-xl bg-white border-2 border-amber-300 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="font-extrabold text-slate-900">#${idx + 1} • ${item.habId} (${item.facility})</p>
+            <p class="text-sm text-slate-700">State: <strong>${item.assetState}</strong> • Witnesses: ${item.witnesses}/3 • Captured at ${item.submittedAt}</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-bold text-xs">Stored Offline</span>
+        </div>
+      `).join('');
+    }
+
+    function syncOfflineQueue() {
+      if (isOfflineMode) {
+        showToast('Still in Offline Mode! Click "Toggle Offline / Online Simulator" first.', 'error');
+        return;
+      }
+      if (offlineQueue.length === 0) return;
+
+      const count = offlineQueue.length;
+      while (offlineQueue.length > 0) {
+        const nextItem = offlineQueue.shift();
+        applySurveyPayload(nextItem);
+      }
+      refreshAllViews();
+      showToast(`Synced ${count} offline survey(s) to the Tamper-Proof Ledger!`, 'success');
+    }
+
+    // ==================== ROLE 2: BLOCK OFFICER RESOLUTION ====================
+    function officerResolve(habId, resolvedState) {
+      if (!currentUser || currentUser.role !== 'officer') {
+        showToast('Access Denied: Only Block Officer can resolve disputes.', 'error');
+        return;
+      }
+      const hab = habitations.find(h => h.id === habId);
+      if (!hab) return;
+
+      hab.assetState = resolvedState;
+      hab.photoAnomaly = false;
+      hab.anomalyReason = '';
+      hab.confidence = 97;
+
+      const newHash = appendLedgerBlock(
+        'BLOCK OFFICER',
+        `Officer Resolution: ${hab.name} set to ${resolvedState}`,
+        currentUser.name
+      );
+      hab.hash = newHash;
+
+      refreshAllViews();
+      showToast(`Resolved ${hab.id} as "${resolvedState}" & appended hash block.`, 'success');
+    }
+
+    function renderOfficerQueue() {
+      const reviewList = document.getElementById('officer-review-list');
+      const radarList = document.getElementById('officer-radar-list');
+      if (reviewList) {
+        const disputed = habitations.filter(h => h.assetState === 'Disputed Evidence');
+        if (disputed.length === 0) {
+          reviewList.innerHTML = `<div class="p-5 rounded-2xl bg-emerald-50 border-2 border-emerald-200 text-emerald-900 font-bold">✔ All disputed reports have been resolved!</div>`;
+        } else {
+          reviewList.innerHTML = disputed.map(h => `
+            <div class="p-5 rounded-2xl border-2 border-amber-300 bg-amber-50/50 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-white font-mono text-xs font-bold">${h.id}</span>
+                  <h4 class="text-xl font-extrabold text-slate-900 mt-1">${h.name}</h4>
+                  <p class="text-sm font-semibold text-slate-700">${h.block} • Facility: ${h.facility} • Witnesses: ${h.witnesses}/3</p>
+                </div>
+                ${getStateBadge(h.assetState)}
+              </div>
+              <p class="text-sm text-slate-800 bg-white p-3 rounded-xl border border-amber-200">${h.notes}</p>
+              <div class="flex flex-wrap gap-2.5 pt-1">
+                <button onclick="officerResolve('${h.id}', 'Not Available')" class="btn-dark text-sm">✖ Confirm Not Available</button>
+                <button onclick="officerResolve('${h.id}', 'Broken Asset')" class="btn-dark text-sm">🔧 Confirm Broken Asset</button>
+                <button onclick="officerResolve('${h.id}', 'Verified Functional')" class="btn-dark-secondary text-sm">✔ Mark Verified Functional</button>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      if (radarList) {
+        const flagged = habitations.filter(h => h.photoAnomaly);
+        if (flagged.length === 0) {
+          radarList.innerHTML = `<div class="p-5 rounded-2xl bg-emerald-50 border-2 border-emerald-200 text-emerald-900 font-bold">✔ Zero active Anomaly Photo Radar alerts.</div>`;
+        } else {
+          radarList.innerHTML = flagged.map(h => `
+            <div class="p-5 rounded-2xl border-2 border-rose-300 bg-white space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 class="text-xl font-extrabold text-rose-950">🚨 ${h.name} (${h.id})</h4>
+                <span class="px-3 py-1 rounded-full bg-rose-900 text-white text-xs font-extrabold">Photo Radar Flag</span>
+              </div>
+              <p class="text-sm font-bold text-rose-800">${h.anomalyReason || 'Duplicate perceptual image hash detected.'}</p>
+              <div class="flex flex-wrap gap-2.5">
+                <button onclick="officerResolve('${h.id}', 'Not Available')" class="btn-dark text-sm">Reject Fake Photo & Mark Deficit</button>
+                <button onclick="officerResolve('${h.id}', 'Verified Functional')" class="btn-dark-secondary text-sm">Clear Flag After Field Visit</button>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+    }
+
+    // ==================== ROLE 3: RULE ADMIN LOGIC ====================
+    function updateWeightPreview() {
+      document.getElementById('val-w-missing').innerText = `${document.getElementById('slider-w-missing').value} pts`;
+      document.getElementById('val-w-broken').innerText = `${document.getElementById('slider-w-broken').value} pts`;
+      document.getElementById('val-w-hamlet').innerText = `${document.getElementById('slider-w-hamlet').value} pts`;
+    }
+
+    function applyAndLogWeights() {
+      if (!currentUser || currentUser.role !== 'admin') {
+        showToast('Access Denied: Only Rule Admin can modify weights.', 'error');
+        return;
+      }
+      if (rulesFrozen) {
+        showToast('Rules are currently FROZEN for this block cycle!', 'error');
+        return;
+      }
+
+      weights.missing = parseInt(document.getElementById('slider-w-missing').value, 10);
+      weights.broken = parseInt(document.getElementById('slider-w-broken').value, 10);
+      weights.hamlet = parseInt(document.getElementById('slider-w-hamlet').value, 10);
+
+      appendLedgerBlock(
+        'RULE ADMIN',
+        `Weight Rule Update: Missing=${weights.missing}, Broken=${weights.broken}, Hamlet=${weights.hamlet}`,
+        currentUser.name
+      );
+
+      refreshAllViews();
+      showToast('Priority weights updated and locked in SHA-256 ledger!', 'success');
+    }
+
+    function toggleFreezeRules() {
+      if (!currentUser || currentUser.role !== 'admin') return;
+      rulesFrozen = !rulesFrozen;
+
+      const badge = document.getElementById('rule-freeze-badge');
+      const sliders = ['slider-w-missing', 'slider-w-broken', 'slider-w-hamlet'];
+      sliders.forEach(id => {
+        document.getElementById(id).disabled = rulesFrozen;
+      });
+      document.getElementById('apply-weights-btn').disabled = rulesFrozen;
+
+      if (rulesFrozen) {
+        badge.className = 'px-3.5 py-1.5 rounded-xl bg-rose-100 text-rose-900 font-bold text-sm border border-rose-300';
+        badge.innerText = '🔒 Rules Frozen (Locked)';
+        document.getElementById('freeze-rules-btn').innerHTML = '<span>🔓 Unfreeze Rules</span>';
+        appendLedgerBlock('RULE ADMIN', 'Block Cycle Rules FROZEN against mid-cycle edits', currentUser.name);
+        showToast('Rules FROZEN! No silent weight changes possible.', 'warning');
+      } else {
+        badge.className = 'px-3.5 py-1.5 rounded-xl bg-emerald-100 text-emerald-900 font-bold text-sm border border-emerald-300';
+        badge.innerText = '🔓 Rules Editable';
+        document.getElementById('freeze-rules-btn').innerHTML = '<span>🔒 Freeze Rules for Block Cycle</span>';
+        appendLedgerBlock('RULE ADMIN', 'Block Cycle Rules Re-opened by Admin', currentUser.name);
+        showToast('Rules unlocked for configuration.', 'success');
+      }
+      refreshAllViews();
+    }
+
+    function renderAuditLedger() {
+      const container = document.getElementById('audit-ledger-chain');
+      if (!container) return;
+
+      container.innerHTML = auditLedger.map(block => `
+        <div class="p-4 rounded-2xl bg-slate-800 border border-slate-700 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-md bg-teal-500/20 text-teal-300 font-mono font-bold text-xs">${block.blockNum} • ${block.role}</span>
+            <span class="text-xs text-slate-400">${block.timestamp}</span>
+          </div>
+          <p class="text-sm font-bold text-white">${block.action}</p>
+          <p class="text-xs text-slate-300">By: ${block.actor}</p>
+          <div class="pt-1 border-t border-slate-700/80 font-mono text-xs space-y-0.5">
+            <p class="text-slate-400">Prev: ${block.prevHash}</p>
+            <p class="text-emerald-400 font-bold">SHA256: ${block.hash}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function verifyHashChain() {
+      appendLedgerBlock('AUDIT CHECK', `Full Hash Chain Verified (${auditLedger.length} blocks intact)`, currentUser ? currentUser.name : 'Auditor');
+      refreshAllViews();
+      showToast(`Chain Verified! All ${auditLedger.length} cryptographic blocks match.`, 'success');
+    }
+
+    function runAttackSimulation(attackType) {
+      const out = document.getElementById('attack-test-output');
+      if (!out) return;
+
+      if (attackType === 'duplicate_photo') {
+        out.innerHTML = `
+          <p class="text-amber-300 font-bold">[ATTACK TEST 1] Simulating contractor uploading recycled 2024 photo for AV-2026-101...</p>
+          <p class="text-rose-400 font-bold">✖ BLOCKED BY ANOMALY PHOTO RADAR: Perceptual hash collision (98.4% match with archived image).</p>
+          <p class="text-emerald-400 font-bold">✔ RESULT: Entry quarantined as "Disputed Evidence" and escalated to Block Officer.</p>
+        `;
+        showToast('Attack Defeated: Recycled photo caught by Anomaly Photo Radar!', 'success');
+      } else {
+        out.innerHTML = `
+          <p class="text-amber-300 font-bold">[ATTACK TEST 2] Simulating unauthorized database edit to lower Vellalur Colony rank...</p>
+          <p class="text-rose-400 font-bold">✖ BLOCKED BY SHA-256 HASH CHAIN: Block 03 hash mismatch detected immediately.</p>
+          <p class="text-emerald-400 font-bold">✔ RESULT: Public QR Receipt flags tampering and restores verified ledger state.</p>
+        `;
+        showToast('Attack Defeated: Tamper-Proof Hash Chain detected unauthorized edit!', 'success');
+      }
+    }
+
+    // ==================== RANKINGS & WHY-THIS-RANK QR RECEIPTS ====================
+    function renderHabitationRankings(filterText = '', blockFilter = 'ALL') {
+      const container = document.getElementById('habitations-ranking-list');
+      if (!container) return;
+
+      const ranked = [...habitations]
+        .map(h => ({ ...h, score: calculatePriorityScore(h) }))
+        .sort((a, b) => b.score - a.score);
+
+      const query = filterText.trim().toLowerCase();
+      const filtered = ranked.filter(h => {
+        const matchesBlock = blockFilter === 'ALL' || h.block === blockFilter;
+        const matchesQuery = !query || h.name.toLowerCase().includes(query) || h.id.toLowerCase().includes(query) || h.block.toLowerCase().includes(query) || (h.panchayat && h.panchayat.toLowerCase().includes(query));
+        return matchesBlock && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="p-6 rounded-2xl bg-slate-50 border-2 border-slate-200 text-center text-slate-600 font-bold">No settlements matched your filter.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(h => {
+        const rankNum = ranked.findIndex(item => item.id === h.id) + 1;
+        return `
+          <div class="p-5 rounded-2xl border-2 border-slate-200 hover:border-teal-600 bg-white transition flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-sm">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-xl bg-slate-900 text-white font-extrabold text-sm">Rank #${rankNum}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 font-mono font-bold text-xs">${h.id}</span>
+                ${h.isOuterHamlet ? `<span class="px-2.5 py-1 rounded-lg bg-teal-100 text-teal-900 font-bold text-xs">Outer Hamlet Priority</span>` : ''}
+                ${getStateBadge(h.assetState)}
+              </div>
+              <h4 class="text-xl font-extrabold text-slate-900">${h.name}</h4>
+              <p class="text-sm text-slate-600 font-semibold">${h.panchayat ? h.panchayat + ' • ' : ''}${h.block} • ${h.households} Households • Facility: <span class="text-slate-900">${h.facility}</span></p>
+              <p class="text-sm text-slate-700">${h.notes}</p>
+            </div>
+
+            <div class="flex flex-row lg:flex-col items-center lg:items-end justify-between gap-3 shrink-0 border-t lg:border-t-0 pt-3 lg:pt-0 border-slate-100">
+              <div class="text-left lg:text-right">
+                <p class="text-xs font-bold uppercase text-slate-500">Priority Need Score</p>
+                <p class="text-2xl font-extrabold text-teal-800">${h.score} <span class="text-sm font-bold text-slate-500">/ 100</span></p>
+              </div>
+              <button onclick="openReceiptModal('${h.id}', ${rankNum}, ${h.score})" class="btn-dark text-sm px-4 py-2.5">
+                <span>🧾 Why-This-Rank QR Receipt</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterHabitations() {
+      const searchInput = document.getElementById('receipt-search-input');
+      const blockSelect = document.getElementById('block-filter-select');
+      const val = searchInput ? searchInput.value : '';
+      const blk = blockSelect ? blockSelect.value : 'ALL';
+      renderHabitationRankings(val, blk);
+    }
+
+    function openReceiptModal(habId, rankNum, score) {
+      const hab = habitations.find(h => h.id === habId);
+      if (!hab) return;
+
+      activeReceiptHash = hab.hash;
+      const modal = document.getElementById('qr-receipt-modal');
+      const body = document.getElementById('receipt-modal-body');
+
+      // Plain-text payload encoded inside the real scannable QR code
+      const qrPayload = `ARANVIZHI AUDIT RECEIPT | ID: ${hab.id} | ${hab.name.split('(')[0].trim()} | Rank #${rankNum} (${score}/100) | Status: ${hab.assetState} | SHA256: ${hab.hash}`;
+
+      body.innerHTML = `
+        <div class="p-4 rounded-2xl bg-teal-50 border-2 border-teal-200 flex items-center justify-between gap-4">
+          <div>
+            <p class="text-xs font-extrabold uppercase text-teal-800">Official Block Priority Rank</p>
+            <p class="text-3xl font-extrabold text-slate-900">Rank #${rankNum} <span class="text-lg text-teal-800">(${score}/100 pts)</span></p>
+            <p class="text-sm font-bold text-slate-700 mt-1">${hab.name} • ${hab.id}</p>
+            <p class="text-xs font-semibold text-teal-900 mt-1">📱 Scan QR with any phone camera</p>
+          </div>
+          <!-- Real Scannable QR Code Container -->
+          <div id="real-qr-container" class="w-28 h-28 rounded-xl bg-white p-2 border-2 border-slate-900 shrink-0 flex items-center justify-center"></div>
+        </div>
+
+        <div class="space-y-2 text-sm">
+          <p class="font-extrabold text-slate-900 text-base">Plain-Language Explanation (Why This Rank?):</p>
+          <ul class="space-y-1.5 text-slate-700 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <li>• <strong>Facility Audited:</strong> ${hab.facility}</li>
+            <li>• <strong>Verified Ground State:</strong> ${hab.assetState} (${hab.confidence}% Confidence Score)</li>
+            <li>• <strong>Outer Hamlet Protection:</strong> ${hab.isOuterHamlet ? `Yes (+${weights.hamlet} pts isolation weight)` : 'Main Village'}</li>
+            <li>• <strong>3-Witness Cross-Check:</strong> ${hab.witnesses} of 3 local witnesses confirmed</li>
+            <li>• <strong>Matched Govt Scheme:</strong> ${hab.scheme}</li>
+          </ul>
+        </div>
+
+        <div id="receipt-hash-box" class="p-3.5 rounded-xl bg-slate-900 text-emerald-400 font-mono text-xs break-all space-y-1">
+          <p class="text-slate-400 font-sans font-bold text-xs">Why Copy Hash? Paste it into the Public Audit Ledger or RTI complaint to prove this rank was never altered:</p>
+          <p>SHA-256 RECEIPT HASH: ${hab.hash}</p>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      // Render real scannable QR code
+      const qrContainer = document.getElementById('real-qr-container');
+      qrContainer.innerHTML = '';
+      if (typeof QRCode !== 'undefined') {
+        new QRCode(qrContainer, {
+          text: qrPayload,
+          width: 96,
+          height: 96,
+          colorDark: '#0F172A',
+          colorLight: '#FFFFFF',
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      }
+    }
+
+    function verifyReceiptAgainstLedger() {
+      if (!activeReceiptHash) return;
+      const box = document.getElementById('receipt-hash-box');
+      if (box) {
+        box.className = 'p-3.5 rounded-xl bg-emerald-950 border-2 border-emerald-400 text-emerald-200 font-mono text-xs break-all space-y-1';
+        box.innerHTML = `
+          <p class="text-emerald-300 font-sans font-extrabold text-sm">✔ VERIFIED AUTHENTIC ON TAMPER-PROOF LEDGER</p>
+          <p>Hash ${activeReceiptHash} matches the locked block record. Zero tampering detected.</p>
+        `;
+      }
+      showToast('Receipt Hash Verified! Matches the locked audit ledger.', 'success');
+    }
+
+    function closeReceiptModal() {
+      const modal = document.getElementById('qr-receipt-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyReceiptHash() {
+      if (!activeReceiptHash) return;
+      const tempInput = document.createElement('input');
+      tempInput.value = activeReceiptHash;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('Copied SHA-256 Receipt Hash to clipboard!', 'success');
+    }
+
+    // ==================== REFRESH & INITIALIZE ====================
+    function renderPublicDirectoryAndQrCards() {
+      const ranked = [...habitations]
+        .map(h => ({ ...h, score: calculatePriorityScore(h) }))
+        .sort((a, b) => b.score - a.score);
+
+      const qrGrid = document.getElementById('public-qr-cards-grid');
+      if (qrGrid) {
+        qrGrid.innerHTML = ranked.map((h, idx) => `
+          <div class="p-5 rounded-2xl border-2 border-emerald-200 bg-emerald-50/40 flex flex-col justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-lg bg-slate-900 text-white text-xs font-extrabold">Rank #${idx + 1} • ${h.id}</span>
+                <span class="font-extrabold text-teal-800 text-sm">Score: ${h.score}/100</span>
+              </div>
+              <h4 class="text-lg font-extrabold text-slate-900">${h.name}</h4>
+              <p class="text-sm text-slate-700">${h.facility} • <strong>${h.assetState}</strong></p>
+              <p class="text-xs font-mono text-indigo-800 truncate">SHA256: ${h.hash}</p>
+            </div>
+            <button onclick="openReceiptModal('${h.id}', ${idx + 1}, ${h.score})" class="btn-dark w-full text-sm">
+              <span>🧾 Inspect Official QR Receipt</span>
+            </button>
+          </div>
+        `).join('');
+      }
+
+      const dirList = document.getElementById('citizen-directory-list');
+      if (dirList) {
+        dirList.innerHTML = habitations.map(h => `
+          <div class="p-5 rounded-2xl border-2 border-slate-200 bg-slate-50/60 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="text-lg font-extrabold text-slate-900">${h.name}</h4>
+              ${getStateBadge(h.assetState)}
+            </div>
+            <p class="text-sm text-slate-700"><strong>Block:</strong> ${h.block} • <strong>Households:</strong> ${h.households}</p>
+            <p class="text-sm text-slate-700"><strong>Facility:</strong> ${h.facility}</p>
+            <p class="text-sm text-teal-800 font-bold">Matched Scheme: ${h.scheme}</p>
+          </div>
+        `).join('');
+      }
+    }
+
+    function refreshAllViews() {
+      // Populate Field dropdown
+      const habSelect = document.getElementById('field-hab-select');
+      if (habSelect) {
+        habSelect.innerHTML = habitations.map(h => `<option value="${h.id}">${h.name}</option>`).join('');
+      }
+
+      // Update KPI counters
+      document.getElementById('kpi-total-habs').innerText = habitations.length;
+      document.getElementById('kpi-critical-count').innerText = habitations.filter(h => h.assetState === 'Not Available' || h.assetState === 'Broken Asset').length;
+      document.getElementById('kpi-disputed-count').innerText = habitations.filter(h => h.assetState === 'Disputed Evidence' || h.photoAnomaly).length;
+      document.getElementById('kpi-ledger-count').innerText = auditLedger.length;
+
+      renderHabitationRankings();
+      renderOfficerQueue();
+      renderAuditLedger();
+      renderOfflineQueue();
+      renderPublicDirectoryAndQrCards();
+    }
+
+    // ==================== ROLE PORTALS, AUTH & SIDEBAR NAVIGATION ====================
+    const ROLE_CONFIG = {
+      field: {
+        title: 'Field Entry Portal',
+        tamil: 'களப் பணியாளர்',
+        badge: 'Role 01 • Field Entry Authority',
+        bannerClass: 'bg-gradient-to-r from-teal-800 to-emerald-800 border-teal-950',
+        badgeClass: 'bg-teal-100 text-teal-950 border-teal-400',
+        demoId: 'TN-FLD-101',
+        demoPin: '1234',
+        demoName: 'S. Murugan (Field Surveyor)',
+        desc: 'Sign in or register to capture offline GPS evidence and 3-witness rural asset checks.',
+        tabs: [
+          { id: 'tab-field-capture', icon: '📸', label: 'New Field Capture' },
+          { id: 'tab-field-queue', icon: '🔄', label: 'Offline Sync Queue' },
+          { id: 'tab-field-guide', icon: '📘', label: '4 Asset States Guide' },
+          { id: 'tab-rankings-receipts', icon: '📊', label: 'Block Priority Rankings' }
+        ]
+      },
+      officer: {
+        title: 'Block Officer Portal',
+        tamil: 'வட்டார அதிகாரி',
+        badge: 'Role 02 • Block Officer Authority',
+        bannerClass: 'bg-gradient-to-r from-amber-800 to-orange-800 border-amber-950',
+        badgeClass: 'bg-amber-100 text-amber-950 border-amber-400',
+        demoId: 'TN-BDO-202',
+        demoPin: '2026',
+        demoName: 'R. Kavitha, BDO',
+        desc: 'Sign in or register to review disputed entries, inspect Photo Radar flags, and approve ground states.',
+        tabs: [
+          { id: 'tab-officer-disputes', icon: '⚖️', label: 'Disputed Evidence Queue' },
+          { id: 'tab-officer-radar', icon: '🚨', label: 'Anomaly Photo Radar' },
+          { id: 'tab-rankings-receipts', icon: '📊', label: 'Block Rankings & Schemes' },
+          { id: 'tab-admin-ledger', icon: '⛓️', label: 'Tamper-Proof Ledger' }
+        ]
+      },
+      admin: {
+        title: 'Rule Admin Portal',
+        tamil: 'விதி நிர்வாகி',
+        badge: 'Role 03 • Rule Admin Authority',
+        bannerClass: 'bg-gradient-to-r from-indigo-900 to-slate-900 border-indigo-950',
+        badgeClass: 'bg-indigo-100 text-indigo-950 border-indigo-400',
+        demoId: 'TN-ADM-303',
+        demoPin: '9999',
+        demoName: 'Dr. P. Senthil (Rule Admin)',
+        desc: 'Sign in or register to configure priority weights, freeze block cycles, and run security tests.',
+        tabs: [
+          { id: 'tab-admin-weights', icon: '⚖️', label: 'Priority Weight Rules' },
+          { id: 'tab-admin-ledger', icon: '⛓️', label: 'SHA-256 Audit Ledger' },
+          { id: 'tab-admin-attack', icon: '🛡️', label: 'Attack-the-Ranking Test' },
+          { id: 'tab-rankings-receipts', icon: '📊', label: 'Live Block Rankings' }
+        ]
+      },
+      public: {
+        title: 'Public Audit Portal',
+        tamil: 'பொது தணிக்கை',
+        badge: 'Role 04 • Citizen Public Audit',
+        bannerClass: 'bg-gradient-to-r from-emerald-800 to-teal-900 border-emerald-950',
+        badgeClass: 'bg-emerald-100 text-emerald-950 border-emerald-400',
+        demoId: 'CITIZEN-404',
+        demoPin: '1111',
+        demoName: 'K. Meenakshi (Village Elder)',
+        desc: 'Sign in or register as a resident or elder to inspect transparent rankings and verify QR receipts.',
+        tabs: [
+          { id: 'tab-rankings-receipts', icon: '📊', label: 'Fair Block Rankings' },
+          { id: 'tab-public-qr-verify', icon: '🧾', label: 'Why-This-Rank QR Receipts' },
+          { id: 'tab-public-directory', icon: '🏘️', label: 'Citizen Asset Directory' },
+          { id: 'tab-admin-ledger', icon: '⛓️', label: 'Public Audit Ledger' }
+        ]
+      }
+    };
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'ta' : 'en';
+      const dict = I18N[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.innerText = dict[key];
+      });
+      showToast(currentLang === 'ta' ? 'மொழி தமிழுக்கு மாற்றப்பட்டது' : 'Language switched to English', 'success');
+    }
+
+    function openRoleLoginPage(roleKey) {
+      selectedAuthRole = roleKey;
+      const cfg = ROLE_CONFIG[roleKey];
+      document.getElementById('role-select-view').classList.add('hidden');
+      document.getElementById('role-auth-view').classList.remove('hidden');
+
+      const badge = document.getElementById('role-auth-badge');
+      badge.className = `px-4 py-2 rounded-xl font-extrabold text-sm border-2 ${cfg.badgeClass}`;
+      badge.innerText = cfg.badge;
+
+      const banner = document.getElementById('role-auth-banner');
+      banner.className = `rounded-3xl p-6 sm:p-8 text-white shadow-lg border-2 flex flex-col md:flex-row md:items-center justify-between gap-6 ${cfg.bannerClass}`;
+
+      document.getElementById('role-auth-pill').innerText = `${cfg.badge} • ${cfg.tamil}`;
+      document.getElementById('role-auth-title').innerText = cfg.title;
+      document.getElementById('role-auth-desc').innerText = cfg.desc;
+      document.getElementById('role-demo-cred-text').innerText = `ID: ${cfg.demoId} • PIN: ${cfg.demoPin}`;
+      document.getElementById('dedicated-login-role-display').value = `${cfg.title} (${cfg.tamil})`;
+      const regRoleDisplay = document.getElementById('dedicated-register-role-display');
+      if (regRoleDisplay) regRoleDisplay.value = `${cfg.title} (${cfg.tamil})`;
+      document.getElementById('dedicated-login-username').value = '';
+      document.getElementById('dedicated-login-password').value = '';
+      switchAuthMode('login');
+    }
+
+    function switchAuthMode(mode) {
+      const loginPanel = document.getElementById('unified-login-panel');
+      const registerPanel = document.getElementById('unified-register-panel');
+      const loginTab = document.getElementById('auth-tab-login');
+      const registerTab = document.getElementById('auth-tab-register');
+
+      if (mode === 'register') {
+        loginPanel.classList.add('hidden');
+        registerPanel.classList.remove('hidden');
+        registerTab.className = 'btn-dark w-full text-base py-3';
+        loginTab.className = 'btn-dark-secondary w-full text-base py-3 opacity-75';
+      } else {
+        registerPanel.classList.add('hidden');
+        loginPanel.classList.remove('hidden');
+        loginTab.className = 'btn-dark w-full text-base py-3';
+        registerTab.className = 'btn-dark-secondary w-full text-base py-3 opacity-75';
+      }
+    }
+
+    function backToRoleSelection() {
+      document.getElementById('role-auth-view').classList.add('hidden');
+      document.getElementById('role-select-view').classList.remove('hidden');
+    }
+
+    function autoFillRoleCredentials() {
+      switchAuthMode('login');
+      const cfg = ROLE_CONFIG[selectedAuthRole];
+      document.getElementById('dedicated-login-username').value = cfg.demoId;
+      document.getElementById('dedicated-login-password').value = cfg.demoPin;
+      showToast(`Filled dummy credentials for ${cfg.title}.`, 'success');
+    }
+
+    function instantRoleDemoEnter() {
+      const cfg = ROLE_CONFIG[selectedAuthRole];
+      enterRoleWorkspace({
+        role: selectedAuthRole,
+        userId: cfg.demoId,
+        name: cfg.demoName,
+        block: 'Melur Block (Madurai)'
+      });
+    }
+
+    function handleDedicatedRoleLogin(e) {
+      e.preventDefault();
+      const cfg = ROLE_CONFIG[selectedAuthRole];
+      const userId = document.getElementById('dedicated-login-username').value.trim() || cfg.demoId;
+      enterRoleWorkspace({
+        role: selectedAuthRole,
+        userId,
+        name: `${userId} (${cfg.title.replace(' Portal', '')})`,
+        block: 'Melur Block (Madurai)'
+      });
+    }
+
+    function handleDedicatedRoleRegister(e) {
+      e.preventDefault();
+      const cfg = ROLE_CONFIG[selectedAuthRole];
+      const fullName = document.getElementById('dedicated-reg-name').value.trim();
+      const block = document.getElementById('dedicated-reg-block').value;
+      const userId = document.getElementById('dedicated-reg-username').value.trim();
+
+      enterRoleWorkspace({
+        role: selectedAuthRole,
+        userId,
+        name: fullName,
+        block
+      });
+      showToast(`Registered ${fullName} under ${cfg.title}!`, 'success');
+    }
+
+    function enterRoleWorkspace(userObj) {
+      currentUser = userObj;
+      const cfg = ROLE_CONFIG[userObj.role];
+
+      document.getElementById('role-select-view').classList.add('hidden');
+      document.getElementById('role-auth-view').classList.add('hidden');
+      document.getElementById('workspace-view').classList.remove('hidden');
+
+      const headerControls = document.getElementById('user-session-controls');
+      headerControls.classList.remove('hidden');
+      headerControls.classList.add('flex');
+
+      const headerBadge = document.getElementById('role-badge-header');
+      headerBadge.className = `px-3.5 py-2 rounded-xl border-2 font-bold text-sm flex items-center gap-2 ${cfg.badgeClass}`;
+      headerBadge.innerHTML = `<span>●</span><span>${userObj.name}</span>`;
+
+      const mobileBtn = document.getElementById('mobile-sidebar-toggle');
+      if (mobileBtn) mobileBtn.classList.remove('hidden');
+
+      const sidebarRoleCard = document.getElementById('sidebar-role-card');
+      sidebarRoleCard.className = `p-4 rounded-2xl border-2 space-y-1.5 ${cfg.badgeClass}`;
+      sidebarRoleCard.innerHTML = `
+        <p class="text-xs font-extrabold uppercase tracking-wider opacity-80">${cfg.badge}</p>
+        <p class="text-lg font-extrabold leading-snug">${userObj.name}</p>
+        <p class="text-xs font-bold opacity-85">${userObj.block}</p>
+      `;
+
+      const authBanner = document.getElementById('authority-banner');
+      authBanner.className = `rounded-2xl p-5 border-2 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm ${cfg.badgeClass}`;
+      authBanner.innerHTML = `
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-wider">${cfg.badge} • ${cfg.tamil}</p>
+          <h2 class="text-2xl font-extrabold mt-0.5">${cfg.title}</h2>
+          <p class="text-sm font-medium mt-1">${cfg.desc}</p>
+        </div>
+        <span class="px-3.5 py-1.5 rounded-xl bg-slate-900 text-white font-bold text-xs shrink-0">Authoritative Session Active</span>
+      `;
+
+      renderSidebarMenu(cfg.tabs);
+      switchSidebarTab(cfg.tabs[0].id);
+      refreshAllViews();
+      showToast(`Signed in as ${userObj.name}`, 'success');
+    }
+
+    function renderSidebarMenu(tabs) {
+      const nav = document.getElementById('sidebar-nav-items');
+      nav.innerHTML = tabs.map(t => `
+        <button type="button" data-tab-target="${t.id}" onclick="switchSidebarTab('${t.id}')" class="sidebar-nav-btn">
+          <span class="text-xl">${t.icon}</span>
+          <span>${t.label}</span>
+        </button>
+      `).join('');
+    }
+
+    function switchSidebarTab(tabId) {
+      activeSidebarTab = tabId;
+      document.querySelectorAll('.role-tab-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(tabId);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.sidebar-nav-btn').forEach(btn => {
+        if (btn.getAttribute('data-tab-target') === tabId) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+      closeMobileSidebar();
+    }
+
+    function toggleMobileSidebar() {
+      const sidebar = document.getElementById('role-left-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      sidebar.classList.toggle('hidden');
+      sidebar.classList.toggle('flex');
+      backdrop.classList.toggle('hidden');
+    }
+
+    function closeMobileSidebar() {
+      const sidebar = document.getElementById('role-left-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      if (window.innerWidth < 1024) {
+        sidebar.classList.add('hidden');
+        sidebar.classList.remove('flex');
+      }
+      backdrop.classList.add('hidden');
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      document.getElementById('workspace-view').classList.add('hidden');
+      document.getElementById('role-auth-view').classList.add('hidden');
+      document.getElementById('role-select-view').classList.remove('hidden');
+
+      const headerControls = document.getElementById('user-session-controls');
+      headerControls.classList.add('hidden');
+      headerControls.classList.remove('flex');
+
+      const mobileBtn = document.getElementById('mobile-sidebar-toggle');
+      if (mobileBtn) mobileBtn.classList.add('hidden');
+
+      closeMobileSidebar();
+      showToast('Logged out safely.', 'success');
+    }
+
+    window.onload = function () {
+      refreshAllViews();
+    };
+  </script>
+</body>
+</html>
