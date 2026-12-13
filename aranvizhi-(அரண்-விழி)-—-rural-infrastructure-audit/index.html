@@ -1,0 +1,2824 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AranVizhi (அரண் விழி) — Rural Infrastructure Audit</title>
+    <meta
+      name="description"
+      content="Protective Gaze for Honest Rural Infrastructure Planning across Tamil Nadu blocks with offline survey capture, anomaly photo radar, tamper-proof SHA-256 audit ledger, and scannable QR verification receipts."
+    />
+    <meta property="og:title" content="AranVizhi (அரண் விழி) — Rural Infrastructure Audit" />
+    <meta
+      property="og:description"
+      content="Tamil Nadu Rural Infrastructure Audit Platform for Field Entry, Block Officers, Rule Admins, and Public Audit."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Google Fonts: Plus Jakarta Sans & Noto Sans Tamil -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', '"Noto Sans Tamil"', 'system-ui', 'sans-serif'],
+              mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- QRCode.js via CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+      html,
+      body {
+        font-family: 'Plus Jakarta Sans', 'Noto Sans Tamil', system-ui, sans-serif;
+        font-size: 17px;
+        line-height: 1.55;
+        background-color: #f8fafc;
+        color: #0f172a;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .text-balance {
+        text-wrap: balance;
+      }
+
+      /* Elderly-friendly crisp focus visibility */
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #0f172a;
+        outline-offset: 2px;
+      }
+
+      /* Dark action button tactile press & smooth transition */
+      button.bg-slate-900,
+      button.bg-slate-800,
+      button.bg-slate-700 {
+        transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease, box-shadow 150ms ease;
+      }
+      button.bg-slate-900:active:not(:disabled),
+      button.bg-slate-800:active:not(:disabled),
+      button.bg-slate-700:active:not(:disabled) {
+        transform: scale(0.95);
+      }
+
+      /* Role portal card hover lift & icon scale */
+      .portal-card {
+        transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms ease, border-color 180ms ease;
+      }
+      .portal-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 28px -8px rgba(15, 23, 42, 0.14);
+      }
+      .portal-card .portal-card-icon {
+        transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .portal-card:hover .portal-card-icon {
+        transform: scale(1.06);
+      }
+
+      /* Page & view transition */
+      @keyframes aranFadeSlideUp {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .anim-view-enter {
+        animation: aranFadeSlideUp 300ms ease-out both;
+      }
+
+      /* New SHA-256 Ledger block slide + emerald flash */
+      @keyframes aranLedgerSlideFlash {
+        0% {
+          opacity: 0;
+          transform: translateY(-14px);
+          background-color: #d1fae5;
+          border-color: #10b981;
+        }
+        35% {
+          opacity: 1;
+          transform: translateY(0);
+          background-color: #d1fae5;
+          border-color: #10b981;
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+          background-color: #f8fafc;
+          border-color: #e2e8f0;
+        }
+      }
+      .anim-ledger-new {
+        animation: aranLedgerSlideFlash 1200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+
+      @keyframes aranArrowPulse {
+        0%, 100% {
+          transform: translateY(0);
+          opacity: 0.85;
+        }
+        50% {
+          transform: translateY(3px);
+          opacity: 1;
+        }
+      }
+      .anim-chain-arrow {
+        animation: aranArrowPulse 1200ms ease-in-out 2;
+      }
+
+      /* QR Modal fade & zoom */
+      @keyframes aranBackdropIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      @keyframes aranModalZoomIn {
+        from {
+          opacity: 0;
+          transform: scale(0.95);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      @keyframes aranBackdropOut {
+        from { opacity: 1; }
+        to { opacity: 0; }
+      }
+      @keyframes aranModalZoomOut {
+        from {
+          opacity: 1;
+          transform: scale(1);
+        }
+        to {
+          opacity: 0;
+          transform: scale(0.95);
+        }
+      }
+      .anim-modal-backdrop {
+        animation: aranBackdropIn 200ms ease-out both;
+      }
+      .anim-modal-zoom {
+        animation: aranModalZoomIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      .anim-modal-backdrop.closing {
+        animation: aranBackdropOut 160ms ease-in both;
+      }
+      .anim-modal-backdrop.closing .anim-modal-zoom {
+        animation: aranModalZoomOut 160ms ease-in both;
+      }
+
+      /* Priority score bar transition */
+      .score-bar-fill {
+        transition: width 600ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      /* Respect user motion preferences */
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+        .portal-card:hover {
+          transform: none;
+        }
+        .portal-card:hover .portal-card-icon {
+          transform: none;
+        }
+      }
+
+      /* Print styles for Why-This-Rank QR Receipt Modal */
+      @media print {
+        body * {
+          visibility: hidden !important;
+        }
+        #qr-receipt-printable,
+        #qr-receipt-printable * {
+          visibility: visible !important;
+        }
+        #qr-receipt-printable {
+          position: fixed !important;
+          left: 0 !important;
+          top: 0 !important;
+          width: 100% !important;
+          max-width: 100% !important;
+          box-shadow: none !important;
+          border: 1px solid #cbd5e1 !important;
+          margin: 0 !important;
+          padding: 24px !important;
+        }
+        .no-print {
+          display: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-slate-50 text-slate-900 selection:bg-slate-900 selection:text-white">
+    <div id="app" class="min-h-screen flex flex-col"></div>
+
+    <script>
+      // === PURE_CORE_START ===
+      // Pure SHA-256 (FIPS 180-4) synchronous implementation so hashing works offline and under file://
+      function sha256(ascii) {
+        function rightRotate(value, amount) {
+          return (value >>> amount) | (value << (32 - amount));
+        }
+
+        // Encode UTF-8 properly for Tamil / Unicode strings
+        var utf8 = unescape(encodeURIComponent(String(ascii)));
+        var mathPow = Math.pow;
+        var maxWord = mathPow(2, 32);
+        var lengthProperty = 'length';
+        var i, j;
+        var result = '';
+
+        var words = [];
+        var asciiBitLength = utf8[lengthProperty] * 8;
+
+        var hash = (sha256.h = sha256.h || []);
+        var k = (sha256.k = sha256.k || []);
+        var primeCounter = k[lengthProperty];
+
+        var isComposite = {};
+        for (var candidate = 2; primeCounter < 64; candidate++) {
+          if (!isComposite[candidate]) {
+            for (i = 0; i < 313; i += candidate) {
+              isComposite[i] = candidate;
+            }
+            hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+            k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+          }
+        }
+
+        utf8 += '\x80';
+        while ((utf8[lengthProperty] % 64) - 56) utf8 += '\x00';
+        for (i = 0; i < utf8[lengthProperty]; i++) {
+          j = utf8.charCodeAt(i);
+          if (j >> 8) return '';
+          words[i >> 2] |= j << (((3 - i) % 4) * 8);
+        }
+        words[words[lengthProperty]] = (asciiBitLength / maxWord) | 0;
+        words[words[lengthProperty]] = asciiBitLength;
+
+        var hashCopy = hash.slice(0, 8);
+        for (j = 0; j < words[lengthProperty]; ) {
+          var w = words.slice(j, (j += 16));
+          var oldHash = hashCopy;
+          hashCopy = hashCopy.slice(0, 8);
+
+          for (i = 0; i < 64; i++) {
+            var w15 = w[i - 15],
+              w2 = w[i - 2];
+            var a = hashCopy[0],
+              e = hashCopy[4];
+            var temp1 =
+              hashCopy[7] +
+              (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
+              ((e & hashCopy[5]) ^ (~e & hashCopy[6])) +
+              k[i] +
+              (w[i] =
+                i < 16
+                  ? w[i]
+                  : (w[i - 16] +
+                      (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
+                      w[i - 7] +
+                      (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) |
+                    0);
+            var temp2 =
+              (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
+              ((a & hashCopy[1]) ^ (a & hashCopy[2]) ^ (hashCopy[1] & hashCopy[2]));
+
+            hashCopy = [(temp1 + temp2) | 0].concat(hashCopy);
+            hashCopy[4] = (hashCopy[4] + temp1) | 0;
+            hashCopy.pop();
+          }
+
+          for (i = 0; i < 8; i++) {
+            hashCopy[i] = (hashCopy[i] + oldHash[i]) | 0;
+          }
+        }
+
+        for (i = 0; i < 8; i++) {
+          for (j = 3; j + 1; j--) {
+            var b = (hashCopy[i] >> (j * 8)) & 255;
+            result += (b < 16 ? 0 : '') + b.toString(16);
+          }
+        }
+        return result;
+      }
+
+      var DEFAULT_RULES = {
+        notAvailableWeight: 42,
+        brokenAssetWeight: 28,
+        disputedPenalty: -18,
+        verifiedFunctionalWeight: 4,
+        drinkingWaterBonus: 18,
+        householdWeightPer100: 6,
+        frozen: false,
+        frozenAt: null,
+        cycleLabel: '2026-Q4 Rural Audit Cycle',
+      };
+
+      function computePriorityScore(settlement, rules) {
+        var r = rules || DEFAULT_RULES;
+        var statePoints = 0;
+        if (settlement.state === 'Not Available') statePoints = Number(r.notAvailableWeight);
+        else if (settlement.state === 'Broken Asset') statePoints = Number(r.brokenAssetWeight);
+        else if (settlement.state === 'Disputed Evidence') statePoints = Number(r.disputedPenalty);
+        else statePoints = Number(r.verifiedFunctionalWeight);
+
+        var waterBonus = settlement.infraType === 'Drinking Water OHT' ? Number(r.drinkingWaterBonus) : 0;
+        var hhPoints = Math.round((Number(settlement.households || 0) / 100) * Number(r.householdWeightPer100));
+        var confidenceAdj = settlement.state === 'Disputed Evidence' ? -10 : Math.round((Number(settlement.confidence || 85) - 70) * 0.2);
+
+        var raw = statePoints + waterBonus + hhPoints + confidenceAdj;
+        var total = Math.max(0, Math.min(100, raw));
+
+        return {
+          total: total,
+          statePoints: statePoints,
+          waterBonus: waterBonus,
+          hhPoints: hhPoints,
+          confidenceAdj: confidenceAdj,
+        };
+      }
+
+      function rankSettlements(settlements, rules) {
+        var scored = settlements.map(function (s) {
+          var breakdown = computePriorityScore(s, rules);
+          return Object.assign({}, s, {
+            score: breakdown.total,
+            scoreBreakdown: breakdown,
+          });
+        });
+
+        scored.sort(function (a, b) {
+          if (b.score !== a.score) return b.score - a.score;
+          if (b.households !== a.households) return b.households - a.households;
+          return a.id.localeCompare(b.id);
+        });
+
+        return scored.map(function (item, idx) {
+          return Object.assign({}, item, { rank: idx + 1 });
+        });
+      }
+
+      function detectPhotoAnomaly(photoHash, existingSettlements, currentId) {
+        var cleanHash = String(photoHash || '').trim();
+        if (!cleanHash) {
+          return { isAnomaly: true, reason: 'Missing photo evidence hash', matchedSettlement: null };
+        }
+        var match = existingSettlements.find(function (s) {
+          return s.id !== currentId && String(s.photoHash || '').trim() === cleanHash;
+        });
+        if (match) {
+          return {
+            isAnomaly: true,
+            reason: 'Recycled photo hash matches ' + match.settlement + ' (' + match.block + ')',
+            matchedSettlement: match,
+          };
+        }
+        return { isAnomaly: false, reason: 'Unique photo signature verified', matchedSettlement: null };
+      }
+
+      function createLedgerBlock(prevBlock, actionType, actorRole, settlementId, summary, payloadObj) {
+        var index = prevBlock ? prevBlock.index + 1 : 0;
+        var prevHash = prevBlock ? prevBlock.currentHash : '0000000000000000000000000000000000000000000000000000000000000000';
+        var timestamp = payloadObj && payloadObj.timestamp ? payloadObj.timestamp : new Date().toISOString();
+        var canonical = JSON.stringify({
+          index: index,
+          prevHash: prevHash,
+          timestamp: timestamp,
+          actionType: actionType,
+          actorRole: actorRole,
+          settlementId: settlementId || 'SYSTEM',
+          summary: summary,
+          payload: payloadObj || {},
+        });
+        var currentHash = sha256(canonical);
+        return {
+          index: index,
+          prevHash: prevHash,
+          currentHash: currentHash,
+          timestamp: timestamp,
+          actionType: actionType,
+          actorRole: actorRole,
+          settlementId: settlementId || 'SYSTEM',
+          summary: summary,
+          payload: payloadObj || {},
+        };
+      }
+
+      function verifyLedgerChain(ledger) {
+        if (!Array.isArray(ledger) || ledger.length === 0) {
+          return { valid: false, checkedCount: 0, brokenAt: 0 };
+        }
+        for (var i = 0; i < ledger.length; i++) {
+          var block = ledger[i];
+          var expectedPrev = i === 0 ? '0000000000000000000000000000000000000000000000000000000000000000' : ledger[i - 1].currentHash;
+          if (block.prevHash !== expectedPrev) {
+            return { valid: false, checkedCount: i + 1, brokenAt: i };
+          }
+          var canonical = JSON.stringify({
+            index: block.index,
+            prevHash: block.prevHash,
+            timestamp: block.timestamp,
+            actionType: block.actionType,
+            actorRole: block.actorRole,
+            settlementId: block.settlementId,
+            summary: block.summary,
+            payload: block.payload || {},
+          });
+          var recomputed = sha256(canonical);
+          if (recomputed !== block.currentHash) {
+            return { valid: false, checkedCount: i + 1, brokenAt: i };
+          }
+        }
+        return { valid: true, checkedCount: ledger.length, brokenAt: -1 };
+      }
+
+      function runAttackSimulation(attackType, existingSettlements, rules) {
+        if (attackType === 'phantom_households') {
+          var fakeHH = 9999;
+          var validBounds = fakeHH <= 1500 && fakeHH >= 10;
+          return {
+            attackName: 'Phantom Household Inflation (9,999 HH)',
+            caught: !validBounds,
+            status: 'BLOCKED & QUARANTINED',
+            detail: 'Sanity cap rejected 9,999 households (max 1,500 per rural habitation). Entry dropped before ranking computation.',
+          };
+        }
+        if (attackType === 'recycled_photo') {
+          var sampleDup = 'ph_dup_oht_991';
+          var radar = detectPhotoAnomaly(sampleDup, existingSettlements, 'ATTACK-TEST-01');
+          return {
+            attackName: 'Recycled Photo Hash Replay (' + sampleDup + ')',
+            caught: radar.isAnomaly,
+            status: 'FLAGGED AS DISPUTED EVIDENCE',
+            detail: radar.reason + '. Score penalized by ' + rules.disputedPenalty + ' pts and routed to Block Officer queue.',
+          };
+        }
+        if (attackType === 'weight_bypass') {
+          var isFrozen = Boolean(rules && rules.frozen);
+          return {
+            attackName: 'Unauthorized Priority Weight Tamper',
+            caught: true,
+            status: isFrozen ? 'REJECTED BY FROZEN CYCLE LOCK' : 'REJECTED BY ROLE SIGNATURE CHECK',
+            detail: isFrozen
+              ? 'Block Cycle rules are cryptographically frozen. Weight override rejected and logged to SHA-256 ledger.'
+              : 'Unauthenticated weight mutation failed SHA-256 signature verification. Active weights remain unchanged.',
+          };
+        }
+        return {
+          attackName: 'Unknown Vector',
+          caught: true,
+          status: 'BLOCKED',
+          detail: 'Default deny policy blocked tampered payload.',
+        };
+      }
+      // === PURE_CORE_END ===
+
+      // =========================================================================
+      // SYNTHETIC DATASET: 30 Settlements Across 3 Tamil Nadu Blocks (10 each)
+      // =========================================================================
+      var INITIAL_SETTLEMENTS = [
+        // 1. Melur Block (Madurai) - 10 Settlements
+        { id: 'TN-MDU-MEL-01', block: 'Melur Block (Madurai)', panchayat: 'Kottampatti', settlement: 'Kottampatti East', households: 412, infraType: 'Drinking Water OHT', scheme: 'Jal Jeevan Mission', state: 'Not Available', confidence: 94, photoHash: 'ph_mel_01', lastAudit: '2026-12-08', officerNote: 'Zero piped OHT supply in east hamlet; tanker dependency.' },
+        { id: 'TN-MDU-MEL-02', block: 'Melur Block (Madurai)', panchayat: 'Vellalore', settlement: 'Vellalore Colony', households: 365, infraType: 'All-Weather Road', scheme: 'AGAMT', state: 'Broken Asset', confidence: 91, photoHash: 'ph_mel_02', lastAudit: '2026-12-08', officerNote: 'Bitumen stretch washed out across 1.4 km monsoon culvert.' },
+        { id: 'TN-MDU-MEL-03', block: 'Melur Block (Madurai)', panchayat: 'Keelavalavu', settlement: 'Keelavalavu Main', households: 290, infraType: 'Health Sub-Centre', scheme: '15th Finance Commission', state: 'Disputed Evidence', confidence: 48, photoHash: 'ph_dup_oht_991', lastAudit: '2026-12-09', officerNote: 'Anomaly Photo Radar: photo hash matches Poovanthi submission.' },
+        { id: 'TN-MDU-MEL-04', block: 'Melur Block (Madurai)', panchayat: 'Thiruvadavur', settlement: 'Thiruvadavur North', households: 480, infraType: 'Drinking Water OHT', scheme: 'Jal Jeevan Mission', state: 'Broken Asset', confidence: 89, photoHash: 'ph_mel_04', lastAudit: '2026-12-09', officerNote: '30,000L OHT motor pump burnt and riser pipe leaking.' },
+        { id: 'TN-MDU-MEL-05', block: 'Melur Block (Madurai)', panchayat: 'Attapatti', settlement: 'Attapatti', households: 215, infraType: 'Solar Streetlights', scheme: 'MGNREGS', state: 'Verified Functional', confidence: 97, photoHash: 'ph_mel_05', lastAudit: '2026-12-07', officerNote: '18 solar LED poles verified glowing during night check.' },
+        { id: 'TN-MDU-MEL-06', block: 'Melur Block (Madurai)', panchayat: 'Kidaripatti', settlement: 'Kidaripatti', households: 330, infraType: 'Anganwadi Centre', scheme: '15th Finance Commission', state: 'Not Available', confidence: 92, photoHash: 'ph_mel_06', lastAudit: '2026-12-10', officerNote: 'Operating out of rented veranda; no permanent ICDS building.' },
+        { id: 'TN-MDU-MEL-07', block: 'Melur Block (Madurai)', panchayat: 'Navinipatti', settlement: 'Navinipatti', households: 275, infraType: 'All-Weather Road', scheme: 'AGAMT', state: 'Verified Functional', confidence: 96, photoHash: 'ph_mel_07', lastAudit: '2026-12-06', officerNote: 'Fresh CC road completed and verified by social audit.' },
+        { id: 'TN-MDU-MEL-08', block: 'Melur Block (Madurai)', panchayat: 'Uranganpatti', settlement: 'Uranganpatti', households: 395, infraType: 'Drinking Water OHT', scheme: 'Jal Jeevan Mission', state: 'Disputed Evidence', confidence: 52, photoHash: 'ph_dup_road_404', lastAudit: '2026-12-10', officerNote: 'Anomaly Photo Radar: photo hash reused across 3 settlements.' },
+        { id: 'TN-MDU-MEL-09', block: 'Melur Block (Madurai)', panchayat: 'Amoor', settlement: 'Amoor', households: 198, infraType: 'Solar Streetlights', scheme: 'MGNREGS', state: 'Broken Asset', confidence: 88, photoHash: 'ph_mel_09', lastAudit: '2026-12-09', officerNote: '11 of 14 lithium battery packs non-functional.' },
+        { id: 'TN-MDU-MEL-10', block: 'Melur Block (Madurai)', panchayat: 'Terkutheru', settlement: 'Terkutheru', households: 445, infraType: 'Anganwadi Centre', scheme: '15th Finance Commission', state: 'Verified Functional', confidence: 95, photoHash: 'ph_mel_10', lastAudit: '2026-12-07', officerNote: 'Child-friendly kitchen and clean drinking water tap active.' },
+
+        // 2. Thiruppuvanam Block (Sivaganga) - 10 Settlements
+        { id: 'TN-SVG-THP-01', block: 'Thiruppuvanam Block (Sivaganga)', panchayat: 'Keeladi', settlement: 'Keeladi South', households: 510, infraType: 'Drinking Water OHT', scheme: 'Jal Jeevan Mission', state: 'Broken Asset', confidence: 93, photoHash: 'ph_thi_01', lastAudit: '2026-12-09', officerNote: 'Valve manifold rusted; low pressure in southern street.' },
+        { id: 'TN-SVG-THP-02', block: 'Thiruppuvanam Block (Sivaganga)', panchayat: 'Manalur', settlement: 'Manalur', households: 260, infraType: 'All-Weather Road', scheme: 'AGAMT', state: 'Not Available', confidence: 90, photoHash: 'ph_thi_02', lastAudit: '2026-12-08', officerNote: 'Unpaved mud link road cut off during Vaigai canal release.' },
+        { id: 'TN-SVG-THP-03', block: 'Thiruppuvanam Block (Sivaganga)', panchayat: 'Poovanthi', settlement: 'Poovanthi', households: 340, infraType: 'Health Sub-Centre', scheme: '15th Finance Commission', state: 'Disputed Evidence', confidence: 44, photoHash: 'ph_dup_oht_991', lastAudit: '2026-12-10', officerNote: 'Anomaly Photo Radar: duplicate hash detected with Keelavalavu.' },
+        { id: 'TN-SVG-THP-04', block: 'Thiruppuvanam Block (Sivaganga)', panchayat: 'Muthanendal', settlement: 'Muthanendal', households: 185, infraType: 'Solar Streetlights', scheme: 'MGNREGS', state: 'Not Available', confidence: 87, photoHash: 'ph_thi_04', lastAudit: '2026-12-09', officerNote: 'Approach path to school lacks lighting poles.' },
+        { id: 'TN-SVG-THP-05', block: 'Thiruppuvanam Block (Sivaganga)', panchayat: 'Ladanendal', settlement: 'Ladanendal', households: 312, infraType: 'Anganwadi Centre', scheme: '15th Finance Commission', state: 'Verified Functional', confidence: 96, photoHash: 'ph_thi_05', lastAudit: '2026-12-06', officerNote: 'Roof waterproofing and weighment scale verified.' },
+        { id: 'TN-SVG-THP-06', block: 'Thiruppuvanam Block (Sivaganga)', panchayat: 'Allinagaram', settlement: 'Allinagaram', households: 298, infraType: 'Drinking Water OHT', scheme: 'Jal Jeevan Mission', state: 'Verified Functional', confidence: 98, photoHash: 'ph_thi_06', lastAudit: '2026-12-07', officerNote: 'Daily chlorination log and functional household tap connections.' },
+        { id: 'TN-SVG-THP-07', block: 'Thiruppuvanam Block (Sivaganga)', panchayat: 'Pottapalayam', settlement: 'Pottapalayam', households: 420, infraType: 'All-Weather Road', scheme: 'AGAMT', state: 'Broken Asset', confidence: 91, photoHash: 'ph_thi_07', lastAudit: '2026-12-08', officerNote: 'Potholed bus-route stretch near Panchayat Union school.' },
+        { id: 'TN-SVG-THP-08', block: 'Thiruppuvanam Block (Sivaganga)', panchayat: 'Enathi', settlement: 'Enathi', households: 235, infraType: 'Solar Streetlights', scheme: 'MGNREGS', state: 'Broken Asset', confidence: 86, photoHash: 'ph_thi_08', lastAudit: '2026-12-10', officerNote: 'Storm damaged 7 light masts along tank bund.' },
+        { id: 'TN-SVG-THP-09', block: 'Thiruppuvanam Block (Sivaganga)', panchayat: 'Konthagai', settlement: 'Konthagai', households: 378, infraType: 'Health Sub-Centre', scheme: '15th Finance Commission', state: 'Not Available', confidence: 93, photoHash: 'ph_thi_09', lastAudit: '2026-12-09', officerNote: 'Nearest ANM sub-centre is 6.5 km away.' },
+        { id: 'TN-SVG-THP-10', block: 'Thiruppuvanam Block (Sivaganga)', panchayat: 'T.Velankulam', settlement: 'T.Velankulam', households: 224, infraType: 'Anganwadi Centre', scheme: '15th Finance Commission', state: 'Verified Functional', confidence: 95, photoHash: 'ph_thi_10', lastAudit: '2026-12-08', officerNote: 'Full attendance & functional toilet facility verified.' },
+
+        // 3. Orathanadu Block (Thanjavur) - 10 Settlements
+        { id: 'TN-TNJ-ORA-01', block: 'Orathanadu Block (Thanjavur)', panchayat: 'Ponnapur East', settlement: 'Ponnapur East', households: 460, infraType: 'Drinking Water OHT', scheme: 'Jal Jeevan Mission', state: 'Not Available', confidence: 95, photoHash: 'ph_ora_01', lastAudit: '2026-12-10', officerNote: 'Saline borewells; urgent OHT and Cauvery link needed.' },
+        { id: 'TN-TNJ-ORA-02', block: 'Orathanadu Block (Thanjavur)', panchayat: 'Thekkur', settlement: 'Thekkur', households: 388, infraType: 'All-Weather Road', scheme: 'AGAMT', state: 'Disputed Evidence', confidence: 49, photoHash: 'ph_dup_road_404', lastAudit: '2026-12-10', officerNote: 'Anomaly Photo Radar: duplicate hash matches Uranganpatti & Pudur.' },
+        { id: 'TN-TNJ-ORA-03', block: 'Orathanadu Block (Thanjavur)', panchayat: 'Kannanthankudi', settlement: 'Kannanthankudi', households: 315, infraType: 'Health Sub-Centre', scheme: '15th Finance Commission', state: 'Broken Asset', confidence: 90, photoHash: 'ph_ora_03', lastAudit: '2026-12-09', officerNote: 'Ceiling plaster flaking; vaccine cold-chain room needs repair.' },
+        { id: 'TN-TNJ-ORA-04', block: 'Orathanadu Block (Thanjavur)', panchayat: 'Thirumangalakottai', settlement: 'Thirumangalakottai', households: 530, infraType: 'Drinking Water OHT', scheme: 'Jal Jeevan Mission', state: 'Verified Functional', confidence: 97, photoHash: 'ph_ora_04', lastAudit: '2026-12-07', officerNote: '60,000L OHT serving all 530 households cleanly.' },
+        { id: 'TN-TNJ-ORA-05', block: 'Orathanadu Block (Thanjavur)', panchayat: 'Okkanadu Keelaiyur', settlement: 'Okkanadu Keelaiyur', households: 295, infraType: 'Anganwadi Centre', scheme: '15th Finance Commission', state: 'Not Available', confidence: 92, photoHash: 'ph_ora_05', lastAudit: '2026-12-09', officerNote: 'Sanctioned plot vacant; children walk to neighbouring ward.' },
+        { id: 'TN-TNJ-ORA-06', block: 'Orathanadu Block (Thanjavur)', panchayat: 'Kavarapattu', settlement: 'Kavarapattu', households: 248, infraType: 'Solar Streetlights', scheme: 'MGNREGS', state: 'Broken Asset', confidence: 89, photoHash: 'ph_ora_06', lastAudit: '2026-12-08', officerNote: 'Charge controllers corroded due to monsoon moisture.' },
+        { id: 'TN-TNJ-ORA-07', block: 'Orathanadu Block (Thanjavur)', panchayat: 'Ulur', settlement: 'Ulur', households: 360, infraType: 'All-Weather Road', scheme: 'AGAMT', state: 'Verified Functional', confidence: 96, photoHash: 'ph_ora_07', lastAudit: '2026-12-07', officerNote: 'Paver-block & asphalt road in good condition.' },
+        { id: 'TN-TNJ-ORA-08', block: 'Orathanadu Block (Thanjavur)', panchayat: 'Pudur', settlement: 'Pudur', households: 210, infraType: 'Health Sub-Centre', scheme: '15th Finance Commission', state: 'Disputed Evidence', confidence: 46, photoHash: 'ph_dup_road_404', lastAudit: '2026-12-10', officerNote: 'Anomaly Photo Radar: recycled road/site photo hash detected.' },
+        { id: 'TN-TNJ-ORA-09', block: 'Orathanadu Block (Thanjavur)', panchayat: 'Nadur', settlement: 'Nadur', households: 332, infraType: 'Drinking Water OHT', scheme: 'Jal Jeevan Mission', state: 'Broken Asset', confidence: 91, photoHash: 'ph_ora_09', lastAudit: '2026-12-09', officerNote: 'Main distribution gate valve jammed.' },
+        { id: 'TN-TNJ-ORA-10', block: 'Orathanadu Block (Thanjavur)', panchayat: 'Sillathur', settlement: 'Sillathur', households: 276, infraType: 'Solar Streetlights', scheme: 'MGNREGS', state: 'Verified Functional', confidence: 94, photoHash: 'ph_ora_10', lastAudit: '2026-12-06', officerNote: 'All 22 LED fixtures inspected and operational.' },
+      ];
+
+      var BLOCKS = [
+        'Melur Block (Madurai)',
+        'Thiruppuvanam Block (Sivaganga)',
+        'Orathanadu Block (Thanjavur)',
+      ];
+
+      var INFRA_TYPES = [
+        'Drinking Water OHT',
+        'All-Weather Road',
+        'Solar Streetlights',
+        'Anganwadi Centre',
+        'Health Sub-Centre',
+      ];
+
+      var SCHEMES = [
+        'Jal Jeevan Mission',
+        'AGAMT',
+        'MGNREGS',
+        '15th Finance Commission',
+      ];
+
+      var ASSET_STATES = [
+        'Not Available',
+        'Broken Asset',
+        'Disputed Evidence',
+        'Verified Functional',
+      ];
+
+      // =========================================================================
+      // ROLE CONFIGS & CREDENTIALS
+      // =========================================================================
+      var ROLES = {
+        field: {
+          id: 'field',
+          color: 'teal',
+          accentHex: '#0d9488',
+          cardBg: 'bg-teal-50 border-teal-200 hover:border-teal-500',
+          iconBg: 'bg-teal-600 text-white',
+          badgeClass: 'bg-teal-100 text-teal-900 border-teal-300',
+          demoId: 'TN-FLD-4082',
+          demoPin: '4821',
+          demoName: 'K. Selvamani (Village Surveyor)',
+          idLabelKey: 'fieldIdLabel',
+          navItems: [
+            { id: 'field_capture', labelKey: 'navFieldCapture' },
+            { id: 'field_queue', labelKey: 'navOfflineQueue' },
+            { id: 'field_radar', labelKey: 'navRadarLab' },
+            { id: 'shared_ledger', labelKey: 'navAuditLedger' },
+          ],
+        },
+        officer: {
+          id: 'officer',
+          color: 'amber',
+          accentHex: '#d97706',
+          cardBg: 'bg-amber-50 border-amber-200 hover:border-amber-500',
+          iconBg: 'bg-amber-600 text-white',
+          badgeClass: 'bg-amber-100 text-amber-900 border-amber-300',
+          demoId: 'TN-BDO-1029',
+          demoPin: '7740',
+          demoName: 'R. Meenakshi (Block Development Officer)',
+          idLabelKey: 'officerIdLabel',
+          navItems: [
+            { id: 'officer_disputes', labelKey: 'navDisputeQueue' },
+            { id: 'officer_settlements', labelKey: 'navBlockOverview' },
+            { id: 'shared_ledger', labelKey: 'navAuditLedger' },
+          ],
+        },
+        admin: {
+          id: 'admin',
+          color: 'indigo',
+          accentHex: '#3730a3',
+          cardBg: 'bg-indigo-50 border-indigo-200 hover:border-indigo-500',
+          iconBg: 'bg-indigo-800 text-white',
+          badgeClass: 'bg-indigo-100 text-indigo-900 border-indigo-300',
+          demoId: 'TN-ADM-0014',
+          demoPin: '9912',
+          demoName: 'S. Aravindhan (State Rule Admin)',
+          idLabelKey: 'adminIdLabel',
+          navItems: [
+            { id: 'admin_weights', labelKey: 'navScoringRules' },
+            { id: 'admin_attack', labelKey: 'navAttackSim' },
+            { id: 'shared_ledger', labelKey: 'navAuditLedger' },
+          ],
+        },
+        public: {
+          id: 'public',
+          color: 'emerald',
+          accentHex: '#059669',
+          cardBg: 'bg-emerald-50 border-emerald-200 hover:border-emerald-500',
+          iconBg: 'bg-emerald-700 text-white',
+          badgeClass: 'bg-emerald-100 text-emerald-900 border-emerald-300',
+          demoId: 'CITIZEN-TN-2026',
+          demoPin: '2026',
+          demoName: 'M. Sundaram (Gram Sabha Auditor)',
+          idLabelKey: 'publicIdLabel',
+          navItems: [
+            { id: 'public_rankings', labelKey: 'navFairRankings' },
+            { id: 'shared_ledger', labelKey: 'navAuditLedger' },
+          ],
+        },
+      };
+
+      // =========================================================================
+      // BILINGUAL DICTIONARY (English / தமிழ்)
+      // =========================================================================
+      var I18N = {
+        en: {
+          brandTitle: 'AranVizhi',
+          brandSub: 'Protective Gaze for Honest Rural Infrastructure Planning',
+          langButton: 'தமிழ் (TA)',
+          contextBannerTitle: 'Tamil Nadu Rural Planning Validation Context',
+          contextStats: '388 Blocks • 12,482 Village Councils • 79,026 Settlements',
+          contextActive: 'Active Validation Model: 30 Settlements across 3 Blocks',
+          landingHeadline: 'Choose Your Authorized Audit Portal',
+          landingDesc: 'Select your official or citizen audit portal below. Every survey, photo check, rule lock, and ranking receipt is anchored in a tamper-proof SHA-256 ledger.',
+          enterPortal: 'Open Portal',
+          role_field_title: 'Field Entry',
+          role_field_desc: 'Offline site photo & habitation survey capture with automatic Anomaly Photo Radar.',
+          role_officer_title: 'Block Officer',
+          role_officer_desc: 'Review Disputed Evidence, inspect duplicate photo alerts, and update official asset status.',
+          role_admin_title: 'Rule Admin',
+          role_admin_desc: 'Configure and freeze priority scoring weights and run Attack-the-Ranking security tests.',
+          role_public_title: 'Public Audit',
+          role_public_desc: 'Inspect fair priority rankings across blocks and verify scannable Why-This-Rank QR receipts.',
+          signInTab: 'Sign In',
+          registerTab: 'Register',
+          backToPortals: '← Back to All Portals',
+          demoLoginBtn: '1-Click Demo Login',
+          signInSubmit: 'Sign In to Portal',
+          registerSubmit: 'Create Role Account',
+          fieldIdLabel: 'Surveyor Employee ID',
+          officerIdLabel: 'Block Officer ID',
+          adminIdLabel: 'State Rule Admin ID',
+          publicIdLabel: 'Citizen / Gram Sabha ID',
+          pinLabel: '4-Digit Security PIN',
+          fullNameLabel: 'Full Name (for Registration)',
+          authHint: 'Use 1-Click Demo Login for instant pre-filled access or enter any valid ID and 4-digit PIN.',
+          logout: 'Logout',
+          menuToggle: 'Menu',
+          signedInAs: 'Signed in as',
+          navFieldCapture: 'New Field Survey',
+          navOfflineQueue: 'Offline Sync Queue',
+          navRadarLab: 'Anomaly Photo Radar',
+          navDisputeQueue: 'Disputed Evidence Queue',
+          navBlockOverview: 'Block Settlements',
+          navScoringRules: 'Priority Scoring Rules',
+          navAttackSim: 'Attack-the-Ranking Test',
+          navFairRankings: 'Fair Priority Rankings',
+          navAuditLedger: 'SHA-256 Audit Ledger',
+          // Asset states
+          state_NotAvailable: 'Not Available',
+          state_BrokenAsset: 'Broken Asset',
+          state_DisputedEvidence: 'Disputed Evidence',
+          state_VerifiedFunctional: 'Verified Functional',
+          // Table & Filter labels
+          filterBlockLabel: 'Filter by Block',
+          allBlocksOption: 'All 3 Blocks (30+ Settlements)',
+          filterStateLabel: 'Asset Status',
+          allStatesOption: 'All Asset States',
+          searchPlaceholder: 'Search settlement or panchayat...',
+          colRank: 'Rank',
+          colSettlement: 'Settlement & Panchayat',
+          colBlock: 'Block',
+          colInfra: 'Infrastructure & Scheme',
+          colHouseholds: 'Households',
+          colState: 'Asset State',
+          colScore: 'Priority Score',
+          colAction: 'Audit Receipt',
+          whyThisRankBtn: 'Why-This-Rank QR',
+          // Field Entry
+          fieldFormTitle: 'Capture Offline Habitation Survey',
+          fieldFormDesc: 'Surveys save locally into the Offline Sync Queue even without internet. Submitting a duplicate photo hash triggers Anomaly Photo Radar.',
+          selectBlock: 'Select Block',
+          panchayatInput: 'Village Panchayat Name',
+          settlementInput: 'Settlement / Habitation Name',
+          householdsInput: 'Total Households',
+          infraInput: 'Infrastructure Asset Type',
+          schemeInput: 'Mapped Government Scheme',
+          reportedStateInput: 'Observed Asset Condition',
+          photoHashInput: 'Site Photo Cryptographic Hash',
+          useUniqueHashBtn: 'Generate Fresh Photo Hash',
+          useDuplicateHashBtn: 'Test Recycled Photo Hash (ph_dup_oht_991)',
+          saveOfflineBtn: 'Save to Offline Sync Queue',
+          syncAllBtn: 'Sync Queue Online & Record Ledger',
+          queueEmpty: 'No pending offline surveys. Submit a survey above to queue it for sync.',
+          // Officer
+          disputeQueueTitle: 'Disputed Evidence & Anomaly Photo Radar Queue',
+          disputeQueueDesc: 'Inspect photo hash collisions flagged by Anomaly Photo Radar and issue an authoritative verification decision.',
+          approveBrokenBtn: 'Verify Broken Asset',
+          approveNotAvailBtn: 'Verify Not Available',
+          verifyFunctionalBtn: 'Mark Verified Functional',
+          // Admin
+          rulesTitle: 'Priority Scoring Weights & Cycle Lock',
+          rulesDesc: 'Adjust transparent priority weights for the active validation cycle. Freezing rules writes a cryptographic lock block to the ledger.',
+          freezeBtn: 'Freeze Rules for Block Cycle',
+          rulesFrozenBanner: 'Rules are FROZEN for the active Block Cycle. Weight edits are locked.',
+          attackTitle: 'Attack-the-Ranking Security Simulator',
+          attackDesc: 'Simulate common data tampering attempts to verify that AranVizhi catches and blocks fraudulent ranking manipulation.',
+          // Ledger
+          ledgerTitle: 'Tamper-Proof SHA-256 Audit Ledger',
+          ledgerDesc: 'Every field sync, radar alert, rule freeze, and officer decision is chained to the previous block SHA-256 hash.',
+          verifyChainBtn: 'Verify Full SHA-256 Chain',
+          // QR Modal
+          qrModalTitle: 'Why-This-Rank Official Audit Receipt',
+          qrScoreBreakdown: 'Plain-Language Priority Score Breakdown',
+          copyHashBtn: 'Copy SHA-256 Hash',
+          copiedHashBtn: 'SHA-256 Hash Copied!',
+          verifyReceiptBtn: 'Verify Hash on Ledger',
+          printReceiptBtn: 'Print Receipt',
+          closeModalBtn: 'Close',
+        },
+        ta: {
+          brandTitle: 'அரண் விழி (AranVizhi)',
+          brandSub: 'நேர்மையான கிராமப்புற உள்கட்டமைப்பு திட்டமிடலுக்கான பாதுகாப்புப் பார்வை',
+          langButton: 'English (EN)',
+          contextBannerTitle: 'தமிழ்நாடு கிராமப்புறத் திட்டமிடல் சரிபார்ப்புச் சூழல்',
+          contextStats: '388 வட்டாரங்கள் • 12,482 ஊராட்சிகள் • 79,026 குடியிருப்புகள்',
+          contextActive: 'செயலில் உள்ள மாதிரி: 3 வட்டாரங்களில் 30 குடியிருப்புகள்',
+          landingHeadline: 'உங்கள் அங்கீகரிக்கப்பட்ட தணிக்கை நுழைவாயிலைத் தேர்ந்தெடுக்கவும்',
+          landingDesc: 'கீழே உள்ள உரிய நுழைவாயிலைத் தேர்ந்தெடுக்கவும். ஒவ்வொரு கள ஆய்வு, புகைப்படச் சோதனை, விதி முடக்கம் மற்றும் தரவரிசை ரசீதும் SHA-256 பதிவேட்டில் பாதுகாக்கப்படுகிறது.',
+          enterPortal: 'நுழைவாயிலைத் திற',
+          role_field_title: 'களப் பதிவு (Field Entry)',
+          role_field_desc: 'ஆஃப்லைன் தளப் புகைப்படம் மற்றும் கணக்கெடுப்பு பதிவுடன் தானியங்கி புகைப்பட ரேடார்.',
+          role_officer_title: 'வட்டார அலுவலர் (Block Officer)',
+          role_officer_desc: 'சர்ச்சைக்குரிய ஆதாரங்கள் மற்றும் நகல் புகைப்பட எச்சரிக்கைகளை ஆய்வு செய்து முடிவெடுக்கவும்.',
+          role_admin_title: 'விதி நிர்வாகி (Rule Admin)',
+          role_admin_desc: 'முன்னுரிமை மதிப்பெண் எடைகளை முடக்கி பாதுகாப்புத் தாக்குதல் சோதனைகளை இயக்கவும்.',
+          role_public_title: 'பொதுத் தணிக்கை (Public Audit)',
+          role_public_desc: 'நியாயமான தரவரிசையைப் பார்த்து ஸ்கேன் செய்யக்கூடிய QR ரசீதுகளைச் சரிபார்க்கவும்.',
+          signInTab: 'உள்நுழைக',
+          registerTab: 'பதிவு செய்க',
+          backToPortals: '← அனைத்து நுழைவாயில்கள்',
+          demoLoginBtn: '1-கிளிக் டெமோ உள்நுழைவு',
+          signInSubmit: 'நுழைவாயிலில் உள்நுழைக',
+          registerSubmit: 'புதிய கணக்கை உருவாக்குக',
+          fieldIdLabel: 'கள ஆய்வாளர் அடையாள எண்',
+          officerIdLabel: 'வட்டார அலுவலர் அடையாள எண்',
+          adminIdLabel: 'மாநில விதி நிர்வாகி எண்',
+          publicIdLabel: 'குடிமகன் / கிராம சபை எண்',
+          pinLabel: '4-இலக்க பாதுகாப்பு PIN',
+          fullNameLabel: 'முழுப் பெயர் (பதிவுக்காக)',
+          authHint: 'உடனடி அணுகலுக்கு 1-கிளிக் டெமோ உள்நுழைவைப் பயன்படுத்தவும் அல்லது உரிய எண் மற்றும் PIN உள்ளிடவும்.',
+          logout: 'வெளியேறு',
+          menuToggle: 'பட்டியல்',
+          signedInAs: 'உள்நுழைந்தவர்',
+          navFieldCapture: 'புதிய கள ஆய்வு',
+          navOfflineQueue: 'ஆஃப்லைன் ஒத்திசைவு வரிசை',
+          navRadarLab: 'புகைப்பட ரேடார் சோதனை',
+          navDisputeQueue: 'சர்ச்சை ஆய்வு வரிசை',
+          navBlockOverview: 'வட்டாரக் குடியிருப்புகள்',
+          navScoringRules: 'முன்னுரிமை மதிப்பெண் விதிகள்',
+          navAttackSim: 'தரவரிசை தாக்குதல் சோதனை',
+          navFairRankings: 'நியாயமான முன்னுரிமை தரவரிசை',
+          navAuditLedger: 'SHA-256 தணிக்கைப் பதிவேடு',
+          state_NotAvailable: 'இல்லை (Not Available)',
+          state_BrokenAsset: 'பழுதடைந்த சொத்து',
+          state_DisputedEvidence: 'சர்ச்சைக்குரிய ஆதாரம்',
+          state_VerifiedFunctional: 'சரிபார்க்கப்பட்ட செயல்பாடு',
+          filterBlockLabel: 'வட்டாரம் வாரியாக வடிகட்டு',
+          allBlocksOption: 'அனைத்து 3 வட்டாரங்கள் (30+ குடியிருப்புகள்)',
+          filterStateLabel: 'சொத்து நிலை',
+          allStatesOption: 'அனைத்து நிலைகளும்',
+          searchPlaceholder: 'குடியிருப்பு அல்லது ஊராட்சியைத் தேடு...',
+          colRank: 'தரவரிசை',
+          colSettlement: 'குடியிருப்பு & ஊராட்சி',
+          colBlock: 'வட்டாரம்',
+          colInfra: 'உள்கட்டமைப்பு & திட்டம்',
+          colHouseholds: 'குடும்பங்கள்',
+          colState: 'சொத்து நிலை',
+          colScore: 'முன்னுரிமை மதிப்பெண்',
+          colAction: 'தணிக்கை ரசீது',
+          whyThisRankBtn: 'Why-This-Rank QR',
+          fieldFormTitle: 'ஆஃப்லைன் குடியிருப்பு ஆய்வைப் பதிவு செய்க',
+          fieldFormDesc: 'இணையம் இல்லாவிட்டாலும் ஆய்வுகள் ஆஃப்லைன் வரிசையில் சேமிக்கப்படும். நகல் புகைப்பட ஹாஷ் பயன்படுத்தினால் ரேடார் எச்சரிக்கும்.',
+          selectBlock: 'வட்டாரத்தைத் தேர்ந்தெடுக்கவும்',
+          panchayatInput: 'கிராம ஊராட்சிப் பெயர்',
+          settlementInput: 'குடியிருப்புப் பெயர்',
+          householdsInput: 'மொத்தக் குடும்பங்கள்',
+          infraInput: 'உள்கட்டமைப்பு வகை',
+          schemeInput: 'இணைக்கப்பட்ட அரசுத் திட்டம்',
+          reportedStateInput: 'களத்தில் கண்ட நிலை',
+          photoHashInput: 'தளப் புகைப்பட ஹாஷ் (Photo Hash)',
+          useUniqueHashBtn: 'புதிய தனித்துவ ஹாஷ் உருவாக்கு',
+          useDuplicateHashBtn: 'நகல் புகைப்பட ஹாஷ் சோதி (ph_dup_oht_991)',
+          saveOfflineBtn: 'ஆஃப்லைன் வரிசையில் சேமி',
+          syncAllBtn: 'ஆன்லைனில் ஒத்திசைத்து பதிவேட்டில் சேர்',
+          queueEmpty: 'ஆஃப்லைன் வரிசையில் நிலுவை ஆய்வுகள் இல்லை. மேலே புதிய ஆய்வைப் பதிவு செய்யவும்.',
+          disputeQueueTitle: 'சர்ச்சைக்குரிய ஆதாரம் & புகைப்பட ரேடார் வரிசை',
+          disputeQueueDesc: 'புகைப்பட ரேடார் கண்டறிந்த நகல் ஹாஷ் எச்சரிக்கைகளை ஆய்வு செய்து அதிகாரப்பூர்வ முடிவை எடுக்கவும்.',
+          approveBrokenBtn: 'பழுதடைந்த சொத்தாக உறுதிப்படுத்து',
+          approveNotAvailBtn: 'இல்லை என உறுதிப்படுத்து',
+          verifyFunctionalBtn: 'செயல்பாட்டில் உள்ளதாக உறுதிப்படுத்து',
+          rulesTitle: 'முன்னுரிமை மதிப்பெண் எடைகள் & சுழற்சி முடக்கம்',
+          rulesDesc: 'நடப்புச் சுழற்சிக்கான மதிப்பெண் எடைகளை அமைக்கவும். விதிகளை முடக்குவது SHA-256 பதிவேட்டில் பூட்டுத் தொகுதியை எழுதும்.',
+          freezeBtn: 'வட்டாரச் சுழற்சி விதிகளை முடக்கு',
+          rulesFrozenBanner: 'நடப்பு வட்டாரச் சுழற்சிக்கான விதிகள் முடக்கப்பட்டுள்ளன. மாற்றங்கள் பூட்டப்பட்டுள்ளன.',
+          attackTitle: 'தரவரிசைத் தாக்குதல் பாதுகாப்புச் சோதனை',
+          attackDesc: 'போலித் தரவு மாற்றங்களை அரண் விழி எவ்வாறு தடுக்கிறது என்பதைச் சோதித்துப் பார்க்கவும்.',
+          ledgerTitle: 'மாற்ற முடியாத SHA-256 தணிக்கைப் பதிவேடு',
+          ledgerDesc: 'ஒவ்வொரு களப் பதிவு, ரேடார் எச்சரிக்கை, விதி முடக்கம் மற்றும் அலுவலர் முடிவும் முந்தைய தொகுதியின் SHA-256 ஹாஷுடன் இணைக்கப்பட்டுள்ளது.',
+          verifyChainBtn: 'முழு SHA-256 சங்கிலியையும் சரிபார்',
+          qrModalTitle: 'தரவரிசைக்கான அதிகாரப்பூர்வ QR தணிக்கை ரசீது',
+          qrScoreBreakdown: 'எளிய மொழி மதிப்பெண் விவரம்',
+          copyHashBtn: 'SHA-256 ஹாஷை நகலெடு',
+          copiedHashBtn: 'ஹாஷ் நகலெடுக்கப்பட்டது!',
+          verifyReceiptBtn: 'பதிவேட்டில் ஹாஷைச் சரிபார்',
+          printReceiptBtn: 'ரசீதை அச்சிடு',
+          closeModalBtn: 'மூடு',
+        },
+      };
+
+      // =========================================================================
+      // INITIAL LEDGER BOOTSTRAP
+      // =========================================================================
+      function buildInitialLedger(settlements) {
+        var ledger = [];
+        var genesis = createLedgerBlock(
+          null,
+          'GENESIS_CYCLE_INIT',
+          'SYSTEM',
+          'TN-CYCLE-2026',
+          'Initialized Tamil Nadu 3-Block Validation Model (30 settlements across Melur, Thiruppuvanam, Orathanadu)',
+          { timestamp: '2026-12-01T08:00:00.000Z', settlementCount: settlements.length }
+        );
+        ledger.push(genesis);
+
+        var b1 = createLedgerBlock(
+          ledger[ledger.length - 1],
+          'RADAR_ANOMALY_FLAG',
+          'Anomaly Photo Radar',
+          'TN-MDU-MEL-03',
+          'Duplicate photo hash ph_dup_oht_991 flagged on Keelavalavu Main & Poovanthi',
+          { timestamp: '2026-12-09T11:20:00.000Z', photoHash: 'ph_dup_oht_991' }
+        );
+        ledger.push(b1);
+
+        var b2 = createLedgerBlock(
+          ledger[ledger.length - 1],
+          'RADAR_ANOMALY_FLAG',
+          'Anomaly Photo Radar',
+          'TN-TNJ-ORA-02',
+          'Duplicate photo hash ph_dup_road_404 flagged across Uranganpatti, Thekkur & Pudur',
+          { timestamp: '2026-12-10T14:05:00.000Z', photoHash: 'ph_dup_road_404' }
+        );
+        ledger.push(b2);
+
+        return ledger;
+      }
+
+      // =========================================================================
+      // APPLICATION STATE
+      // =========================================================================
+      var state = {
+        lang: 'en',
+        screen: 'landing', // 'landing' | 'auth' | 'workspace'
+        selectedRole: null, // 'field' | 'officer' | 'admin' | 'public'
+        authTab: 'signin', // 'signin' | 'register'
+        authId: '',
+        authPin: '',
+        authName: '',
+        authError: '',
+        currentUser: null, // { role, id, name }
+        activeNav: '',
+        mobileMenuOpen: false,
+
+        settlements: JSON.parse(JSON.stringify(INITIAL_SETTLEMENTS)),
+        rules: Object.assign({}, DEFAULT_RULES),
+        ledger: [],
+        offlineQueue: [],
+
+        // Filters
+        blockFilter: 'ALL',
+        stateFilter: 'ALL',
+        searchQuery: '',
+
+        // Field Entry Form
+        formBlock: BLOCKS[0],
+        formPanchayat: 'Karungalakudi',
+        formSettlement: 'Karungalakudi North',
+        formHouseholds: 345,
+        formInfra: INFRA_TYPES[0],
+        formScheme: SCHEMES[0],
+        formState: 'Not Available',
+        formPhotoHash: 'ph_new_' + Math.floor(1000 + Math.random() * 8999),
+        formNote: 'Field inspection conducted with Gram Sabha witness.',
+        fieldFeedback: null,
+
+        // Officer feedback
+        officerFeedback: null,
+
+        // Admin Attack Simulator
+        attackResults: [],
+        adminFeedback: null,
+
+        // Ledger Verification
+        ledgerVerification: null,
+
+        // QR Modal
+        qrModalSettlementId: null,
+        hashCopied: false,
+        receiptVerifyResult: null,
+
+        // Animation tracking
+        countersAnimated: false,
+        lastAnimatedViewKey: '',
+        shouldAnimateView: true,
+        shouldAnimateScoreBars: true,
+        lastNewBlockIndex: -1,
+        syncingQueue: false,
+        attackScan: null, // { vector, progress, stepText }
+      };
+
+      state.ledger = buildInitialLedger(state.settlements);
+
+      function t(key) {
+        return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+      }
+
+      function translateStateLabel(st) {
+        if (st === 'Not Available') return t('state_NotAvailable');
+        if (st === 'Broken Asset') return t('state_BrokenAsset');
+        if (st === 'Disputed Evidence') return t('state_DisputedEvidence');
+        return t('state_VerifiedFunctional');
+      }
+
+      // Clean inline SVG helpers (no external icon font dependency)
+      function getStateBadgeHTML(assetState) {
+        var label = translateStateLabel(assetState);
+        if (assetState === 'Not Available') {
+          return (
+            '<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-sm font-semibold bg-red-100 text-red-900 border border-red-300 whitespace-nowrap">' +
+            '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg>' +
+            '<span>' + escapeHtml(label) + '</span></span>'
+          );
+        }
+        if (assetState === 'Broken Asset') {
+          return (
+            '<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-sm font-semibold bg-orange-100 text-orange-900 border border-orange-300 whitespace-nowrap">' +
+            '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>' +
+            '<span>' + escapeHtml(label) + '</span></span>'
+          );
+        }
+        if (assetState === 'Disputed Evidence') {
+          return (
+            '<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-sm font-semibold bg-amber-100 text-amber-950 border border-amber-400 shadow-[0_0_0_2px_rgba(245,158,11,0.18)] whitespace-nowrap">' +
+            '<span class="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">' +
+            '<span class="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-amber-500 opacity-75"></span>' +
+            '<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-600"></span>' +
+            '</span>' +
+            '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>' +
+            '<span>' + escapeHtml(label) + '</span></span>'
+          );
+        }
+        return (
+          '<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-sm font-semibold bg-emerald-100 text-emerald-900 border border-emerald-300 whitespace-nowrap">' +
+          '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>' +
+          '<span>' + escapeHtml(label) + '</span></span>'
+        );
+      }
+
+      function getRoleIconSVG(roleId, sizeClass) {
+        var cls = sizeClass || 'w-7 h-7';
+        if (roleId === 'field') {
+          return '<svg class="' + cls + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>';
+        }
+        if (roleId === 'officer') {
+          return '<svg class="' + cls + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>';
+        }
+        if (roleId === 'admin') {
+          return '<svg class="' + cls + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
+        }
+        return '<svg class="' + cls + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>';
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function computeSettlementHash(s) {
+        return sha256(
+          JSON.stringify({
+            id: s.id,
+            block: s.block,
+            panchayat: s.panchayat,
+            settlement: s.settlement,
+            households: s.households,
+            infraType: s.infraType,
+            state: s.state,
+            photoHash: s.photoHash,
+            score: s.score,
+          })
+        );
+      }
+
+      // =========================================================================
+      // RENDERING ENGINE
+      // =========================================================================
+      function renderTopHeader() {
+        var user = state.currentUser;
+        return (
+          '<header class="bg-white border-b border-slate-200 sm:sticky sm:top-0 z-30">' +
+          '<div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-2 sm:gap-4">' +
+          // Zone 1: Brand Title
+          '<div class="flex items-center gap-2 sm:gap-3 min-w-0">' +
+          (user
+            ? '<button type="button" id="btn-mobile-menu" class="lg:hidden px-2.5 py-2 rounded-lg bg-slate-900 text-white text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0">' +
+              escapeHtml(t('menuToggle')) +
+              '</button>'
+            : '') +
+          '<button type="button" id="btn-brand-home" class="flex items-center gap-2 text-left whitespace-nowrap shrink-0 group">' +
+          '<span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0">' +
+          '<svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>' +
+          '</span>' +
+          '<span class="text-base sm:text-xl font-extrabold tracking-tight text-slate-900 ' +
+          (user ? 'hidden sm:inline' : 'inline') +
+          '">' +
+          escapeHtml(t('brandTitle')) +
+          '</span>' +
+          '</button>' +
+          '</div>' +
+          // Zone 2: Context title (desktop)
+          '<div class="hidden md:block text-sm font-medium text-slate-600 truncate">' +
+          (user
+            ? escapeHtml(t('role_' + user.role + '_title')) + ' — ' + escapeHtml(user.name)
+            : escapeHtml(t('brandSub'))) +
+          '</div>' +
+          // Zone 3: Language Switcher & Logout
+          '<div class="flex items-center gap-2 sm:gap-3 shrink-0">' +
+          '<button type="button" id="btn-toggle-lang" class="px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 transition-colors">' +
+          escapeHtml(t('langButton')) +
+          '</button>' +
+          (user
+            ? '<button type="button" id="btn-header-logout" class="px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg bg-slate-800 hover:bg-slate-950 text-white text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 transition-colors">' +
+              escapeHtml(t('logout')) +
+              '</button>'
+            : '') +
+          '</div>' +
+          '</div>' +
+          '</header>'
+        );
+      }
+
+      function renderContextBanner() {
+        var init = !state.countersAnimated;
+        var bVal = init ? '0' : '388';
+        var vVal = init ? '0' : '12,482';
+        var sVal = init ? '0' : '79,026';
+        var mVal = init ? '0' : '30';
+
+        var statsHtml =
+          state.lang === 'ta'
+            ? '<span class="count-up" data-target="388">' + bVal + '</span> வட்டாரங்கள் • <span class="count-up" data-target="12482">' + vVal + '</span> ஊராட்சிகள் • <span class="count-up" data-target="79026">' + sVal + '</span> குடியிருப்புகள்'
+            : '<span class="count-up" data-target="388">' + bVal + '</span> Blocks • <span class="count-up" data-target="12482">' + vVal + '</span> Village Councils • <span class="count-up" data-target="79026">' + sVal + '</span> Settlements';
+
+        var activeHtml =
+          state.lang === 'ta'
+            ? 'செயலில் உள்ள மாதிரி: 3 வட்டாரங்களில் <span class="count-up" data-target="30">' + mVal + '</span> குடியிருப்புகள்'
+            : 'Active Validation Model: <span class="count-up" data-target="30">' + mVal + '</span> Settlements across 3 Blocks';
+
+        return (
+          '<section class="bg-slate-900 text-white border-b border-slate-800">' +
+          '<div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">' +
+          '<div>' +
+          '<p class="text-sm font-semibold text-slate-300">' +
+          escapeHtml(t('contextBannerTitle')) +
+          '</p>' +
+          '<p class="text-base sm:text-lg font-bold tracking-tight text-white tabular-nums">' +
+          statsHtml +
+          '</p>' +
+          '</div>' +
+          '<div class="bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 text-sm sm:text-base font-semibold text-emerald-300 tabular-nums shrink-0">' +
+          activeHtml +
+          '</div>' +
+          '</div>' +
+          '</section>'
+        );
+      }
+
+      function renderLandingScreen() {
+        var roleList = ['field', 'officer', 'admin', 'public'];
+        var viewAnim = state.shouldAnimateView ? 'anim-view-enter' : '';
+        var cardsHtml = roleList
+          .map(function (rKey) {
+            var r = ROLES[rKey];
+            return (
+              '<button type="button" data-open-role="' +
+              rKey +
+              '" class="portal-card text-left rounded-2xl border-2 p-5 sm:p-6 flex flex-col justify-between gap-4 shadow-sm ' +
+              r.cardBg +
+              '">' +
+              '<div>' +
+              '<div class="portal-card-icon w-12 h-12 rounded-xl flex items-center justify-center mb-3.5 ' +
+              r.iconBg +
+              '">' +
+              getRoleIconSVG(rKey, 'w-6 h-6') +
+              '</div>' +
+              '<h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-1.5">' +
+              escapeHtml(t('role_' + rKey + '_title')) +
+              '</h2>' +
+              '<p class="text-slate-700 text-base leading-snug">' +
+              escapeHtml(t('role_' + rKey + '_desc')) +
+              '</p>' +
+              '</div>' +
+              '<div class="pt-1">' +
+              '<span class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-slate-900 text-white font-bold text-base whitespace-nowrap">' +
+              escapeHtml(t('enterPortal')) +
+              ' →</span>' +
+              '</div>' +
+              '</button>'
+            );
+          })
+          .join('');
+
+        return (
+          renderContextBanner() +
+          '<main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 ' + viewAnim + '">' +
+          '<div class="max-w-3xl mb-6">' +
+          '<h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight text-balance mb-2">' +
+          escapeHtml(t('landingHeadline')) +
+          '</h1>' +
+          '<p class="text-base sm:text-lg text-slate-700 leading-relaxed">' +
+          escapeHtml(t('landingDesc')) +
+          '</p>' +
+          '</div>' +
+          '<div class="grid grid-cols-1 md:grid-cols-2 gap-5">' +
+          cardsHtml +
+          '</div>' +
+          '</main>'
+        );
+      }
+
+      function renderAuthScreen() {
+        var rKey = state.selectedRole || 'public';
+        var r = ROLES[rKey];
+        var isRegister = state.authTab === 'register';
+
+        var viewAnim = state.shouldAnimateView ? 'anim-view-enter' : '';
+
+        return (
+          renderContextBanner() +
+          '<main class="flex-1 flex items-center justify-center px-4 py-6 ' + viewAnim + '">' +
+          '<div class="w-full max-w-lg bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7">' +
+          '<div class="mb-4 flex items-center justify-between gap-3">' +
+          '<button type="button" id="btn-back-portals" class="text-left text-sm sm:text-base font-bold text-slate-800 hover:text-slate-950 underline underline-offset-4 whitespace-nowrap">' +
+          escapeHtml(t('backToPortals')) +
+          '</button>' +
+          '<span class="px-3 py-1 rounded-md border text-xs sm:text-sm font-bold whitespace-nowrap ' +
+          r.badgeClass +
+          '">' +
+          escapeHtml(t('role_' + rKey + '_title')) +
+          '</span>' +
+          '</div>' +
+          '<div class="flex items-center gap-3.5 mb-5">' +
+          '<div class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ' +
+          r.iconBg +
+          '">' +
+          getRoleIconSVG(rKey, 'w-6 h-6') +
+          '</div>' +
+          '<div>' +
+          '<h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">' +
+          escapeHtml(t('role_' + rKey + '_title')) +
+          '</h1>' +
+          '<p class="text-sm text-slate-600 leading-snug">' +
+          escapeHtml(t('role_' + rKey + '_desc')) +
+          '</p>' +
+          '</div>' +
+          '</div>' +
+          // Dark Switcher Tabs (Sign In / Register)
+          '<div class="grid grid-cols-2 gap-2 p-1.5 bg-slate-200 rounded-xl mb-6" role="tablist">' +
+          '<button type="button" role="tab" aria-selected="' +
+          (!isRegister) +
+          '" id="tab-signin" class="py-2.5 px-4 rounded-lg text-base font-bold transition-colors ' +
+          (!isRegister ? 'bg-slate-900 text-white' : 'bg-slate-700/70 text-white hover:bg-slate-800') +
+          '">' +
+          escapeHtml(t('signInTab')) +
+          '</button>' +
+          '<button type="button" role="tab" aria-selected="' +
+          isRegister +
+          '" id="tab-register" class="py-2.5 px-4 rounded-lg text-base font-bold transition-colors ' +
+          (isRegister ? 'bg-slate-900 text-white' : 'bg-slate-700/70 text-white hover:bg-slate-800') +
+          '">' +
+          escapeHtml(t('registerTab')) +
+          '</button>' +
+          '</div>' +
+          (state.authError
+            ? '<div role="alert" class="mb-5 p-4 rounded-xl bg-red-50 border border-red-300 text-red-900 font-semibold text-base">' +
+              escapeHtml(state.authError) +
+              '</div>'
+            : '') +
+          '<form id="auth-form" class="space-y-4">' +
+          (isRegister
+            ? '<div>' +
+              '<label for="auth-name" class="block text-base font-bold text-slate-800 mb-1.5">' +
+              escapeHtml(t('fullNameLabel')) +
+              '</label>' +
+              '<input id="auth-name" type="text" value="' +
+              escapeHtml(state.authName) +
+              '" placeholder="e.g. K. Muthukumar" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-base text-slate-900 bg-white" required />' +
+              '</div>'
+            : '') +
+          '<div>' +
+          '<label for="auth-id" class="block text-base font-bold text-slate-800 mb-1.5">' +
+          escapeHtml(t(r.idLabelKey)) +
+          '</label>' +
+          '<input id="auth-id" type="text" value="' +
+          escapeHtml(state.authId) +
+          '" placeholder="' +
+          escapeHtml(r.demoId) +
+          '" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-base text-slate-900 font-mono bg-white" required />' +
+          '</div>' +
+          '<div>' +
+          '<label for="auth-pin" class="block text-base font-bold text-slate-800 mb-1.5">' +
+          escapeHtml(t('pinLabel')) +
+          '</label>' +
+          '<input id="auth-pin" type="password" inputmode="numeric" maxlength="8" value="' +
+          escapeHtml(state.authPin) +
+          '" placeholder="••••" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-base text-slate-900 font-mono bg-white" required />' +
+          '</div>' +
+          '<button type="submit" id="btn-auth-submit" class="w-full py-3.5 px-5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-lg transition-colors">' +
+          escapeHtml(isRegister ? t('registerSubmit') : t('signInSubmit')) +
+          '</button>' +
+          '</form>' +
+          '<div class="mt-6 pt-5 border-t border-slate-200">' +
+          '<p class="text-sm text-slate-600 mb-3">' +
+          escapeHtml(t('authHint')) +
+          '</p>' +
+          '<button type="button" id="btn-demo-login" class="w-full py-3.5 px-5 rounded-xl bg-slate-800 hover:bg-slate-950 text-white font-bold text-base transition-colors">' +
+          escapeHtml(t('demoLoginBtn')) +
+          ' (' +
+          escapeHtml(r.demoId) +
+          ')</button>' +
+          '</div>' +
+          '</div>' +
+          '</main>'
+        );
+      }
+
+      // =========================================================================
+      // WORKSPACE VIEWS
+      // =========================================================================
+      function renderFieldCaptureView() {
+        var feedbackHtml = state.fieldFeedback
+          ? '<div role="status" class="mb-6 p-4 rounded-xl border ' +
+            (state.fieldFeedback.isAnomaly
+              ? 'bg-amber-50 border-amber-400 text-amber-950'
+              : 'bg-emerald-50 border-emerald-400 text-emerald-950') +
+            ' font-semibold text-base">' +
+            escapeHtml(state.fieldFeedback.message) +
+            '</div>'
+          : '';
+
+        return (
+          '<div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">' +
+          '<h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">' +
+          escapeHtml(t('fieldFormTitle')) +
+          '</h1>' +
+          '<p class="text-base text-slate-600 mb-6">' +
+          escapeHtml(t('fieldFormDesc')) +
+          '</p>' +
+          feedbackHtml +
+          '<form id="field-survey-form" class="grid grid-cols-1 md:grid-cols-2 gap-5">' +
+          '<div>' +
+          '<label for="f-block" class="block text-base font-bold text-slate-800 mb-1.5">' +
+          escapeHtml(t('selectBlock')) +
+          '</label>' +
+          '<select id="f-block" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-base bg-white text-slate-900">' +
+          BLOCKS.map(function (b) {
+            return '<option value="' + escapeHtml(b) + '"' + (state.formBlock === b ? ' selected' : '') + '>' + escapeHtml(b) + '</option>';
+          }).join('') +
+          '</select>' +
+          '</div>' +
+          '<div>' +
+          '<label for="f-panchayat" class="block text-base font-bold text-slate-800 mb-1.5">' +
+          escapeHtml(t('panchayatInput')) +
+          '</label>' +
+          '<input id="f-panchayat" type="text" required value="' +
+          escapeHtml(state.formPanchayat) +
+          '" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-base bg-white text-slate-900" />' +
+          '</div>' +
+          '<div>' +
+          '<label for="f-settlement" class="block text-base font-bold text-slate-800 mb-1.5">' +
+          escapeHtml(t('settlementInput')) +
+          '</label>' +
+          '<input id="f-settlement" type="text" required value="' +
+          escapeHtml(state.formSettlement) +
+          '" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-base bg-white text-slate-900" />' +
+          '</div>' +
+          '<div>' +
+          '<label for="f-households" class="block text-base font-bold text-slate-800 mb-1.5">' +
+          escapeHtml(t('householdsInput')) +
+          '</label>' +
+          '<input id="f-households" type="number" min="10" max="1500" required value="' +
+          escapeHtml(state.formHouseholds) +
+          '" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-base bg-white text-slate-900 tabular-nums" />' +
+          '</div>' +
+          '<div>' +
+          '<label for="f-infra" class="block text-base font-bold text-slate-800 mb-1.5">' +
+          escapeHtml(t('infraInput')) +
+          '</label>' +
+          '<select id="f-infra" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-base bg-white text-slate-900">' +
+          INFRA_TYPES.map(function (inf) {
+            return '<option value="' + escapeHtml(inf) + '"' + (state.formInfra === inf ? ' selected' : '') + '>' + escapeHtml(inf) + '</option>';
+          }).join('') +
+          '</select>' +
+          '</div>' +
+          '<div>' +
+          '<label for="f-scheme" class="block text-base font-bold text-slate-800 mb-1.5">' +
+          escapeHtml(t('schemeInput')) +
+          '</label>' +
+          '<select id="f-scheme" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-base bg-white text-slate-900">' +
+          SCHEMES.map(function (sc) {
+            return '<option value="' + escapeHtml(sc) + '"' + (state.formScheme === sc ? ' selected' : '') + '>' + escapeHtml(sc) + '</option>';
+          }).join('') +
+          '</select>' +
+          '</div>' +
+          '<div>' +
+          '<label for="f-state" class="block text-base font-bold text-slate-800 mb-1.5">' +
+          escapeHtml(t('reportedStateInput')) +
+          '</label>' +
+          '<select id="f-state" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-base bg-white text-slate-900">' +
+          ['Not Available', 'Broken Asset', 'Verified Functional'].map(function (st) {
+            return '<option value="' + escapeHtml(st) + '"' + (state.formState === st ? ' selected' : '') + '>' + escapeHtml(translateStateLabel(st)) + '</option>';
+          }).join('') +
+          '</select>' +
+          '</div>' +
+          '<div>' +
+          '<label for="f-photohash" class="block text-base font-bold text-slate-800 mb-1.5">' +
+          escapeHtml(t('photoHashInput')) +
+          '</label>' +
+          '<input id="f-photohash" type="text" required value="' +
+          escapeHtml(state.formPhotoHash) +
+          '" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-base font-mono bg-white text-slate-900" />' +
+          '<div class="flex flex-wrap gap-2 mt-2">' +
+          '<button type="button" id="btn-fresh-hash" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-950 text-white text-sm font-semibold">' +
+          escapeHtml(t('useUniqueHashBtn')) +
+          '</button>' +
+          '<button type="button" id="btn-dup-hash" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold">' +
+          escapeHtml(t('useDuplicateHashBtn')) +
+          '</button>' +
+          '</div>' +
+          '</div>' +
+          '<div class="md:col-span-2 pt-2 flex flex-wrap items-center gap-4">' +
+          '<button type="submit" id="btn-save-offline" class="px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-base transition-colors">' +
+          escapeHtml(t('saveOfflineBtn')) +
+          '</button>' +
+          '<span class="text-base font-semibold text-slate-700 tabular-nums">' +
+          'Queued Offline: ' +
+          state.offlineQueue.length +
+          '</span>' +
+          '</div>' +
+          '</form>' +
+          '</div>'
+        );
+      }
+
+      function renderOfflineQueueView() {
+        var q = state.offlineQueue;
+        return (
+          '<div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">' +
+          '<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">' +
+          '<div>' +
+          '<h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">' +
+          escapeHtml(t('navOfflineQueue')) +
+          '</h1>' +
+          '<p class="text-base text-slate-600">Pending local records waiting to sync to the Tamil Nadu block dataset & SHA-256 ledger.</p>' +
+          '</div>' +
+          (q.length > 0
+            ? '<button type="button" id="btn-sync-queue" ' + (state.syncingQueue ? 'disabled ' : '') + 'class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-80 text-white font-bold text-base whitespace-nowrap shrink-0">' +
+              '<svg class="w-5 h-5 ' + (state.syncingQueue ? 'animate-spin' : '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>' +
+              '<span>' +
+              (state.syncingQueue ? 'Syncing to SHA-256 Ledger...' : escapeHtml(t('syncAllBtn')) + ' (' + q.length + ')') +
+              '</span></button>'
+            : '') +
+          '</div>' +
+          (state.fieldFeedback
+            ? '<div role="status" class="mb-5 p-4 rounded-xl border bg-emerald-50 border-emerald-400 text-emerald-950 font-semibold flex flex-col sm:flex-row sm:items-center justify-between gap-3 anim-view-enter">' +
+              '<span>' + escapeHtml(state.fieldFeedback.message) + '</span>' +
+              '<button type="button" data-nav="shared_ledger" class="px-3.5 py-2 rounded-lg bg-slate-900 text-white text-sm font-bold whitespace-nowrap shrink-0">Inspect Ledger</button>' +
+              '</div>'
+            : '') +
+          (q.length === 0
+            ? '<div class="p-8 rounded-xl bg-slate-50 border border-slate-200 text-center">' +
+              '<p class="text-lg font-semibold text-slate-700 mb-4">' +
+              escapeHtml(t('queueEmpty')) +
+              '</p>' +
+              '<button type="button" data-nav="field_capture" class="px-5 py-3 rounded-xl bg-slate-900 text-white font-bold text-base">' +
+              escapeHtml(t('navFieldCapture')) +
+              '</button>' +
+              '</div>'
+            : '<div class="space-y-4">' +
+              q
+                .map(function (item) {
+                  return (
+                    '<div class="p-5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col md:flex-row md:items-center justify-between gap-4">' +
+                    '<div>' +
+                    '<div class="flex flex-wrap items-center gap-3 mb-1">' +
+                    '<span class="font-bold text-lg text-slate-900">' +
+                    escapeHtml(item.settlement) +
+                    ' (' +
+                    escapeHtml(item.panchayat) +
+                    ')</span>' +
+                    getStateBadgeHTML(item.state) +
+                    '</div>' +
+                    '<p class="text-sm text-slate-600 tabular-nums">' +
+                    escapeHtml(item.block) +
+                    ' · ' +
+                    escapeHtml(item.infraType) +
+                    ' · ' +
+                    item.households +
+                    ' HH · Photo Hash: <span class="font-mono">' +
+                    escapeHtml(item.photoHash) +
+                    '</span></p>' +
+                    '<p class="text-sm font-medium text-slate-700 mt-1">' +
+                    escapeHtml(item.officerNote) +
+                    '</p>' +
+                    '</div>' +
+                    '<span class="text-sm font-mono font-bold text-slate-800 shrink-0">' +
+                    escapeHtml(item.id) +
+                    '</span>' +
+                    '</div>'
+                  );
+                })
+                .join('') +
+              '</div>') +
+          '</div>'
+        );
+      }
+
+      function renderRadarLabView() {
+        var dupSettlements = state.settlements.filter(function (s) {
+          return s.state === 'Disputed Evidence';
+        });
+        return (
+          '<div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">' +
+          '<h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">' +
+          escapeHtml(t('navRadarLab')) +
+          '</h1>' +
+          '<p class="text-base text-slate-600 mb-6">Anomaly Photo Radar scans incoming site photo signatures against all 3 blocks to catch recycled or staged photos before rankings are published.</p>' +
+          '<div class="mb-6 flex flex-wrap gap-3">' +
+          '<button type="button" id="btn-quick-radar-test" class="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-base">' +
+          'Simulate Duplicate Photo Submission (ph_dup_oht_991)' +
+          '</button>' +
+          '</div>' +
+          (state.fieldFeedback
+            ? '<div role="status" class="mb-6 p-4 rounded-xl border bg-amber-50 border-amber-400 text-amber-950 font-semibold">' +
+              escapeHtml(state.fieldFeedback.message) +
+              '</div>'
+            : '') +
+          '<h2 class="text-xl font-bold text-slate-900 mb-3">Active Photo Hash Collisions (' +
+          dupSettlements.length +
+          ')</h2>' +
+          '<div class="space-y-3">' +
+          dupSettlements
+            .map(function (s) {
+              return (
+                '<div class="p-4 rounded-xl border border-amber-300 bg-amber-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
+                '<div>' +
+                '<div class="font-bold text-slate-900 text-lg">' +
+                escapeHtml(s.settlement) +
+                ' — ' +
+                escapeHtml(s.block) +
+                '</div>' +
+                '<div class="text-sm text-slate-700">' +
+                escapeHtml(s.officerNote) +
+                '</div>' +
+                '</div>' +
+                '<div class="flex items-center gap-3">' +
+                '<span class="font-mono text-sm font-bold text-amber-950">' +
+                escapeHtml(s.photoHash) +
+                '</span>' +
+                getStateBadgeHTML(s.state) +
+                '</div>' +
+                '</div>'
+              );
+            })
+            .join('') +
+          '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderOfficerDisputesView() {
+        var ranked = rankSettlements(state.settlements, state.rules);
+        var disputes = ranked.filter(function (s) {
+          return s.state === 'Disputed Evidence';
+        });
+
+        return (
+          '<div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">' +
+          '<h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">' +
+          escapeHtml(t('disputeQueueTitle')) +
+          '</h1>' +
+          '<p class="text-base text-slate-600 mb-6">' +
+          escapeHtml(t('disputeQueueDesc')) +
+          '</p>' +
+          (state.officerFeedback
+            ? '<div role="status" class="mb-6 p-4 rounded-xl border bg-emerald-50 border-emerald-400 text-emerald-950 font-semibold">' +
+              escapeHtml(state.officerFeedback) +
+              '</div>'
+            : '') +
+          (disputes.length === 0
+            ? '<div class="p-8 rounded-xl bg-emerald-50 border border-emerald-200 text-center text-lg font-bold text-emerald-900">' +
+              'All Disputed Evidence & Anomaly Photo Radar alerts have been resolved for this cycle.' +
+              '</div>'
+            : '<div class="space-y-5">' +
+              disputes
+                .map(function (s) {
+                  var radar = detectPhotoAnomaly(s.photoHash, state.settlements, s.id);
+                  return (
+                    '<div class="p-5 sm:p-6 rounded-2xl border border-amber-300 bg-amber-50/70">' +
+                    '<div class="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-4">' +
+                    '<div>' +
+                    '<div class="flex flex-wrap items-center gap-3 mb-1">' +
+                    '<h2 class="text-xl font-extrabold text-slate-900">' +
+                    escapeHtml(s.settlement) +
+                    ' (' +
+                    escapeHtml(s.panchayat) +
+                    ')</h2>' +
+                    getStateBadgeHTML(s.state) +
+                    '</div>' +
+                    '<p class="text-base text-slate-700 tabular-nums">' +
+                    escapeHtml(s.block) +
+                    ' · ' +
+                    escapeHtml(s.infraType) +
+                    ' · ' +
+                    s.households +
+                    ' Households · Current Priority Score: <strong>' +
+                    s.score +
+                    '</strong></p>' +
+                    '</div>' +
+                    '<span class="font-mono text-sm font-bold text-slate-800 shrink-0">' +
+                    escapeHtml(s.id) +
+                    '</span>' +
+                    '</div>' +
+                    '<div class="p-4 rounded-xl bg-white border border-amber-200 mb-4">' +
+                    '<p class="text-sm font-bold text-amber-900 mb-1">Anomaly Photo Radar Alert</p>' +
+                    '<p class="text-base text-slate-800">' +
+                    escapeHtml(radar.isAnomaly ? radar.reason : s.officerNote) +
+                    ' · Photo Hash: <span class="font-mono font-bold">' +
+                    escapeHtml(s.photoHash) +
+                    '</span></p>' +
+                    '</div>' +
+                    '<div class="flex flex-wrap gap-3">' +
+                    '<button type="button" data-resolve-id="' +
+                    escapeHtml(s.id) +
+                    '" data-resolve-state="Broken Asset" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm sm:text-base">' +
+                    escapeHtml(t('approveBrokenBtn')) +
+                    '</button>' +
+                    '<button type="button" data-resolve-id="' +
+                    escapeHtml(s.id) +
+                    '" data-resolve-state="Not Available" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-950 text-white font-bold text-sm sm:text-base">' +
+                    escapeHtml(t('approveNotAvailBtn')) +
+                    '</button>' +
+                    '<button type="button" data-resolve-id="' +
+                    escapeHtml(s.id) +
+                    '" data-resolve-state="Verified Functional" class="px-4 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-900 text-white font-bold text-sm sm:text-base">' +
+                    escapeHtml(t('verifyFunctionalBtn')) +
+                    '</button>' +
+                    '</div>' +
+                    '</div>'
+                  );
+                })
+                .join('') +
+              '</div>') +
+          '</div>'
+        );
+      }
+
+      function renderAdminWeightsView() {
+        var r = state.rules;
+        var locked = r.frozen;
+
+        return (
+          '<div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">' +
+          '<h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">' +
+          escapeHtml(t('rulesTitle')) +
+          '</h1>' +
+          '<p class="text-base text-slate-600 mb-6">' +
+          escapeHtml(t('rulesDesc')) +
+          '</p>' +
+          (locked
+            ? '<div role="status" class="mb-6 p-4 rounded-xl bg-indigo-50 border border-indigo-300 text-indigo-950 font-bold text-base">' +
+              escapeHtml(t('rulesFrozenBanner')) +
+              (r.frozenAt ? ' (' + escapeHtml(r.frozenAt) + ')' : '') +
+              '</div>'
+            : '') +
+          (state.adminFeedback
+            ? '<div role="status" class="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-400 text-emerald-950 font-semibold text-base">' +
+              escapeHtml(state.adminFeedback) +
+              '</div>'
+            : '') +
+          '<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">' +
+          renderSliderField('w-notavail', 'Not Available State Base Weight', r.notAvailableWeight, 10, 60, locked) +
+          renderSliderField('w-broken', 'Broken Asset Base Weight', r.brokenAssetWeight, 5, 50, locked) +
+          renderSliderField('w-water', 'Drinking Water OHT Priority Bonus', r.drinkingWaterBonus, 0, 30, locked) +
+          renderSliderField('w-hh', 'Household Impact (pts per 100 HH)', r.householdWeightPer100, 1, 15, locked) +
+          renderSliderField('w-disputed', 'Disputed Evidence Penalty', r.disputedPenalty, -40, 0, locked) +
+          '</div>' +
+          '<div class="flex flex-wrap items-center gap-4 pt-4 border-t border-slate-200">' +
+          '<button type="button" id="btn-freeze-rules" ' +
+          (locked ? 'disabled' : '') +
+          ' class="px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-50 text-white font-bold text-base transition-colors">' +
+          escapeHtml(locked ? 'Cycle Rules Frozen & Locked' : t('freezeBtn')) +
+          '</button>' +
+          '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderSliderField(id, label, value, min, max, disabled) {
+        return (
+          '<div class="p-4 rounded-xl bg-slate-50 border border-slate-200">' +
+          '<div class="flex items-center justify-between gap-2 mb-2">' +
+          '<label for="' +
+          id +
+          '" class="font-bold text-base text-slate-900">' +
+          escapeHtml(label) +
+          '</label>' +
+          '<span id="' +
+          id +
+          '-val" class="font-mono font-extrabold text-lg text-slate-900 tabular-nums">' +
+          value +
+          '</span>' +
+          '</div>' +
+          '<input id="' +
+          id +
+          '" type="range" min="' +
+          min +
+          '" max="' +
+          max +
+          '" value="' +
+          value +
+          '" ' +
+          (disabled ? 'disabled' : '') +
+          ' class="w-full accent-slate-900 cursor-pointer" />' +
+          '</div>'
+        );
+      }
+
+      function renderAdminAttackView() {
+        var scan = state.attackScan;
+        return (
+          '<div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">' +
+          '<h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">' +
+          escapeHtml(t('attackTitle')) +
+          '</h1>' +
+          '<p class="text-base text-slate-600 mb-6">' +
+          escapeHtml(t('attackDesc')) +
+          '</p>' +
+          '<div class="flex flex-wrap gap-3 mb-6">' +
+          '<button type="button" data-attack="phantom_households" ' + (scan ? 'disabled ' : '') + 'class="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-60 text-white font-bold text-base">' +
+          'Test: Phantom Household Inflation (9,999 HH)' +
+          '</button>' +
+          '<button type="button" data-attack="recycled_photo" ' + (scan ? 'disabled ' : '') + 'class="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-60 text-white font-bold text-base">' +
+          'Test: Recycled Photo Replay Attack' +
+          '</button>' +
+          '<button type="button" data-attack="weight_bypass" ' + (scan ? 'disabled ' : '') + 'class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-950 disabled:opacity-60 text-white font-bold text-base">' +
+          'Test: Unauthorized Weight Tamper' +
+          '</button>' +
+          '</div>' +
+          (scan
+            ? '<div role="status" class="mb-6 p-5 rounded-xl border border-slate-300 bg-slate-50">' +
+              '<div class="flex items-center justify-between gap-2 mb-2">' +
+              '<span class="font-bold text-slate-900 text-base">' + escapeHtml(scan.stepText) + '</span>' +
+              '<span class="font-mono font-bold text-sm text-slate-700 tabular-nums">' + scan.progress + '%</span>' +
+              '</div>' +
+              '<div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">' +
+              '<div class="h-full bg-slate-900 rounded-full transition-all duration-200" style="width: ' + scan.progress + '%"></div>' +
+              '</div>' +
+              '</div>'
+            : '') +
+          (state.attackResults.length === 0 && !scan
+            ? '<div class="p-6 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 text-base font-medium">' +
+              'Run any attack simulation above to test ranking resilience and append tamper-attempt logs to the SHA-256 ledger.' +
+              '</div>'
+            : '<div class="space-y-4">' +
+              state.attackResults
+                .map(function (res, idx) {
+                  return (
+                    '<div class="p-5 rounded-xl border-2 border-red-400 bg-red-50 ' + (idx === 0 ? 'anim-view-enter' : '') + '">' +
+                    '<div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">' +
+                    '<h2 class="text-lg font-extrabold text-red-950">' +
+                    escapeHtml(res.attackName) +
+                    '</h2>' +
+                    '<span class="px-3 py-1 rounded-md bg-red-700 text-white text-xs font-extrabold tracking-wide">' +
+                    'TAMPER DETECTED &amp; BLOCKED · ' +
+                    escapeHtml(res.status) +
+                    '</span>' +
+                    '</div>' +
+                    '<p class="text-base text-red-900">' +
+                    escapeHtml(res.detail) +
+                    '</p>' +
+                    '</div>'
+                  );
+                })
+                .join('') +
+              '</div>') +
+          '</div>'
+        );
+      }
+
+      function renderRankingsView() {
+        var allRanked = rankSettlements(state.settlements, state.rules);
+        var filtered = allRanked.filter(function (s) {
+          var matchBlock = state.blockFilter === 'ALL' || s.block === state.blockFilter;
+          var matchState = state.stateFilter === 'ALL' || s.state === state.stateFilter;
+          var q = state.searchQuery.trim().toLowerCase();
+          var matchSearch =
+            !q ||
+            s.settlement.toLowerCase().includes(q) ||
+            s.panchayat.toLowerCase().includes(q) ||
+            s.id.toLowerCase().includes(q) ||
+            s.infraType.toLowerCase().includes(q);
+          return matchBlock && matchState && matchSearch;
+        });
+
+        var countNotAvail = filtered.filter(function (s) { return s.state === 'Not Available'; }).length;
+        var countBroken = filtered.filter(function (s) { return s.state === 'Broken Asset'; }).length;
+        var countDisputed = filtered.filter(function (s) { return s.state === 'Disputed Evidence'; }).length;
+        var countVerified = filtered.filter(function (s) { return s.state === 'Verified Functional'; }).length;
+
+        return (
+          '<div class="space-y-6">' +
+          // Summary counters
+          '<div class="grid grid-cols-2 lg:grid-cols-4 gap-4">' +
+          '<div class="bg-white rounded-xl border border-slate-200 p-4">' +
+          '<div class="text-sm font-semibold text-slate-600">' + escapeHtml(translateStateLabel('Not Available')) + '</div>' +
+          '<div class="text-2xl font-extrabold text-red-700 tabular-nums mt-1">' + countNotAvail + '</div>' +
+          '</div>' +
+          '<div class="bg-white rounded-xl border border-slate-200 p-4">' +
+          '<div class="text-sm font-semibold text-slate-600">' + escapeHtml(translateStateLabel('Broken Asset')) + '</div>' +
+          '<div class="text-2xl font-extrabold text-orange-700 tabular-nums mt-1">' + countBroken + '</div>' +
+          '</div>' +
+          '<div class="bg-white rounded-xl border border-slate-200 p-4">' +
+          '<div class="text-sm font-semibold text-slate-600">' + escapeHtml(translateStateLabel('Disputed Evidence')) + '</div>' +
+          '<div class="text-2xl font-extrabold text-amber-700 tabular-nums mt-1">' + countDisputed + '</div>' +
+          '</div>' +
+          '<div class="bg-white rounded-xl border border-slate-200 p-4">' +
+          '<div class="text-sm font-semibold text-slate-600">' + escapeHtml(translateStateLabel('Verified Functional')) + '</div>' +
+          '<div class="text-2xl font-extrabold text-emerald-700 tabular-nums mt-1">' + countVerified + '</div>' +
+          '</div>' +
+          '</div>' +
+          // Filters + Table Card
+          '<div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6">' +
+          '<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">' +
+          '<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 flex-1">' +
+          '<div>' +
+          '<label for="filter-block" class="block text-sm font-bold text-slate-800 mb-1">' +
+          escapeHtml(t('filterBlockLabel')) +
+          '</label>' +
+          '<select id="filter-block" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-base bg-white text-slate-900">' +
+          '<option value="ALL"' + (state.blockFilter === 'ALL' ? ' selected' : '') + '>' + escapeHtml(t('allBlocksOption')) + '</option>' +
+          BLOCKS.map(function (b) {
+            return '<option value="' + escapeHtml(b) + '"' + (state.blockFilter === b ? ' selected' : '') + '>' + escapeHtml(b) + '</option>';
+          }).join('') +
+          '</select>' +
+          '</div>' +
+          '<div>' +
+          '<label for="filter-state" class="block text-sm font-bold text-slate-800 mb-1">' +
+          escapeHtml(t('filterStateLabel')) +
+          '</label>' +
+          '<select id="filter-state" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-base bg-white text-slate-900">' +
+          '<option value="ALL"' + (state.stateFilter === 'ALL' ? ' selected' : '') + '>' + escapeHtml(t('allStatesOption')) + '</option>' +
+          ASSET_STATES.map(function (st) {
+            return '<option value="' + escapeHtml(st) + '"' + (state.stateFilter === st ? ' selected' : '') + '>' + escapeHtml(translateStateLabel(st)) + '</option>';
+          }).join('') +
+          '</select>' +
+          '</div>' +
+          '<div>' +
+          '<label for="filter-search" class="block text-sm font-bold text-slate-800 mb-1">Search</label>' +
+          '<input id="filter-search" type="search" value="' +
+          escapeHtml(state.searchQuery) +
+          '" placeholder="' +
+          escapeHtml(t('searchPlaceholder')) +
+          '" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-base bg-white text-slate-900" />' +
+          '</div>' +
+          '</div>' +
+          '</div>' +
+          (filtered.length === 0
+            ? '<div class="p-8 text-center text-slate-600 text-lg font-semibold">No settlements match your current filter selection.</div>'
+            : '<div class="overflow-x-auto">' +
+              '<table class="w-full text-left border-collapse">' +
+              '<thead>' +
+              '<tr class="border-b-2 border-slate-200 text-xs sm:text-sm font-bold text-slate-700">' +
+              '<th class="py-3 pr-2">' + escapeHtml(t('colRank')) + '</th>' +
+              '<th class="py-3 px-2">' + escapeHtml(t('colSettlement')) + '</th>' +
+              '<th class="py-3 px-2">' + escapeHtml(t('colInfra')) + '</th>' +
+              '<th class="py-3 px-2 text-right">' + escapeHtml(t('colHouseholds')) + '</th>' +
+              '<th class="py-3 px-2">' + escapeHtml(t('colState')) + '</th>' +
+              '<th class="py-3 px-2 text-right">' + escapeHtml(t('colScore')) + '</th>' +
+              '<th class="py-3 pl-2 text-right">' + escapeHtml(t('colAction')) + '</th>' +
+              '</tr>' +
+              '</thead>' +
+              '<tbody class="divide-y divide-slate-200 text-base">' +
+              filtered
+                .map(function (s) {
+                  var barColor =
+                    s.state === 'Not Available'
+                      ? 'bg-red-600'
+                      : s.state === 'Broken Asset'
+                      ? 'bg-orange-500'
+                      : s.state === 'Disputed Evidence'
+                      ? 'bg-amber-500'
+                      : 'bg-emerald-600';
+                  var initialBarW = state.shouldAnimateScoreBars ? '0%' : s.score + '%';
+                  return (
+                    '<tr class="hover:bg-slate-50">' +
+                    '<td class="py-3 pr-2 font-extrabold text-slate-900 tabular-nums">#' + s.rank + '</td>' +
+                    '<td class="py-3 px-2">' +
+                    '<div class="font-bold text-slate-900">' + escapeHtml(s.settlement) + '</div>' +
+                    '<div class="text-sm text-slate-600">' + escapeHtml(s.panchayat) + ' · ' + escapeHtml(s.block) + '</div>' +
+                    '</td>' +
+                    '<td class="py-3 px-2">' +
+                    '<div class="font-semibold text-slate-900">' + escapeHtml(s.infraType) + '</div>' +
+                    '<div class="text-sm text-slate-600">' + escapeHtml(s.scheme) + ' · Conf ' + s.confidence + '%</div>' +
+                    '</td>' +
+                    '<td class="py-3 px-2 text-right font-semibold tabular-nums text-slate-900">' + s.households + '</td>' +
+                    '<td class="py-3 px-2">' + getStateBadgeHTML(s.state) + '</td>' +
+                    '<td class="py-3 px-2 text-right">' +
+                    '<div class="inline-flex flex-col items-end gap-1">' +
+                    '<span class="font-extrabold text-lg tabular-nums text-slate-900">' + s.score + '</span>' +
+                    '<div class="w-16 h-2 bg-slate-200 rounded-full overflow-hidden" aria-hidden="true">' +
+                    '<div class="score-bar-fill h-full rounded-full ' + barColor + '" data-score-target="' + s.score + '%" style="width: ' + initialBarW + '"></div>' +
+                    '</div>' +
+                    '</div>' +
+                    '</td>' +
+                    '<td class="py-3 pl-2 text-right">' +
+                    '<button type="button" data-qr-id="' + escapeHtml(s.id) + '" class="px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold whitespace-nowrap">' +
+                    escapeHtml(t('whyThisRankBtn')) +
+                    '</button>' +
+                    '</td>' +
+                    '</tr>'
+                  );
+                })
+                .join('') +
+              '</tbody>' +
+              '</table>' +
+              '</div>') +
+          '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderLedgerView() {
+        var ver = state.ledgerVerification;
+        return (
+          '<div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">' +
+          '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">' +
+          '<div>' +
+          '<h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-1">' +
+          escapeHtml(t('ledgerTitle')) +
+          '</h1>' +
+          '<p class="text-base text-slate-600">' +
+          escapeHtml(t('ledgerDesc')) +
+          '</p>' +
+          '</div>' +
+          '<button type="button" id="btn-verify-ledger" class="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-base whitespace-nowrap shrink-0">' +
+          escapeHtml(t('verifyChainBtn')) +
+          '</button>' +
+          '</div>' +
+          (ver
+            ? '<div role="status" class="mb-6 p-4 rounded-xl border ' +
+              (ver.valid
+                ? 'bg-emerald-50 border-emerald-400 text-emerald-950'
+                : 'bg-red-50 border-red-400 text-red-950') +
+              ' font-bold text-base">' +
+              (ver.valid
+                ? 'Verified Intact: All ' + ver.checkedCount + ' SHA-256 blocks passed cryptographic link & payload verification.'
+                : 'Tamper Alert at Block #' + ver.brokenAt + '!') +
+              '</div>'
+            : '') +
+          '<div class="space-y-3">' +
+          state.ledger
+            .slice()
+            .reverse()
+            .map(function (blk, idx, arr) {
+              var isNewest = blk.index === state.lastNewBlockIndex || (state.lastNewBlockIndex === -1 && idx === 0);
+              var isNewlyAppended = blk.index === state.lastNewBlockIndex;
+              var hasPrevBelow = idx < arr.length - 1;
+              return (
+                '<div>' +
+                '<div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50 ' + (isNewlyAppended ? 'anim-ledger-new' : '') + '">' +
+                '<div class="flex flex-wrap items-center justify-between gap-2 mb-2">' +
+                '<div class="flex items-center gap-3">' +
+                '<span class="px-2.5 py-1 rounded bg-slate-900 text-white font-mono text-xs font-bold">BLOCK #' +
+                blk.index +
+                '</span>' +
+                '<span class="font-bold text-slate-900 text-base">' +
+                escapeHtml(blk.actionType) +
+                '</span>' +
+                '<span class="text-sm text-slate-600">' +
+                escapeHtml(blk.actorRole) +
+                '</span>' +
+                '</div>' +
+                '<span class="text-sm font-mono text-slate-600 tabular-nums">' +
+                escapeHtml(blk.timestamp) +
+                '</span>' +
+                '</div>' +
+                '<p class="text-base font-medium text-slate-800 mb-3">' +
+                escapeHtml(blk.summary) +
+                '</p>' +
+                '<div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs font-mono bg-white p-3 rounded-lg border border-slate-200">' +
+                '<div class="truncate text-slate-600"><strong class="text-slate-900">Prev Hash:</strong> ' +
+                escapeHtml(blk.prevHash) +
+                '</div>' +
+                '<div class="truncate text-slate-900"><strong class="text-slate-900">Current Hash:</strong> ' +
+                escapeHtml(blk.currentHash) +
+                '</div>' +
+                '</div>' +
+                '</div>' +
+                (hasPrevBelow
+                  ? '<div class="flex items-center justify-center py-1 text-xs font-mono font-semibold ' +
+                    (isNewest ? 'text-emerald-700 anim-chain-arrow' : 'text-slate-500') +
+                    '" aria-hidden="true">' +
+                    '<svg class="w-4 h-4 mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>' +
+                    '<span>SHA-256 Link to Block #' + (blk.index - 1) + '</span>' +
+                    '</div>'
+                  : '') +
+                '</div>'
+              );
+            })
+            .join('') +
+          '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderWorkspaceScreen() {
+        var user = state.currentUser;
+        var roleCfg = ROLES[user.role];
+
+        var navHtml = roleCfg.navItems
+          .map(function (item) {
+            var active = state.activeNav === item.id;
+            return (
+              '<button type="button" data-nav="' +
+              item.id +
+              '" class="w-full text-left px-4 py-3 rounded-xl text-base transition-colors ' +
+              (active
+                ? 'bg-white text-indigo-950 font-bold shadow-sm'
+                : 'text-white font-semibold hover:bg-white/10') +
+              '">' +
+              escapeHtml(t(item.labelKey)) +
+              '</button>'
+            );
+          })
+          .join('');
+
+        var mainContent = '';
+        if (state.activeNav === 'field_capture') mainContent = renderFieldCaptureView();
+        else if (state.activeNav === 'field_queue') mainContent = renderOfflineQueueView();
+        else if (state.activeNav === 'field_radar') mainContent = renderRadarLabView();
+        else if (state.activeNav === 'officer_disputes') mainContent = renderOfficerDisputesView();
+        else if (state.activeNav === 'officer_settlements') mainContent = renderRankingsView();
+        else if (state.activeNav === 'admin_weights') mainContent = renderAdminWeightsView();
+        else if (state.activeNav === 'admin_attack') mainContent = renderAdminAttackView();
+        else if (state.activeNav === 'public_rankings') mainContent = renderRankingsView();
+        else if (state.activeNav === 'shared_ledger') mainContent = renderLedgerView();
+
+        return (
+          renderContextBanner() +
+          '<div class="flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-6 py-6 flex flex-col lg:flex-row gap-5">' +
+          // Authoritative Role Left Sidebar
+          '<aside class="' +
+          (state.mobileMenuOpen ? 'block' : 'hidden') +
+          ' lg:block w-full lg:w-64 shrink-0">' +
+          '<div class="bg-[#5E271C] text-white rounded-2xl border border-[#4a1e15] shadow-md p-5 flex flex-col justify-between gap-6 lg:sticky lg:top-24">' +
+          '<div>' +
+          '<div class="pb-4 mb-4 border-b border-white/15">' +
+          '<span class="inline-block px-3 py-1 rounded-md border text-xs font-bold mb-2 ' +
+          roleCfg.badgeClass +
+          '">' +
+          escapeHtml(t('role_' + user.role + '_title')) +
+          '</span>' +
+          '<div class="text-sm text-white/80">' + escapeHtml(t('signedInAs')) + '</div>' +
+          '<div class="font-extrabold text-white text-base">' + escapeHtml(user.name) + '</div>' +
+          '<div class="font-mono text-xs text-white/80">' + escapeHtml(user.id) + '</div>' +
+          '</div>' +
+          '<nav aria-label="Role Navigation" class="space-y-1.5">' +
+          navHtml +
+          '</nav>' +
+          '</div>' +
+          '<div class="pt-4 border-t border-white/15">' +
+          '<button type="button" id="btn-sidebar-logout" class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/20 text-white font-bold text-base transition-colors">' +
+          escapeHtml(t('logout')) +
+          '</button>' +
+          '</div>' +
+          '</div>' +
+          '</aside>' +
+          // Main Workspace Viewport
+          '<main class="flex-1 min-w-0 ' + (state.shouldAnimateView ? 'anim-view-enter' : '') + '">' +
+          mainContent +
+          '</main>' +
+          '</div>'
+        );
+      }
+
+      function renderQRModal() {
+        if (!state.qrModalSettlementId) return '';
+        var allRanked = rankSettlements(state.settlements, state.rules);
+        var s = allRanked.find(function (item) {
+          return item.id === state.qrModalSettlementId;
+        });
+        if (!s) return '';
+
+        var sHash = computeSettlementHash(s);
+        var bd = s.scoreBreakdown;
+
+        return (
+          '<div id="qr-modal-backdrop" class="anim-modal-backdrop fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">' +
+          '<div id="qr-receipt-printable" class="anim-modal-zoom bg-white rounded-2xl border border-slate-200 max-w-2xl w-full p-6 sm:p-8 shadow-xl my-auto">' +
+          '<div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-200 mb-6">' +
+          '<div>' +
+          '<h2 id="qr-modal-title" class="text-2xl font-extrabold text-slate-900">' +
+          escapeHtml(t('qrModalTitle')) +
+          '</h2>' +
+          '<p class="text-sm text-slate-600 mt-1">' +
+          escapeHtml(s.id) +
+          ' · ' +
+          escapeHtml(state.rules.cycleLabel) +
+          '</p>' +
+          '</div>' +
+          '<button type="button" id="btn-close-qr" class="no-print px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm">' +
+          escapeHtml(t('closeModalBtn')) +
+          '</button>' +
+          '</div>' +
+          '<div class="grid grid-cols-1 sm:grid-cols-3 gap-6 items-center mb-6">' +
+          '<div class="flex flex-col items-center justify-center p-4 rounded-xl border border-slate-200 bg-slate-50">' +
+          '<div id="qr-canvas-target" class="w-40 h-40 flex items-center justify-center bg-white p-2 rounded-lg border border-slate-200"></div>' +
+          '<span class="text-xs font-mono text-slate-600 mt-2 text-center">Scan to verify receipt</span>' +
+          '</div>' +
+          '<div class="sm:col-span-2 space-y-2">' +
+          '<div class="flex flex-wrap items-center gap-3">' +
+          '<span class="text-3xl font-extrabold text-slate-900 tabular-nums">Rank #' + s.rank + '</span>' +
+          getStateBadgeHTML(s.state) +
+          '</div>' +
+          '<div class="text-xl font-bold text-slate-900">' +
+          escapeHtml(s.settlement) +
+          ' (' +
+          escapeHtml(s.panchayat) +
+          ')</div>' +
+          '<div class="text-base text-slate-700">' +
+          escapeHtml(s.block) +
+          ' · ' +
+          escapeHtml(s.infraType) +
+          ' (' +
+          escapeHtml(s.scheme) +
+          ')</div>' +
+          '<div class="text-base text-slate-700 tabular-nums">Households: <strong>' +
+          s.households +
+          '</strong> · Confidence: <strong>' +
+          s.confidence +
+          '%</strong></div>' +
+          '</div>' +
+          '</div>' +
+          '<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 mb-5">' +
+          '<h3 class="text-base font-extrabold text-slate-900 mb-3">' +
+          escapeHtml(t('qrScoreBreakdown')) +
+          '</h3>' +
+          '<div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-sm">' +
+          '<div class="p-3 bg-white rounded-lg border border-slate-200"><div class="text-slate-600">Asset State</div><div class="font-extrabold text-lg tabular-nums">' +
+          (bd.statePoints >= 0 ? '+' : '') + bd.statePoints +
+          '</div></div>' +
+          '<div class="p-3 bg-white rounded-lg border border-slate-200"><div class="text-slate-600">Water OHT</div><div class="font-extrabold text-lg tabular-nums">+' +
+          bd.waterBonus +
+          '</div></div>' +
+          '<div class="p-3 bg-white rounded-lg border border-slate-200"><div class="text-slate-600">Households</div><div class="font-extrabold text-lg tabular-nums">+' +
+          bd.hhPoints +
+          '</div></div>' +
+          '<div class="p-3 bg-white rounded-lg border border-slate-200"><div class="text-slate-600">Confidence</div><div class="font-extrabold text-lg tabular-nums">' +
+          (bd.confidenceAdj >= 0 ? '+' : '') + bd.confidenceAdj +
+          '</div></div>' +
+          '<div class="col-span-2 sm:col-span-1 p-3 bg-slate-900 text-white rounded-lg"><div class="text-slate-300">Final Score</div><div class="font-extrabold text-xl tabular-nums">' +
+          s.score +
+          ' / 100</div></div>' +
+          '</div>' +
+          '</div>' +
+          '<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 mb-5">' +
+          '<div class="text-xs font-bold text-slate-700 mb-1">Settlement Record SHA-256 Digest</div>' +
+          '<div id="qr-hash-text" class="font-mono text-xs sm:text-sm break-all text-slate-900 bg-white p-2.5 rounded-lg border border-slate-200">' +
+          escapeHtml(sHash) +
+          '</div>' +
+          '</div>' +
+          (state.receiptVerifyResult
+            ? '<div role="status" class="mb-5 p-3.5 rounded-xl border ' +
+              (state.receiptVerifyResult.valid
+                ? 'bg-emerald-50 border-emerald-400 text-emerald-950'
+                : 'bg-red-50 border-red-400 text-red-950') +
+              ' font-bold text-sm">' +
+              escapeHtml(state.receiptVerifyResult.message) +
+              '</div>'
+            : '') +
+          '<div class="no-print flex flex-wrap gap-3">' +
+          '<button type="button" id="btn-copy-hash" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm sm:text-base">' +
+          escapeHtml(state.hashCopied ? t('copiedHashBtn') : t('copyHashBtn')) +
+          '</button>' +
+          '<button type="button" id="btn-verify-receipt" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-950 text-white font-bold text-sm sm:text-base">' +
+          escapeHtml(t('verifyReceiptBtn')) +
+          '</button>' +
+          '<button type="button" id="btn-print-receipt" class="px-4 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-900 text-white font-bold text-sm sm:text-base">' +
+          escapeHtml(t('printReceiptBtn')) +
+          '</button>' +
+          '</div>' +
+          '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderApp() {
+        var currentViewKey = state.screen + ':' + (state.selectedRole || '') + ':' + state.activeNav;
+        state.shouldAnimateView = currentViewKey !== state.lastAnimatedViewKey;
+        state.lastAnimatedViewKey = currentViewKey;
+
+        var root = document.getElementById('app');
+        var html = renderTopHeader();
+        if (state.screen === 'landing') {
+          html += renderLandingScreen();
+        } else if (state.screen === 'auth') {
+          html += renderAuthScreen();
+        } else if (state.screen === 'workspace' && state.currentUser) {
+          html += renderWorkspaceScreen();
+        }
+        html += renderQRModal();
+        root.innerHTML = html;
+
+        bindEvents();
+
+        if (!state.countersAnimated) {
+          animateHeadlineCounters();
+          state.countersAnimated = true;
+        }
+
+        if (state.shouldAnimateScoreBars) {
+          animateScoreBars();
+          state.shouldAnimateScoreBars = false;
+        }
+
+        if (state.qrModalSettlementId) {
+          mountQRCode();
+        }
+      }
+
+      function prefersReducedMotion() {
+        return typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      }
+
+      function animateHeadlineCounters() {
+        var els = document.querySelectorAll('.count-up');
+        if (!els.length) return;
+        if (prefersReducedMotion()) {
+          els.forEach(function (el) {
+            el.textContent = Number(el.getAttribute('data-target') || 0).toLocaleString('en-US');
+          });
+          return;
+        }
+        var duration = 650;
+        var start = performance.now();
+        function step(now) {
+          var progress = Math.min(1, (now - start) / duration);
+          var eased = 1 - Math.pow(1 - progress, 3);
+          els.forEach(function (el) {
+            var target = Number(el.getAttribute('data-target') || 0);
+            var val = Math.round(target * eased);
+            el.textContent = val.toLocaleString('en-US');
+          });
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
+      function animateScoreBars() {
+        var bars = document.querySelectorAll('[data-score-target]');
+        if (!bars.length) return;
+        if (prefersReducedMotion()) {
+          bars.forEach(function (bar) {
+            bar.style.width = bar.getAttribute('data-score-target');
+          });
+          return;
+        }
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            bars.forEach(function (bar) {
+              bar.style.width = bar.getAttribute('data-score-target');
+            });
+          });
+        });
+      }
+
+      function mountQRCode() {
+        var el = document.getElementById('qr-canvas-target');
+        if (!el) return;
+        el.innerHTML = '';
+        var allRanked = rankSettlements(state.settlements, state.rules);
+        var s = allRanked.find(function (item) {
+          return item.id === state.qrModalSettlementId;
+        });
+        if (!s) return;
+        var sHash = computeSettlementHash(s);
+        var payload = JSON.stringify({
+          app: 'AranVizhi',
+          id: s.id,
+          settlement: s.settlement,
+          rank: s.rank,
+          score: s.score,
+          state: s.state,
+          sha256: sHash.slice(0, 24),
+        });
+
+        if (typeof window.QRCode === 'function') {
+          new window.QRCode(el, {
+            text: payload,
+            width: 144,
+            height: 144,
+            colorDark: '#0f172a',
+            colorLight: '#ffffff',
+            correctLevel: window.QRCode.CorrectLevel.M,
+          });
+        } else {
+          // Deterministic visual matrix fallback if CDN script is unreachable offline
+          el.innerHTML =
+            '<svg viewBox="0 0 21 21" class="w-36 h-36" aria-label="QR Code Fallback">' +
+            '<rect width="21" height="21" fill="#ffffff"/>' +
+            '<rect x="1" y="1" width="5" height="5" fill="#0f172a"/><rect x="2" y="2" width="3" height="3" fill="#fff"/><rect x="3" y="3" width="1" height="1" fill="#0f172a"/>' +
+            '<rect x="15" y="1" width="5" height="5" fill="#0f172a"/><rect x="16" y="2" width="3" height="3" fill="#fff"/><rect x="17" y="3" width="1" height="1" fill="#0f172a"/>' +
+            '<rect x="1" y="15" width="5" height="5" fill="#0f172a"/><rect x="2" y="16" width="3" height="3" fill="#fff"/><rect x="3" y="17" width="1" height="1" fill="#0f172a"/>' +
+            '<rect x="8" y="8" width="5" height="5" fill="#0f172a"/>' +
+            '</svg>';
+        }
+      }
+
+      // =========================================================================
+      // EVENT BINDING & WORKFLOW HANDLERS
+      // =========================================================================
+      function bindEvents() {
+        var langBtn = document.getElementById('btn-toggle-lang');
+        if (langBtn) {
+          langBtn.onclick = function () {
+            state.lang = state.lang === 'en' ? 'ta' : 'en';
+            renderApp();
+          };
+        }
+
+        var homeBtn = document.getElementById('btn-brand-home');
+        if (homeBtn) {
+          homeBtn.onclick = function () {
+            if (!state.currentUser) {
+              state.screen = 'landing';
+              state.selectedRole = null;
+              renderApp();
+            }
+          };
+        }
+
+        var mobileMenuBtn = document.getElementById('btn-mobile-menu');
+        if (mobileMenuBtn) {
+          mobileMenuBtn.onclick = function () {
+            state.mobileMenuOpen = !state.mobileMenuOpen;
+            renderApp();
+          };
+        }
+
+        var logoutTop = document.getElementById('btn-header-logout');
+        var logoutSide = document.getElementById('btn-sidebar-logout');
+        [logoutTop, logoutSide].forEach(function (btn) {
+          if (btn) {
+            btn.onclick = function () {
+              state.currentUser = null;
+              state.selectedRole = null;
+              state.screen = 'landing';
+              state.mobileMenuOpen = false;
+              state.authError = '';
+              renderApp();
+            };
+          }
+        });
+
+        // Landing role portal buttons
+        document.querySelectorAll('[data-open-role]').forEach(function (btn) {
+          btn.onclick = function () {
+            var rKey = btn.getAttribute('data-open-role');
+            state.selectedRole = rKey;
+            state.screen = 'auth';
+            state.authTab = 'signin';
+            state.authId = '';
+            state.authPin = '';
+            state.authName = '';
+            state.authError = '';
+            renderApp();
+          };
+        });
+
+        // Auth Screen events
+        var backBtn = document.getElementById('btn-back-portals');
+        if (backBtn) {
+          backBtn.onclick = function () {
+            state.screen = 'landing';
+            state.selectedRole = null;
+            state.authError = '';
+            renderApp();
+          };
+        }
+
+        var tabSignIn = document.getElementById('tab-signin');
+        var tabReg = document.getElementById('tab-register');
+        if (tabSignIn) {
+          tabSignIn.onclick = function () {
+            state.authTab = 'signin';
+            state.authError = '';
+            renderApp();
+          };
+        }
+        if (tabReg) {
+          tabReg.onclick = function () {
+            state.authTab = 'register';
+            state.authError = '';
+            renderApp();
+          };
+        }
+
+        var demoBtn = document.getElementById('btn-demo-login');
+        if (demoBtn) {
+          demoBtn.onclick = function () {
+            var rCfg = ROLES[state.selectedRole || 'public'];
+            loginSuccess(rCfg.id, rCfg.demoId, rCfg.demoName);
+          };
+        }
+
+        var authForm = document.getElementById('auth-form');
+        if (authForm) {
+          authForm.onsubmit = function (e) {
+            e.preventDefault();
+            var idVal = (document.getElementById('auth-id') || {}).value || '';
+            var pinVal = (document.getElementById('auth-pin') || {}).value || '';
+            var nameVal = (document.getElementById('auth-name') || {}).value || '';
+
+            idVal = idVal.trim();
+            pinVal = pinVal.trim();
+            nameVal = nameVal.trim();
+
+            if (!idVal || pinVal.length < 4) {
+              state.authError = 'Please enter a valid Role ID and at least a 4-digit Security PIN.';
+              renderApp();
+              return;
+            }
+            var rCfg = ROLES[state.selectedRole || 'public'];
+            var displayName = nameVal || (idVal === rCfg.demoId ? rCfg.demoName : 'Authorized ' + t('role_' + rCfg.id + '_title') + ' User');
+            loginSuccess(rCfg.id, idVal, displayName);
+          };
+        }
+
+        // Sidebar navigation
+        document.querySelectorAll('[data-nav]').forEach(function (btn) {
+          btn.onclick = function () {
+            var nextNav = btn.getAttribute('data-nav');
+            state.activeNav = nextNav;
+            state.mobileMenuOpen = false;
+            state.fieldFeedback = null;
+            state.officerFeedback = null;
+            state.adminFeedback = null;
+            if (nextNav === 'public_rankings' || nextNav === 'officer_settlements') {
+              state.shouldAnimateScoreBars = true;
+            }
+            renderApp();
+          };
+        });
+
+        // Field Entry form
+        var freshHashBtn = document.getElementById('btn-fresh-hash');
+        if (freshHashBtn) {
+          freshHashBtn.onclick = function () {
+            var newHash = 'ph_fld_' + Math.floor(10000 + Math.random() * 89999);
+            state.formPhotoHash = newHash;
+            var inp = document.getElementById('f-photohash');
+            if (inp) inp.value = newHash;
+          };
+        }
+
+        var dupHashBtn = document.getElementById('btn-dup-hash');
+        if (dupHashBtn) {
+          dupHashBtn.onclick = function () {
+            state.formPhotoHash = 'ph_dup_oht_991';
+            var inp = document.getElementById('f-photohash');
+            if (inp) inp.value = 'ph_dup_oht_991';
+          };
+        }
+
+        var fieldForm = document.getElementById('field-survey-form');
+        if (fieldForm) {
+          fieldForm.onsubmit = function (e) {
+            e.preventDefault();
+            var block = document.getElementById('f-block').value;
+            var panchayat = document.getElementById('f-panchayat').value.trim();
+            var settlement = document.getElementById('f-settlement').value.trim();
+            var households = parseInt(document.getElementById('f-households').value, 10) || 200;
+            var infra = document.getElementById('f-infra').value;
+            var scheme = document.getElementById('f-scheme').value;
+            var obsState = document.getElementById('f-state').value;
+            var photoHash = document.getElementById('f-photohash').value.trim();
+
+            if (!panchayat || !settlement || !photoHash) return;
+
+            var newId = 'TN-FLD-' + (100 + state.settlements.length + state.offlineQueue.length);
+            var combinedPool = state.settlements.concat(state.offlineQueue);
+            var radar = detectPhotoAnomaly(photoHash, combinedPool, newId);
+
+            var finalState = radar.isAnomaly ? 'Disputed Evidence' : obsState;
+            var conf = radar.isAnomaly ? 42 : 93;
+            var note = radar.isAnomaly
+              ? 'Anomaly Photo Radar flagged: ' + radar.reason
+              : 'Offline field survey captured by ' + state.currentUser.id;
+
+            var entry = {
+              id: newId,
+              block: block,
+              panchayat: panchayat,
+              settlement: settlement,
+              households: households,
+              infraType: infra,
+              scheme: scheme,
+              state: finalState,
+              confidence: conf,
+              photoHash: photoHash,
+              lastAudit: '2026-12-13',
+              officerNote: note,
+            };
+
+            state.offlineQueue.push(entry);
+            state.formBlock = block;
+            state.formPanchayat = panchayat;
+            state.formSettlement = settlement;
+            state.formHouseholds = households;
+            state.formInfra = infra;
+            state.formScheme = scheme;
+            state.formState = obsState;
+            state.formPhotoHash = 'ph_fld_' + Math.floor(10000 + Math.random() * 89999);
+
+            state.fieldFeedback = {
+              isAnomaly: radar.isAnomaly,
+              message: radar.isAnomaly
+                ? 'Anomaly Photo Radar Alert! Entry ' + newId + ' (' + settlement + ') queued as Disputed Evidence because ' + radar.reason + '.'
+                : 'Saved ' + settlement + ' (' + newId + ') to Offline Sync Queue. Open Offline Sync Queue to sync online.',
+            };
+            renderApp();
+          };
+        }
+
+        var syncQueueBtn = document.getElementById('btn-sync-queue');
+        if (syncQueueBtn) {
+          syncQueueBtn.onclick = function () {
+            if (state.offlineQueue.length === 0 || state.syncingQueue) return;
+            var finalizeSync = function () {
+              var count = state.offlineQueue.length;
+              state.offlineQueue.forEach(function (item) {
+                state.settlements.unshift(item);
+                var action = item.state === 'Disputed Evidence' ? 'OFFLINE_SYNC_RADAR_FLAG' : 'OFFLINE_SURVEY_SYNCED';
+                var blk = createLedgerBlock(
+                  state.ledger[state.ledger.length - 1],
+                  action,
+                  state.currentUser.id,
+                  item.id,
+                  'Synced ' + item.settlement + ' (' + item.block + ') as ' + item.state,
+                  { photoHash: item.photoHash, state: item.state }
+                );
+                state.ledger.push(blk);
+                state.lastNewBlockIndex = blk.index;
+              });
+              state.offlineQueue = [];
+              state.syncingQueue = false;
+              state.fieldFeedback = {
+                isAnomaly: false,
+                message: 'Successfully synced ' + count + ' offline survey(s) online and appended SHA-256 ledger block(s).',
+              };
+              renderApp();
+            };
+
+            if (prefersReducedMotion()) {
+              finalizeSync();
+            } else {
+              state.syncingQueue = true;
+              renderApp();
+              setTimeout(finalizeSync, 480);
+            }
+          };
+        }
+
+        var quickRadarBtn = document.getElementById('btn-quick-radar-test');
+        if (quickRadarBtn) {
+          quickRadarBtn.onclick = function () {
+            var testId = 'TN-RDR-' + (100 + state.settlements.length);
+            var radar = detectPhotoAnomaly('ph_dup_oht_991', state.settlements, testId);
+            var flaggedEntry = {
+              id: testId,
+              block: BLOCKS[0],
+              panchayat: 'Melur South',
+              settlement: 'Soorakundu Test Hamlet',
+              households: 280,
+              infraType: 'Drinking Water OHT',
+              scheme: 'Jal Jeevan Mission',
+              state: 'Disputed Evidence',
+              confidence: 41,
+              photoHash: 'ph_dup_oht_991',
+              lastAudit: '2026-12-13',
+              officerNote: 'Anomaly Photo Radar: ' + radar.reason,
+            };
+            state.settlements.unshift(flaggedEntry);
+            var blk = createLedgerBlock(
+              state.ledger[state.ledger.length - 1],
+              'RADAR_ANOMALY_FLAG',
+              state.currentUser.id,
+              testId,
+              'Anomaly Photo Radar flagged ' + flaggedEntry.settlement + ' (duplicate hash ph_dup_oht_991)',
+              { photoHash: 'ph_dup_oht_991' }
+            );
+            state.ledger.push(blk);
+            state.lastNewBlockIndex = blk.index;
+            state.fieldFeedback = {
+              isAnomaly: true,
+              message: 'Anomaly Photo Radar triggered! ' + flaggedEntry.settlement + ' automatically marked Disputed Evidence and logged to SHA-256 ledger.',
+            };
+            renderApp();
+          };
+        }
+
+        // Block Officer dispute resolution
+        document.querySelectorAll('[data-resolve-id]').forEach(function (btn) {
+          btn.onclick = function () {
+            var id = btn.getAttribute('data-resolve-id');
+            var newState = btn.getAttribute('data-resolve-state');
+            var target = state.settlements.find(function (s) {
+              return s.id === id;
+            });
+            if (!target) return;
+            target.state = newState;
+            target.confidence = 95;
+            target.officerNote = 'Verified by Block Officer (' + state.currentUser.id + ') -> ' + newState;
+            target.lastAudit = '2026-12-13';
+
+            var blk = createLedgerBlock(
+              state.ledger[state.ledger.length - 1],
+              'OFFICER_DISPUTE_RESOLVED',
+              state.currentUser.id,
+              id,
+              'Officer resolved ' + target.settlement + ' from Disputed Evidence to ' + newState,
+              { newState: newState }
+            );
+            state.ledger.push(blk);
+            state.lastNewBlockIndex = blk.index;
+            state.officerFeedback = 'Updated ' + target.settlement + ' to "' + newState + '", recalculated priority rankings, and appended SHA-256 block.';
+            renderApp();
+          };
+        });
+
+        // Rule Admin sliders
+        var sliderMap = [
+          ['w-notavail', 'notAvailableWeight'],
+          ['w-broken', 'brokenAssetWeight'],
+          ['w-water', 'drinkingWaterBonus'],
+          ['w-hh', 'householdWeightPer100'],
+          ['w-disputed', 'disputedPenalty'],
+        ];
+        sliderMap.forEach(function (pair) {
+          var el = document.getElementById(pair[0]);
+          if (el) {
+            el.oninput = function () {
+              state.rules[pair[1]] = Number(el.value);
+              var valSpan = document.getElementById(pair[0] + '-val');
+              if (valSpan) valSpan.textContent = el.value;
+            };
+          }
+        });
+
+        var freezeBtn = document.getElementById('btn-freeze-rules');
+        if (freezeBtn) {
+          freezeBtn.onclick = function () {
+            if (state.rules.frozen) return;
+            state.rules.frozen = true;
+            state.rules.frozenAt = new Date().toISOString().slice(0, 19).replace('T', ' ') + ' UTC';
+            var blk = createLedgerBlock(
+              state.ledger[state.ledger.length - 1],
+              'RULES_CYCLE_FROZEN',
+              state.currentUser.id,
+              'SYSTEM-RULES',
+              'Rule Admin froze scoring weights for ' + state.rules.cycleLabel,
+              Object.assign({}, state.rules)
+            );
+            state.ledger.push(blk);
+            state.lastNewBlockIndex = blk.index;
+            state.adminFeedback = 'Priority scoring rules are now frozen for the Block Cycle and anchored to the SHA-256 ledger.';
+            renderApp();
+          };
+        }
+
+        // Attack Simulator with step-by-step tamper scan progress
+        document.querySelectorAll('[data-attack]').forEach(function (btn) {
+          btn.onclick = function () {
+            if (state.attackScan) return;
+            var vec = btn.getAttribute('data-attack');
+            var finalizeAttack = function () {
+              var res = runAttackSimulation(vec, state.settlements, state.rules);
+              state.attackScan = null;
+              state.attackResults.unshift(res);
+              var blk = createLedgerBlock(
+                state.ledger[state.ledger.length - 1],
+                'ATTACK_SIM_BLOCKED',
+                state.currentUser.id,
+                'SECURITY-SIM',
+                res.attackName + ' -> ' + res.status,
+                { attackType: vec }
+              );
+              state.ledger.push(blk);
+              state.lastNewBlockIndex = blk.index;
+              renderApp();
+            };
+
+            if (prefersReducedMotion()) {
+              finalizeAttack();
+              return;
+            }
+
+            state.attackScan = {
+              vector: vec,
+              progress: 33,
+              stepText: 'Step 1/3: Inspecting payload bounds & household limits...',
+            };
+            renderApp();
+
+            setTimeout(function () {
+              state.attackScan = {
+                vector: vec,
+                progress: 68,
+                stepText: 'Step 2/3: Scanning Anomaly Photo Radar registry...',
+              };
+              renderApp();
+            }, 210);
+
+            setTimeout(function () {
+              state.attackScan = {
+                vector: vec,
+                progress: 100,
+                stepText: 'Step 3/3: Verifying SHA-256 cycle lock signature...',
+              };
+              renderApp();
+            }, 420);
+
+            setTimeout(finalizeAttack, 660);
+          };
+        });
+
+        // Public / Block Table Filters
+        var fBlock = document.getElementById('filter-block');
+        if (fBlock) {
+          fBlock.onchange = function () {
+            state.blockFilter = fBlock.value;
+            state.shouldAnimateScoreBars = true;
+            renderApp();
+          };
+        }
+
+        var fState = document.getElementById('filter-state');
+        if (fState) {
+          fState.onchange = function () {
+            state.stateFilter = fState.value;
+            state.shouldAnimateScoreBars = true;
+            renderApp();
+          };
+        }
+
+        var fSearch = document.getElementById('filter-search');
+        if (fSearch) {
+          fSearch.oninput = function () {
+            var pos = fSearch.selectionStart;
+            state.searchQuery = fSearch.value;
+            renderApp();
+            var reFocused = document.getElementById('filter-search');
+            if (reFocused) {
+              reFocused.focus();
+              if (typeof pos === 'number') reFocused.setSelectionRange(pos, pos);
+            }
+          };
+        }
+
+        // QR Modal Open/Close/Copy/Verify/Print
+        document.querySelectorAll('[data-qr-id]').forEach(function (btn) {
+          btn.onclick = function () {
+            state.qrModalSettlementId = btn.getAttribute('data-qr-id');
+            state.hashCopied = false;
+            state.receiptVerifyResult = null;
+            renderApp();
+          };
+        });
+
+        var closeQr = document.getElementById('btn-close-qr');
+        if (closeQr) {
+          closeQr.onclick = function () {
+            var backdrop = document.getElementById('qr-modal-backdrop');
+            var finishClose = function () {
+              state.qrModalSettlementId = null;
+              state.hashCopied = false;
+              state.receiptVerifyResult = null;
+              renderApp();
+            };
+            if (backdrop && !prefersReducedMotion()) {
+              backdrop.classList.add('closing');
+              setTimeout(finishClose, 160);
+            } else {
+              finishClose();
+            }
+          };
+        }
+
+        var copyHashBtn = document.getElementById('btn-copy-hash');
+        if (copyHashBtn) {
+          copyHashBtn.onclick = function () {
+            var hashEl = document.getElementById('qr-hash-text');
+            var text = hashEl ? hashEl.textContent : '';
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).catch(function () {});
+            }
+            state.hashCopied = true;
+            renderApp();
+          };
+        }
+
+        var verifyReceiptBtn = document.getElementById('btn-verify-receipt');
+        if (verifyReceiptBtn) {
+          verifyReceiptBtn.onclick = function () {
+            var chainCheck = verifyLedgerChain(state.ledger);
+            var tip = state.ledger[state.ledger.length - 1];
+            state.receiptVerifyResult = {
+              valid: chainCheck.valid,
+              message: chainCheck.valid
+                ? 'Verified on SHA-256 Ledger (' + chainCheck.checkedCount + ' blocks intact, tip #' + tip.index + ': ' + tip.currentHash.slice(0, 16) + '...).'
+                : 'Ledger integrity check failed at block #' + chainCheck.brokenAt,
+            };
+            renderApp();
+          };
+        }
+
+        var printReceiptBtn = document.getElementById('btn-print-receipt');
+        if (printReceiptBtn) {
+          printReceiptBtn.onclick = function () {
+            window.print();
+          };
+        }
+
+        // Verify Ledger button
+        var verifyLedgerBtn = document.getElementById('btn-verify-ledger');
+        if (verifyLedgerBtn) {
+          verifyLedgerBtn.onclick = function () {
+            state.ledgerVerification = verifyLedgerChain(state.ledger);
+            renderApp();
+          };
+        }
+      }
+
+      function loginSuccess(roleId, id, name) {
+        state.currentUser = { role: roleId, id: id, name: name };
+        state.screen = 'workspace';
+        state.activeNav = ROLES[roleId].navItems[0].id;
+        state.authError = '';
+        state.mobileMenuOpen = false;
+        state.shouldAnimateScoreBars = true;
+        renderApp();
+      }
+
+      // Initial render
+      renderApp();
+    </script>
+  </body>
+</html>

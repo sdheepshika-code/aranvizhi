@@ -1,0 +1,6 @@
+{
+  "name": "AranVizhi (அரண் விழி) — Rural Infrastructure Audit",
+  "description": "Protective Gaze for Honest Rural Infrastructure Planning across Tamil Nadu blocks with offline survey capture, anomaly photo radar, tamper-proof SHA-256 audit ledger, and scannable QR verification receipts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
